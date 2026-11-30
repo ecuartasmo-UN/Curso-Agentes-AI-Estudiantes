@@ -1,0 +1,217 @@
+{
+  "errores": {
+    "0.99": [
+      0.99,
+      0.9801,
+      0.9703,
+      0.9606,
+      0.951,
+      0.9415,
+      0.9321,
+      0.9227,
+      0.9135,
+      0.9044,
+      0.8953,
+      0.8864,
+      0.8775,
+      0.8687,
+      0.8601,
+      0.8515,
+      0.8429,
+      0.8345,
+      0.8262,
+      0.8179
+    ],
+    "0.95": [
+      0.95,
+      0.9025,
+      0.8574,
+      0.8145,
+      0.7738,
+      0.7351,
+      0.6983,
+      0.6634,
+      0.6302,
+      0.5987,
+      0.5688,
+      0.5404,
+      0.5133,
+      0.4877,
+      0.4633,
+      0.4401,
+      0.4181,
+      0.3972,
+      0.3774,
+      0.3585
+    ],
+    "0.90": [
+      0.9,
+      0.81,
+      0.729,
+      0.6561,
+      0.5905,
+      0.5314,
+      0.4783,
+      0.4305,
+      0.3874,
+      0.3487,
+      0.3138,
+      0.2824,
+      0.2542,
+      0.2288,
+      0.2059,
+      0.1853,
+      0.1668,
+      0.1501,
+      0.1351,
+      0.1216
+    ],
+    "0.80": [
+      0.8,
+      0.64,
+      0.512,
+      0.4096,
+      0.3277,
+      0.2621,
+      0.2097,
+      0.1678,
+      0.1342,
+      0.1074,
+      0.0859,
+      0.0687,
+      0.055,
+      0.044,
+      0.0352,
+      0.0281,
+      0.0225,
+      0.018,
+      0.0144,
+      0.0115
+    ]
+  },
+  "bucle": {
+    "tokens_primera_llamada": 155,
+    "tokens_por_vuelta": 27,
+    "tokens_salida_por_llamada": 18,
+    "hasta_20": [
+      {
+        "vueltas": 1,
+        "tokens_entrada_ultima": 155,
+        "costo_acumulado_usd": 2.4e-05
+      },
+      {
+        "vueltas": 2,
+        "tokens_entrada_ultima": 182,
+        "costo_acumulado_usd": 5.2e-05
+      },
+      {
+        "vueltas": 3,
+        "tokens_entrada_ultima": 209,
+        "costo_acumulado_usd": 8.2e-05
+      },
+      {
+        "vueltas": 4,
+        "tokens_entrada_ultima": 236,
+        "costo_acumulado_usd": 0.000114
+      },
+      {
+        "vueltas": 5,
+        "tokens_entrada_ultima": 263,
+        "costo_acumulado_usd": 0.00015
+      },
+      {
+        "vueltas": 6,
+        "tokens_entrada_ultima": 290,
+        "costo_acumulado_usd": 0.000188
+      },
+      {
+        "vueltas": 7,
+        "tokens_entrada_ultima": 317,
+        "costo_acumulado_usd": 0.000228
+      },
+      {
+        "vueltas": 8,
+        "tokens_entrada_ultima": 344,
+        "costo_acumulado_usd": 0.000272
+      },
+      {
+        "vueltas": 9,
+        "tokens_entrada_ultima": 371,
+        "costo_acumulado_usd": 0.000318
+      },
+      {
+        "vueltas": 10,
+        "tokens_entrada_ultima": 398,
+        "costo_acumulado_usd": 0.000367
+      },
+      {
+        "vueltas": 11,
+        "tokens_entrada_ultima": 425,
+        "costo_acumulado_usd": 0.000418
+      },
+      {
+        "vueltas": 12,
+        "tokens_entrada_ultima": 452,
+        "costo_acumulado_usd": 0.000472
+      },
+      {
+        "vueltas": 13,
+        "tokens_entrada_ultima": 479,
+        "costo_acumulado_usd": 0.000529
+      },
+      {
+        "vueltas": 14,
+        "tokens_entrada_ultima": 506,
+        "costo_acumulado_usd": 0.000589
+      },
+      {
+        "vueltas": 15,
+        "tokens_entrada_ultima": 533,
+        "costo_acumulado_usd": 0.000651
+      },
+      {
+        "vueltas": 16,
+        "tokens_entrada_ultima": 560,
+        "costo_acumulado_usd": 0.000716
+      },
+      {
+        "vueltas": 17,
+        "tokens_entrada_ultima": 587,
+        "costo_acumulado_usd": 0.000784
+      },
+      {
+        "vueltas": 18,
+        "tokens_entrada_ultima": 614,
+        "costo_acumulado_usd": 0.000854
+      },
+      {
+        "vueltas": 19,
+        "tokens_entrada_ultima": 641,
+        "costo_acumulado_usd": 0.000927
+      },
+      {
+        "vueltas": 20,
+        "tokens_entrada_ultima": 668,
+        "costo_acumulado_usd": 0.001003
+      }
+    ],
+    "limite_create_agent": {
+      "pasos": 9999,
+      "vueltas": 4999,
+      "tokens_entrada_ultima": 135101,
+      "costo_acumulado_usd": 95.07,
+      "vuelta_que_cruza_100k": 3699
+    },
+    "supuestos": "Cada vuelta suma los mismos tokens: una llamada repetida y su resultado. Tokens contados con o200k_base. Precios de Claude Haiku 5.5, con tarifa de contexto largo por encima de 100 000 tokens de entrada. Es una cuenta, no una corrida."
+  },
+  "precios": {
+    "hasta_100k": {
+      "entrada": 0.1,
+      "salida": 0.5
+    },
+    "por_encima_100k": {
+      "entrada": 0.5,
+      "salida": 2.5
+    }
+  }
+}

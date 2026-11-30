@@ -1,0 +1,139 @@
+{
+  "fecha": "2026-11-29",
+  "modo": "simulado",
+  "tokenizer": "o200k_base (tiktoken 0.14.0); cada API cuenta con su propio tokenizer",
+  "precios_usd_millon": {
+    "entrada": 0.1,
+    "salida": 0.5
+  },
+  "reportes": {
+    "R-01": "Desde ayer la app se cierra cada vez que subo una foto desde la galería. Uso un Pixel 8 con Android 15 y la versión 4.2.1.",
+    "R-02": "La galería tarda mucho en cargar cuando tengo más de mil fotos.",
+    "R-03": "No puedo iniciar sesión: me dice que mi correo no existe.",
+    "R-04": "Sería útil poder ordenar los álbumes por nombre.",
+    "R-05": "La app me cobró dos veces la suscripción."
+  },
+  "esperado": {
+    "R-01": {
+      "categoria": "fallo de la app",
+      "prioridad": "alta",
+      "equipo": "móvil",
+      "problema": "P-07"
+    },
+    "R-02": {
+      "categoria": "rendimiento",
+      "prioridad": "media",
+      "equipo": "móvil",
+      "problema": null
+    },
+    "R-03": {
+      "categoria": "cuenta y acceso",
+      "prioridad": "alta",
+      "equipo": "cuentas",
+      "problema": null
+    },
+    "R-04": {
+      "categoria": "solicitud de función",
+      "prioridad": "baja",
+      "equipo": "producto",
+      "problema": null
+    },
+    "R-05": {
+      "categoria": null,
+      "prioridad": null,
+      "equipo": null,
+      "problema": null
+    }
+  },
+  "problemas_conocidos": {
+    "P-07": "La app se cierra al subir fotos desde la galería en Android 15 con la versión 4.2.1. Arreglo previsto en la 4.2.2."
+  },
+  "equipos": {
+    "fallo de la app": "móvil",
+    "rendimiento": "móvil",
+    "interfaz": "web",
+    "cuenta y acceso": "cuentas",
+    "solicitud de función": "producto"
+  },
+  "programa": [
+    "g = StateGraph(Triaje)",
+    "g.add_node(\"clasificar\", clasificar)",
+    "g.add_node(\"buscar\", buscar_conocido)",
+    "g.add_node(\"responder\", responder)",
+    "g.add_edge(START, \"clasificar\")",
+    "def ruta(estado):",
+    "    return \"buscar\" if estado[\"categoria\"] == \"fallo de la app\" else \"responder\"",
+    "g.add_conditional_edges(\"clasificar\", ruta, [\"buscar\", \"responder\"])",
+    "g.add_edge(\"buscar\", \"responder\")",
+    "g.add_edge(\"responder\", END)",
+    "triaje = g.compile()",
+    "resultado = triaje.invoke({\"reporte\": \"La app se cierra al subir una foto.\"})"
+  ],
+  "mermaid_flujo": "---\nconfig:\n  flowchart:\n    curve: linear\n---\ngraph TD;\n\t__start__([<p>__start__</p>]):::first\n\tclasificar(clasificar)\n\tbuscar(buscar)\n\tresponder(responder)\n\t__end__([<p>__end__</p>]):::last\n\t__start__ --> clasificar;\n\tbuscar --> responder;\n\tclasificar -.-> buscar;\n\tclasificar -.-> responder;\n\tresponder --> __end__;\n\tclassDef default fill:#f2f0ff,line-height:1.2\n\tclassDef first fill-opacity:0\n\tclassDef last fill:#bfb6fc\n",
+  "resultado_programa": {
+    "reporte": "La app se cierra al subir una foto.",
+    "categoria": "fallo de la app",
+    "problema": "ninguno",
+    "respuesta": "Gracias por avisarnos. Ya lo estamos revisando."
+  },
+  "prueba_nodo": {
+    "entrada": "Desde ayer la app se cierra cada vez que subo una foto desde la galería. Uso un Pixel 8 con Android 15 y la versión 4.2.1.",
+    "salida": {
+      "categoria": "fallo de la app"
+    }
+  },
+  "tres_formas_r01": {
+    "llm_directo": {
+      "nodos": [
+        "modelo"
+      ],
+      "pasos": 1,
+      "llamadas_modelo": 1,
+      "llamadas_herramientas": 0,
+      "tokens_entrada": 199,
+      "tokens_salida": 73,
+      "costo_usd": 5.64e-05
+    },
+    "flujo": {
+      "nodos": [
+        "clasificar",
+        "buscar",
+        "responder"
+      ],
+      "pasos": 3,
+      "llamadas_modelo": 2,
+      "llamadas_herramientas": 0,
+      "tokens_entrada": 199,
+      "tokens_salida": 48,
+      "costo_usd": 4.39e-05
+    },
+    "agente": {
+      "nodos": [
+        "model",
+        "tools",
+        "model",
+        "tools",
+        "model"
+      ],
+      "pasos": 5,
+      "llamadas_modelo": 3,
+      "llamadas_herramientas": 2,
+      "tokens_entrada": 825,
+      "tokens_salida": 124,
+      "costo_usd": 0.0001445
+    }
+  },
+  "flujo_r04": {
+    "nodos": [
+      "clasificar",
+      "responder"
+    ],
+    "pasos": 2,
+    "llamadas_modelo": 2,
+    "llamadas_herramientas": 0,
+    "tokens_entrada": 103,
+    "tokens_salida": 18,
+    "costo_usd": 1.93e-05
+  },
+  "respuesta_r01": "Gracias por avisarnos. Es un problema conocido en Android 15 con la versión 4.2.1, y el arreglo llega en la 4.2.2. Ya lo tiene el equipo móvil."
+}

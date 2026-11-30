@@ -1,0 +1,348 @@
+{
+  "fecha": "2026-11-29",
+  "modelo": "claude-haiku-5-5",
+  "tokenizer": "o200k_base (tiktoken 0.14.0); cada API cuenta con su propio tokenizer",
+  "versiones": {
+    "langchain": "1.5.0",
+    "langchain-core": "1.8.0",
+    "langgraph": "1.2.22"
+  },
+  "precios_usd_millon": {
+    "entrada": 0.1,
+    "salida": 0.5
+  },
+  "instrucciones": "Eres el asistente de dependencias de FotoNube, una app de fotos. Usa las herramientas para consultar las versiones de los paquetes. Responde en una o dos oraciones.",
+  "tokens_instrucciones": 38,
+  "tokens_herramientas": 110,
+  "herramientas": [
+    {
+      "nombre": "version_instalada",
+      "descripcion": "Devuelve la versión de un paquete que usa FotoNube hoy.",
+      "parametros": {
+        "properties": {
+          "paquete": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "paquete"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "nombre": "ultima_version",
+      "descripcion": "Devuelve la última versión publicada de un paquete.",
+      "parametros": {
+        "properties": {
+          "paquete": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "paquete"
+        ],
+        "type": "object"
+      }
+    }
+  ],
+  "tabla": [
+    {
+      "paquete": "visorpix",
+      "para": "mostrar las fotos",
+      "instalada": "2.3.0",
+      "ultima": "2.5.1"
+    },
+    {
+      "paquete": "nubesync",
+      "para": "sincronizar con la nube",
+      "instalada": "4.0.2",
+      "ultima": "4.0.2"
+    },
+    {
+      "paquete": "filtrolab",
+      "para": "aplicar filtros",
+      "instalada": "1.8.0",
+      "ultima": "2.0.0"
+    },
+    {
+      "paquete": "subidafacil",
+      "para": "subir las fotos",
+      "instalada": "3.1.4",
+      "ultima": "3.2.0"
+    },
+    {
+      "paquete": "miniatura",
+      "para": "crear miniaturas",
+      "instalada": "0.9.7",
+      "ultima": "0.9.7"
+    }
+  ],
+  "trazas": {
+    "dos_herramientas": {
+      "pregunta": "¿Está al día visorpix?",
+      "mensajes": [
+        {
+          "nodo": "entrada",
+          "texto": "¿Está al día visorpix?",
+          "tipo": "usuario"
+        },
+        {
+          "nodo": "model",
+          "texto": "",
+          "tipo": "modelo",
+          "llamadas": [
+            {
+              "nombre": "version_instalada",
+              "args": {
+                "paquete": "visorpix"
+              }
+            }
+          ],
+          "tokens_entrada": 156,
+          "tokens_salida": 19
+        },
+        {
+          "nodo": "tools",
+          "texto": "visorpix 2.3.0",
+          "tipo": "herramienta",
+          "herramienta": "version_instalada",
+          "estado": "success"
+        },
+        {
+          "nodo": "model",
+          "texto": "",
+          "tipo": "modelo",
+          "llamadas": [
+            {
+              "nombre": "ultima_version",
+              "args": {
+                "paquete": "visorpix"
+              }
+            }
+          ],
+          "tokens_entrada": 183,
+          "tokens_salida": 18
+        },
+        {
+          "nodo": "tools",
+          "texto": "visorpix 2.5.1",
+          "tipo": "herramienta",
+          "herramienta": "ultima_version",
+          "estado": "success"
+        },
+        {
+          "nodo": "model",
+          "texto": "No. FotoNube usa visorpix 2.3.0, y la última versión publicada es la 2.5.1.",
+          "tipo": "modelo",
+          "llamadas": [],
+          "tokens_entrada": 209,
+          "tokens_salida": 30
+        }
+      ],
+      "pasos": 5,
+      "llamadas_modelo": 3,
+      "llamadas_herramientas": 2,
+      "tokens_entrada_total": 548,
+      "tokens_salida_total": 67,
+      "costo_usd": 8.83e-05,
+      "termino": true,
+      "segundos": null,
+      "modo": "simulado"
+    },
+    "sin_herramientas": {
+      "pregunta": "¿Qué es una dependencia?",
+      "mensajes": [
+        {
+          "nodo": "entrada",
+          "texto": "¿Qué es una dependencia?",
+          "tipo": "usuario"
+        },
+        {
+          "nodo": "model",
+          "texto": "Una dependencia es un paquete de software que tu app necesita para funcionar. Por ejemplo, FotoNube usa visorpix para mostrar las fotos.",
+          "tipo": "modelo",
+          "llamadas": [],
+          "tokens_entrada": 153,
+          "tokens_salida": 29
+        }
+      ],
+      "pasos": 1,
+      "llamadas_modelo": 1,
+      "llamadas_herramientas": 0,
+      "tokens_entrada_total": 153,
+      "tokens_salida_total": 29,
+      "costo_usd": 2.98e-05,
+      "termino": true,
+      "segundos": null,
+      "modo": "simulado"
+    },
+    "herramienta_falla": {
+      "pregunta": "¿Cuál es la última versión de visorpix?",
+      "mensajes": [
+        {
+          "nodo": "entrada",
+          "texto": "¿Cuál es la última versión de visorpix?",
+          "tipo": "usuario"
+        },
+        {
+          "nodo": "model",
+          "texto": "",
+          "tipo": "modelo",
+          "llamadas": [
+            {
+              "nombre": "ultima_version",
+              "args": {
+                "paquete": "visorpix"
+              }
+            }
+          ],
+          "tokens_entrada": 159,
+          "tokens_salida": 18
+        },
+        {
+          "nodo": "tools",
+          "texto": "Error de la herramienta: El registro de paquetes no responde.",
+          "tipo": "herramienta",
+          "herramienta": "ultima_version",
+          "estado": "error"
+        },
+        {
+          "nodo": "model",
+          "texto": "No pude consultar la última versión de visorpix: el registro de paquetes no responde. Intenta de nuevo en unos minutos.",
+          "tipo": "modelo",
+          "llamadas": [],
+          "tokens_entrada": 189,
+          "tokens_salida": 26
+        }
+      ],
+      "pasos": 3,
+      "llamadas_modelo": 2,
+      "llamadas_herramientas": 1,
+      "tokens_entrada_total": 348,
+      "tokens_salida_total": 44,
+      "costo_usd": 5.68e-05,
+      "termino": true,
+      "segundos": null,
+      "modo": "simulado"
+    },
+    "bucle": {
+      "pregunta": "¿Está al día fotolab?",
+      "mensajes": [
+        {
+          "nodo": "entrada",
+          "texto": "¿Está al día fotolab?",
+          "tipo": "usuario"
+        },
+        {
+          "nodo": "model",
+          "texto": "",
+          "tipo": "modelo",
+          "llamadas": [
+            {
+              "nombre": "ultima_version",
+              "args": {
+                "paquete": "fotolab"
+              }
+            }
+          ],
+          "tokens_entrada": 155,
+          "tokens_salida": 18
+        },
+        {
+          "nodo": "tools",
+          "texto": "No encontré el paquete «fotolab».",
+          "tipo": "herramienta",
+          "herramienta": "ultima_version",
+          "estado": "success"
+        },
+        {
+          "nodo": "model",
+          "texto": "",
+          "tipo": "modelo",
+          "llamadas": [
+            {
+              "nombre": "ultima_version",
+              "args": {
+                "paquete": "fotolab"
+              }
+            }
+          ],
+          "tokens_entrada": 182,
+          "tokens_salida": 18
+        },
+        {
+          "nodo": "tools",
+          "texto": "No encontré el paquete «fotolab».",
+          "tipo": "herramienta",
+          "herramienta": "ultima_version",
+          "estado": "success"
+        },
+        {
+          "nodo": "model",
+          "texto": "",
+          "tipo": "modelo",
+          "llamadas": [
+            {
+              "nombre": "ultima_version",
+              "args": {
+                "paquete": "fotolab"
+              }
+            }
+          ],
+          "tokens_entrada": 209,
+          "tokens_salida": 18
+        },
+        {
+          "nodo": "tools",
+          "texto": "No encontré el paquete «fotolab».",
+          "tipo": "herramienta",
+          "herramienta": "ultima_version",
+          "estado": "success"
+        },
+        {
+          "nodo": "middleware",
+          "texto": "Model call limits exceeded: run limit (3/3)",
+          "tipo": "modelo",
+          "llamadas": []
+        }
+      ],
+      "pasos": 6,
+      "llamadas_modelo": 3,
+      "llamadas_herramientas": 3,
+      "tokens_entrada_total": 546,
+      "tokens_salida_total": 54,
+      "costo_usd": 8.16e-05,
+      "termino": false,
+      "segundos": null,
+      "modo": "simulado"
+    }
+  },
+  "mensajes_reales": {
+    "recursion": {
+      "tipo": "GraphRecursionError",
+      "mensaje": "Recursion limit of 9999 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key."
+    },
+    "limite_llamadas": "Model call limits exceeded: run limit (3/3)",
+    "error_herramienta": "Error de la herramienta: El registro de paquetes no responde."
+  },
+  "mermaid_agente": "---\nconfig:\n  flowchart:\n    curve: linear\n---\ngraph TD;\n\t__start__([<p>__start__</p>]):::first\n\tmodel(model)\n\ttools(tools<hr/><small><em>__tools = version_instalada, ultima_version</em></small>)\n\t__end__([<p>__end__</p>]):::last\n\t__start__ --> model;\n\tmodel -.-> __end__;\n\tmodel -.-> tools;\n\ttools -.-> model;\n\tclassDef default fill:#f2f0ff,line-height:1.2\n\tclassDef first fill-opacity:0\n\tclassDef last fill:#bfb6fc\n",
+  "stream_updates": [
+    [
+      "model"
+    ],
+    [
+      "tools"
+    ],
+    [
+      "model"
+    ],
+    [
+      "tools"
+    ],
+    [
+      "model"
+    ]
+  ],
+  "estados_historial": 7
+}

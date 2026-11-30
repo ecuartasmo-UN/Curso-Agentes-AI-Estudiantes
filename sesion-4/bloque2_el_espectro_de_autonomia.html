@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 4 · Bloque 2: el espectro de autonomía</title>
+<script src="assets/js/tema.js"></script>
+<link rel="stylesheet" href="assets/vendor/reveal.js-6.0.2/reset.css">
+<link rel="stylesheet" href="assets/vendor/reveal.js-6.0.2/reveal.css">
+<link rel="stylesheet" href="assets/css/tema-agentes.css">
+<link rel="stylesheet" href="assets/css/sesion4.css">
+</head>
+<body>
+<a class="boton-indice" href="index.html" data-con-tema data-enlace-indice aria-label="Volver al índice de la sesión">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>Índice</a>
+<div class="reveal" data-total-min="60">
+<div class="slides">
+
+<!-- 1. Portada -->
+<section data-min="0.5">
+  <div class="columnas c-60-40" style="height:100%">
+    <div class="portada">
+      <span class="antetitulo">Sesión 4 · Bloque 2</span>
+      <h1>El espectro de autonomía</h1>
+      <p class="subtitulo">LLM directo, flujo (workflow) o agente: quién decide la ruta, cuánto cuesta cada forma y cuándo conviene cada una.</p>
+      <div class="meta"><span class="etiqueta">60 minutos</span><span class="etiqueta violeta">Club de lectura al final</span><span class="etiqueta exito">Después: Laboratorio 4B</span></div>
+    </div>
+    <div class="escena3d escalera3d-envoltura" aria-label="Escalera de cuatro peldaños: LLM directo, flujo, agente y varios agentes">
+      <div class="escalera3d" style="transform: rotateX(58deg) rotateZ(var(--giro)) scale(.68)">
+        <div class="peldano" style="--i:0; --c: var(--acento)"></div>
+        <div class="peldano" style="--i:1; --c: color-mix(in srgb, var(--acento) 65%, var(--acento-2))"></div>
+        <div class="peldano" style="--i:2; --c: color-mix(in srgb, var(--acento) 30%, var(--acento-2))"></div>
+        <div class="peldano" style="--i:3; --c: var(--acento-2)"></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: en el bloque 4.1 vimos un agente por dentro. Hoy lo comparamos con formas más simples.</p>
+    <p>La escalera es el espectro de autonomía: LLM directo, flujo, agente y varios agentes. Cada peldaño da más libertad al modelo.</p>
+    <p>Minuto acumulado: 0.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 2. Del 4A al espectro -->
+<section data-min="0.5" class="diapo-programa">
+  <span class="antetitulo">Apertura · Del Laboratorio 4A y el club a este bloque</span>
+  <h2>El mismo ciclo, al lado de un flujo</h2>
+  <div class="programa" data-programa="mapa-42"></div>
+  <aside class="notes">
+    <p>Qué decir: en el 4A corriste un agente y leíste su traza. En el club discutimos flujos y agentes.</p>
+    <p>Clic 1: hoy la pregunta es quién decide la ruta. En el agente, el modelo. En el flujo, el código.</p>
+    <p>No uses cifras del laboratorio: cada estudiante obtuvo las suyas.</p>
+    <p>Minuto acumulado: 1 de 60.</p>
+  </aside>
+</section>
+
+<!-- 3. Tres formas de resolver una tarea -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · El espectro de autonomía</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="decision"></div></div>
+  <h2>Tres formas de resolver una tarea</h2>
+  <div class="espectro-flecha" aria-hidden="true"><span>menos autonomía</span><span>más autonomía</span></div>
+  <div class="columnas-3">
+    <div class="tarjeta acento fragment surgir"><h3 style="color:var(--acento)">LLM directo</h3><p class="mediano">Una sola llamada, como la capa 2.</p></div>
+    <div class="tarjeta fragment surgir" style="border-color: color-mix(in srgb, var(--acento-2) 45%, transparent)"><h3 style="color:color-mix(in srgb, var(--acento) 40%, var(--acento-2))">Flujo</h3><p class="mediano">Pasos fijos que decide el código. Algunos pasos usan un LLM.</p></div>
+    <div class="tarjeta acento-2 fragment surgir"><h3 style="color:var(--acento-2)">Agente</h3><p class="mediano">El modelo decide la ruta en cada paso.</p></div>
+  </div>
+  <p class="mediano texto-suave fragment surgir" style="margin-top:22px">Varios agentes coordinados son tema de la sesión 7.</p>
+  <aside class="notes">
+    <p>Qué decir: el espectro va de menos a más autonomía.</p>
+    <p>Clic 1: el LLM directo, una sola llamada. Clic 2: el flujo (workflow), con pasos fijos. Algunos pasos usan el modelo.</p>
+    <p>Clic 3: el agente, donde el modelo decide la ruta. Clic 4: varios agentes llegan en la sesión 7.</p>
+    <p>Minuto acumulado: 3 de 60.</p>
+  </aside>
+</section>
+
+<!-- 4. Flujo y agente, según Anthropic -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · El espectro de autonomía</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="decision"></div></div>
+  <h2>Flujo y agente, según Anthropic (2024)</h2>
+  <div class="columnas" style="align-items:center">
+    <div style="display:grid; gap:14px">
+      <blockquote class="cita fragment surgir">«Los flujos son sistemas donde los LLM y las herramientas se orquestan por rutas de código predefinidas.»</blockquote>
+      <blockquote class="cita violeta fragment surgir">«Los agentes son sistemas donde los LLM dirigen de forma dinámica sus propios procesos y el uso de herramientas, y mantienen el control de cómo cumplen las tareas.»</blockquote>
+    </div>
+    <figure class="figura">
+      <img src="assets/img/anthropic_agente_autonomo.png" alt="Diagrama de Anthropic: una persona habla con la llamada al LLM; el LLM actúa sobre el entorno y recibe su respuesta, hasta detenerse">
+      <figcaption>«Autonomous agent», el diagrama del agente en la lectura.</figcaption>
+    </figure>
+  </div>
+  <p class="mediano texto-suave" style="margin-top:12px">La sesión 1 lo resumió así: en un flujo, el código fija las rutas; en un agente, decide el modelo.</p>
+  <p class="credito">Anthropic (2024), <a href="https://www.anthropic.com/engineering/building-effective-agents"><em>Building effective agents</em></a>, sección «What are agents?». Traducción del curso. Diagrama © Anthropic.</p>
+  <aside class="notes">
+    <p>Qué decir: estas son las definiciones de la lectura del club anterior.</p>
+    <p>Clic 1: en un flujo, el código fija las rutas. Los LLM y las herramientas siguen caminos escritos de antemano.</p>
+    <p>Clic 2: en un agente, el modelo dirige su propio proceso y decide qué herramienta usar.</p>
+    <p>Cita original: «Workflows are systems where LLMs and tools are orchestrated through predefined code paths.»</p>
+    <p>«Agents, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks.»</p>
+    <p>Minuto acumulado: 5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 5. La misma tarea, tres formas -->
+<section data-min="4" class="diapo-programa">
+  <span class="antetitulo">Parte 1 · El espectro de autonomía · Animación</span>
+  <h2>La misma tarea, tres formas: el triaje de un reporte</h2>
+  <div class="programa" data-programa="tres-formas"></div>
+  <aside class="notes">
+    <p>Qué decir: la tarea del bloque es el triaje de un reporte de error de FotoNube, la app ficticia del curso.</p>
+    <p>Triaje es clasificar el reporte, buscar si es un problema conocido y responder a quien lo envió.</p>
+    <p>Clic 1: el LLM directo hace todo en una llamada. Clic 2: el flujo clasifica, busca solo si es un fallo y responde.</p>
+    <p>Clic 3: el agente usa dos herramientas: buscar problemas conocidos y asignar un equipo.</p>
+    <p>Clic 4: quién decide la ruta. Nadie en el LLM directo, el código en el flujo, el modelo en el agente.</p>
+    <p>Clic 5: los contadores. El agente da 5 pasos y cuesta unas 3.3 veces lo que cuesta el flujo.</p>
+    <p>Las respuestas salen de un modelo simulado. Los pasos salen de LangGraph y los tokens, de tiktoken. Ver ejemplos/triaje_s4.py.</p>
+    <p>Minuto acumulado: 9 de 60.</p>
+  </aside>
+</section>
+
+<!-- 6. Tu hipótesis de la ficha inicial -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · El espectro de autonomía</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="decision"></div></div>
+  <h2>Tu hipótesis de la ficha inicial</h2>
+  <div class="hipotesis">
+    <div class="tarjeta">
+      <p class="chico texto-suave">Ficha inicial · sesión 1</p>
+      <h3>¿Flujo o agente?</h3>
+      <p class="mediano">Tu primera respuesta, antes de ver un agente por dentro.</p>
+    </div>
+    <div class="flecha-sintesis" aria-hidden="true"></div>
+    <div class="tarjeta acento fragment surgir">
+      <p class="chico texto-suave">Capa 3 · bloques 4.1 y 4.2</p>
+      <h3>La decisión, con su razón</h3>
+      <p class="mediano">La revisas con los criterios de la parte 4 y la escribes en la sección 3.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: en la sesión 1, tu grupo escribió una hipótesis en el campo «¿Flujo o agente?».</p>
+    <p>Clic 1: la capa 3 la revisa. Puede cambiar, y eso está bien.</p>
+    <p>Minuto acumulado: 10 de 60.</p>
+  </aside>
+</section>
+
+<!-- 7. Las piezas de un grafo -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · Flujos y agentes como grafos</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="modelo,decision,herramientas"></div></div>
+  <h2>Las piezas de un grafo de LangGraph</h2>
+  <div class="piezas-langgraph">
+    <div class="tarjeta fragment surgir"><h3>El estado</h3><p>Lo que el grafo recuerda entre pasos.</p></div>
+    <div class="tarjeta fragment surgir"><h3>Los nodos</h3><p>Funciones que leen el estado y lo actualizan.</p></div>
+    <div class="tarjeta fragment surgir"><h3>Las aristas</h3><p>Dicen qué nodo sigue.</p></div>
+    <div class="tarjeta fragment surgir"><h3>Las aristas condicionales</h3><p>Una función que elige la ruta.</p></div>
+    <div class="tarjeta fragment surgir"><h3>START y END</h3><p>El inicio y el fin del grafo.</p></div>
+  </div>
+  <div class="columnas" style="margin-top:18px; align-items:center">
+    <blockquote class="cita fragment surgir">«Los nodos hacen el trabajo; las aristas deciden qué corre después.»</blockquote>
+    <p class="fragment surgir" style="text-align:right"><span class="logo-esquina"><img src="assets/img/logo_langgraph.svg" alt="Logotipo de LangGraph"></span></p>
+  </div>
+  <p class="credito">Documentación de LangGraph, <a href="https://docs.langchain.com/oss/python/langgraph/graph-api">Graph API</a>: «nodes do the work; edges decide what runs next». Traducción del curso.</p>
+  <aside class="notes">
+    <p>Qué decir: un grafo de LangGraph tiene cinco piezas.</p>
+    <p>Clic 1: el estado. Clic 2: los nodos. Clic 3: las aristas. Clic 4: las aristas condicionales. Clic 5: START y END.</p>
+    <p>Clic 6 y 7: la frase de la documentación lo resume.</p>
+    <p>Minuto acumulado: 12 de 60.</p>
+  </aside>
+</section>
+
+<!-- 8. Construir un grafo -->
+<section data-min="3" class="diapo-programa">
+  <span class="antetitulo">Parte 2 · Flujos y agentes como grafos · Animación</span>
+  <h2>Construir un grafo: el flujo del triaje</h2>
+  <div class="programa" data-programa="construir-grafo"></div>
+  <aside class="notes">
+    <p>Qué decir: armamos el flujo del triaje pieza por pieza.</p>
+    <p>Clic 1: el estado, con cuatro campos. Clic 2: tres nodos. Clasificar y responder usan el LLM; buscar es código.</p>
+    <p>Clic 3: la arista de inicio. Clic 4: la arista condicional, que elige entre buscar y responder.</p>
+    <p>Clic 5: de buscar a responder. Clic 6: de responder al fin.</p>
+    <p>El dibujo coincide con draw_mermaid() del grafo real.</p>
+    <p>Minuto acumulado: 15 de 60.</p>
+  </aside>
+</section>
+
+<!-- 9. Leer un grafo corto -->
+<section data-min="4" class="diapo-programa">
+  <span class="antetitulo">Parte 2 · Flujos y agentes como grafos · Programa</span>
+  <h2>Leer un grafo corto</h2>
+  <div class="programa" data-programa="leer-grafo"></div>
+  <aside class="notes">
+    <p>Qué decir: ahora leemos el código del mismo grafo. Son 12 líneas. No hace falta escribirlas.</p>
+    <p>Clic 1: el estado. Clic 2: los tres nodos. Clic 3: la arista de inicio.</p>
+    <p>Clic 4: la función de ruta. Clic 5: la arista condicional, que usa esa función.</p>
+    <p>Clic 6: las aristas fijas. Clic 7: compilar y correr.</p>
+    <p>El código corre con langchain 1.5.0 y langgraph 1.2.22. La categoría sale de un modelo simulado.</p>
+    <p>Minuto acumulado: 19 de 60.</p>
+  </aside>
+</section>
+
+<!-- 10. Un agente también es un grafo -->
+<section data-min="2" class="diapo-programa">
+  <span class="antetitulo">Parte 2 · Flujos y agentes como grafos</span>
+  <h2>Un agente también es un grafo</h2>
+  <div class="programa" data-programa="flujo-agente"></div>
+  <p class="mediano texto-suave" style="margin-top:4px">LangGraph permite mezclar: un flujo con un paso agente. La sesión 1 lo dijo así: un solo grafo para flujos y agentes.</p>
+  <aside class="notes">
+    <p>Qué decir: a la izquierda, el flujo del triaje. A la derecha, el grafo de create_agent del bloque 4.1.</p>
+    <p>Clic 1: en el flujo, la arista condicional es código. La función ruta lee la categoría.</p>
+    <p>Clic 2: en el agente, la decide la respuesta del modelo. Si pidió herramientas, sigue tools.</p>
+    <p>Un nodo de un flujo puede ser un agente completo. Lo veremos en el grafo del proyecto.</p>
+    <p>Minuto acumulado: 21 de 60.</p>
+  </aside>
+</section>
+
+<!-- 11. Un nodo se prueba solo -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · Flujos y agentes como grafos</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="modelo"></div></div>
+  <h2>Un nodo se prueba solo</h2>
+  <pre class="codigo-figura"><span class="k">salida</span> = triaje.nodes[<span class="s">"clasificar"</span>].invoke({<span class="s">"reporte"</span>: REPORTES[<span class="s">"R-01"</span>]})
+print(salida)  <span class="c"># {'categoria': 'fallo de la app'}</span></pre>
+  <p class="mediano" style="margin-top:18px">Con una entrada fija, cada nodo se prueba aparte del grafo. El Laboratorio 4B lo hace.</p>
+  <p class="mediano texto-suave" style="margin-top:8px">Así se prueba cada nodo en la capa 3 (Anexo J.4). <span class="marca-ilustrativo en-diapositiva">Respuesta simulada</span></p>
+  <p class="credito">Documentación de LangGraph: <a href="https://docs.langchain.com/oss/python/langgraph/test">pruebas</a>. Probado con langgraph 1.2.22.</p>
+  <aside class="notes">
+    <p>Qué decir: un grafo compilado deja probar cada nodo por separado, con nodes y el nombre del nodo.</p>
+    <p>Aquí probamos clasificar con el reporte R-01. Devuelve la categoría.</p>
+    <p>Es la primera prueba de la capa 3: cada nodo, con entradas fijas.</p>
+    <p>Minuto acumulado: 22 de 60.</p>
+  </aside>
+</section>
+
+<!-- 12. Cuánto gasta cada forma -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · El precio de la autonomía</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="limite"></div></div>
+  <h2>Cuánto gasta cada forma</h2>
+  <p class="mediano texto-suave">En la sesión 1 vimos que un agente gasta cerca de 4 veces los tokens de un chat. En el triaje de R-01:</p>
+  <div class="barras barras-costo" style="margin-top:14px">
+    <div class="barra"><span>LLM directo</span><span class="pista"><span class="valor" style="--v:39%"></span></span><span class="num">USD 0.000056</span></div>
+    <div class="barra"><span>Flujo</span><span class="pista"><span class="valor" style="--v:30%"></span></span><span class="num">USD 0.000044</span></div>
+    <div class="barra"><span>Agente</span><span class="pista"><span class="valor" style="--v:100%"></span></span><span class="num">USD 0.000144</span></div>
+  </div>
+  <p class="mediano fragment surgir" style="margin-top:18px">La latencia también crece: cada paso espera una respuesta del modelo o de una herramienta.</p>
+  <p class="credito">Corrida con un modelo simulado. Tokens con o200k_base y precios de Claude Haiku 5.5. Sesión 1: Anthropic (2025), sistema de investigación multiagente.</p>
+  <aside class="notes">
+    <p>Qué decir: la sesión 1 mostró que un agente gasta cerca de 4 veces los tokens de un chat. Varios agentes gastan cerca de 15 veces.</p>
+    <p>En nuestro triaje, el agente cuesta unas 3.3 veces lo que cuesta el flujo. El LLM directo cuesta más que el flujo porque lleva todo en un solo prompt.</p>
+    <p>Clic 1: la latencia también crece con cada paso.</p>
+    <p>Minuto acumulado: 23 de 60.</p>
+  </aside>
+</section>
+
+<!-- 13. La cuenta de los errores -->
+<section data-min="3" class="diapo-programa">
+  <span class="antetitulo">Parte 3 · El precio de la autonomía · Programa</span>
+  <h2>Los errores se acumulan</h2>
+  <div class="programa" data-programa="cuenta-errores"></div>
+  <p class="nota-metodo recuadro" style="margin-top:12px"><b>Método.</b> La cuenta supone pasos independientes. Un agente real puede corregir un error en el paso siguiente.</p>
+  <aside class="notes">
+    <p>Qué decir: si cada paso acierta con probabilidad p, n pasos seguidos aciertan con p elevado a n.</p>
+    <p>Clic 1: con p = 0.99, a los 20 pasos acierta el 82 % de las veces.</p>
+    <p>Clic 2: con p = 0.95, a los 10 pasos acierta el 60 %. Clic 3: con p = 0.90, a los 20 pasos, el 12 %.</p>
+    <p>Clic 4: con p = 0.80, a los 20 pasos casi nunca acierta.</p>
+    <p>Es una cuenta, no una medición. Anthropic (2024) lo dice así: la autonomía trae costos más altos y errores que se acumulan.</p>
+    <p>Minuto acumulado: 26 de 60.</p>
+  </aside>
+</section>
+
+<!-- 14. La consistencia cae al repetir -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · El precio de la autonomía · Evidencia</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="limite"></div></div>
+  <h2>La consistencia cae al repetir</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <figure class="figura figura-papel" style="padding:6px 10px">
+      <img src="assets/img/taubench_passk.svg" alt="Figura 4 de τ-bench: pass^k baja y pass@k sube al crecer k, para cinco modelos en τ-retail" style="background:#fff; border:0; box-shadow:none; aspect-ratio: 2 / 1">
+    </figure>
+    <div class="cifras-lado">
+      <div class="cifra-grande fragment surgir"><b>61.2 %</b><span>gpt-4o en τ-retail: acierta en un intento (pass^1)</span></div>
+      <div class="cifra-grande alerta fragment surgir"><b>&lt; 25 %</b><span>acierta en los 8 intentos (pass^8)</span></div>
+    </div>
+  </div>
+  <p class="mediano texto-suave" style="margin-top:12px">pass^k es la probabilidad de acertar en los k intentos. La vimos en la sesión 2.</p>
+  <p class="credito">Yao et al. (2025), <a href="https://arxiv.org/abs/2406.12045">τ-bench</a>, figura 4: pass^k (continua) y pass@k (punteada). ICLR 2025. Licencia CC BY 4.0. Modelos de 2024.</p>
+  <aside class="notes">
+    <p>Qué decir: τ-bench simula la atención al cliente de una tienda y de una aerolínea. Repite cada tarea varias veces.</p>
+    <p>Las líneas continuas son pass^k: bajan al crecer k. Las punteadas son pass@k, acertar al menos una vez: suben.</p>
+    <p>Clic 1: gpt-4o acierta el 61.2 % en un intento. Clic 2: acertar en los 8 intentos baja a menos del 25 %.</p>
+    <p>Para un agente que actúa por una persona, importa pass^k.</p>
+    <p>Matiz: el repositorio advierte que sus tareas están desactualizadas; τ²-bench las corrigió.</p>
+    <p>Minuto acumulado: 28 de 60.</p>
+  </aside>
+</section>
+
+<!-- 15. Más complejo no siempre es mejor -->
+<section data-min="2" class="diapo-programa">
+  <span class="antetitulo">Parte 3 · El precio de la autonomía · Evidencia</span>
+  <h2>Más complejo no siempre es mejor</h2>
+  <div class="programa" data-programa="costo-aciertos"></div>
+  <p class="nota-metodo recuadro" style="margin-top:8px"><b>Método.</b> HumanEval: 164 problemas de programación, 5 corridas y precios de abril de 2024. Los autores advierten que en tareas más difíciles podría cambiar.</p>
+  <p class="credito">Datos: Kapoor et al. (2025), <a href="https://arxiv.org/abs/2407.01502"><em>AI Agents That Matter</em></a>, tabla A1. TMLR. Gráfico del curso.</p>
+  <aside class="notes">
+    <p>Qué decir: Kapoor et al. compararon agentes complejos con líneas base simples, como reintentar.</p>
+    <p>Clic 1: los agentes complejos. LATS acierta el 88 % y cuesta USD 134.50.</p>
+    <p>Clic 2: las líneas base simples. Warming, que reintenta subiendo la temperatura, acierta el 93.2 % por USD 2.45.</p>
+    <p>Su conclusión: hay que medir el costo junto con los aciertos. «La exactitud sola no identifica el progreso».</p>
+    <p>Minuto acumulado: 30 de 60.</p>
+  </aside>
+</section>
+
+<!-- 16. Los agentes en producción -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · El precio de la autonomía · Evidencia</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="limite"></div></div>
+  <h2>Los agentes en producción dan pocos pasos</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <div class="programa" data-programa="pasos-produccion"></div>
+    <div class="cifras-lado">
+      <div class="cifra-grande"><b>68 %</b><span>da como máximo 10 pasos antes de que intervenga una persona</span></div>
+      <div class="cifra-grande"><b>47 %</b><span>da menos de 5</span></div>
+    </div>
+  </div>
+  <p class="nota-metodo recuadro" style="margin-top:12px"><b>Método.</b> Encuesta a equipos con agentes en producción o en piloto. Esta pregunta tuvo 60 respuestas.</p>
+  <p class="credito">Pan et al. (2026), <a href="https://arxiv.org/abs/2512.04123"><em>Measuring Agents in Production</em></a>, figura 7(a). ICML 2026. Licencia CC BY 4.0. Gráfico del curso.</p>
+  <aside class="notes">
+    <p>Qué decir: un estudio de 2026 preguntó a equipos con agentes en producción cuántos pasos dan sus agentes.</p>
+    <p>La mayoría da pocos pasos antes de que una persona revise. Los equipos limitan los pasos para controlar el costo, la latencia y los errores.</p>
+    <p>Los mismos autores dicen que la confiabilidad es el principal problema que reportan los equipos.</p>
+    <p>Minuto acumulado: 31 de 60.</p>
+  </aside>
+</section>
+
+<!-- 17. Empieza por lo más simple -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · Los criterios de decisión</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="decision"></div></div>
+  <h2>Empieza por lo más simple</h2>
+  <blockquote class="cita">«Recomendamos buscar la solución más simple posible, y aumentar la complejidad solo cuando haga falta. Eso puede significar no construir sistemas agénticos.»
+    <footer>Anthropic (2024), sección «When (and when not) to use agents». Traducción del curso.</footer></blockquote>
+  <p class="mediano fragment surgir" style="margin-top:20px">El club ya discutió la lectura. Aquí la aplicamos con evidencia: la de la parte 3.</p>
+  <p class="credito">Original: «we recommend finding the simplest solution possible, and only increasing complexity when needed. This might mean not building agentic systems at all.»</p>
+  <aside class="notes">
+    <p>Qué decir: la regla de partida es empezar por lo más simple.</p>
+    <p>La misma sección dice que los sistemas agénticos cambian latencia y costo por un mejor desempeño. Hay que ver si ese cambio conviene.</p>
+    <p>Clic 1: ahora tenemos cifras para decidirlo.</p>
+    <p>Minuto acumulado: 32.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 18. Tres criterios y el árbol -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · Los criterios de decisión · Repaso</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="decision"></div></div>
+  <h2>Tres criterios y el árbol de la sesión 1</h2>
+  <div class="columnas-3">
+    <div class="tarjeta acento-2"><h3 style="color:var(--acento-2)">Decisiones complejas</h3><p class="mediano">Juicio, excepciones y contexto.</p></div>
+    <div class="tarjeta acento-2"><h3 style="color:var(--acento-2)">Reglas difíciles de mantener</h3><p class="mediano">Tantas reglas que cambiarlas cuesta.</p></div>
+    <div class="tarjeta acento-2"><h3 style="color:var(--acento-2)">Mucha información no estructurada</h3><p class="mediano">Lenguaje natural, documentos o conversaciones.</p></div>
+  </div>
+  <p class="mediano" style="margin-top:22px">Si no se cumple ninguno, puede bastar una solución determinista (OpenAI, 2025).</p>
+  <p class="mediano texto-suave">El árbol de decisión hace tres preguntas: ¿basta una llamada?, ¿los pasos son fijos?, ¿el camino depende de lo que encuentra?</p>
+  <p class="credito">OpenAI (2025), <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf"><em>A practical guide to building agents</em></a>, p. 6. <a href="../Sesion%201/charla2_proyecto_agentico.html#/9">Sesión 1, charla 2</a>.</p>
+  <aside class="notes">
+    <p>Qué decir: un repaso de la sesión 1. Son los tres criterios de OpenAI para construir un agente.</p>
+    <p>Y el árbol de decisión, que la sesión 1 cerró con una promesa: retomarlo con laboratorios. Hoy lo cumplimos.</p>
+    <p>Minuto acumulado: 34 de 60.</p>
+  </aside>
+</section>
+
+<!-- 19. El árbol con evidencia -->
+<section data-min="3" class="diapo-programa">
+  <span class="antetitulo">Parte 4 · Los criterios de decisión · Animación</span>
+  <h2>El árbol con evidencia: el triaje de R-01</h2>
+  <div class="programa" data-programa="arbol-evidencia"></div>
+  <aside class="notes">
+    <p>Qué decir: recorremos el árbol con la tarea del bloque. En cada rama, lo que cuesta.</p>
+    <p>Clic 1: ¿basta una llamada? Podría, si todos los problemas conocidos caben en el prompt. Ya cuesta más que el flujo.</p>
+    <p>Clic 2: ¿los pasos son fijos? Sí: clasificar, buscar si es un fallo y responder. Es un flujo.</p>
+    <p>Clic 3: un agente costaría unas 3.3 veces lo que cuesta el flujo, y daría más pasos. Más pasos acumulan más errores.</p>
+    <p>Clic 4: con R-01, el árbol llega a un flujo. El Laboratorio 4B lo pone a prueba con ocho reportes, incluido uno fuera de las rutas.</p>
+    <p>Minuto acumulado: 37 de 60.</p>
+  </aside>
+</section>
+
+<!-- 20. Cuándo sí conviene un agente -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · Los criterios de decisión</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="decision"></div></div>
+  <h2>Cuándo sí conviene un agente</h2>
+  <div class="columnas" style="align-items:center">
+    <blockquote class="cita violeta">«Los agentes sirven para problemas abiertos, donde es difícil o imposible predecir cuántos pasos hacen falta, y donde no puedes fijar una ruta en el código.»
+      <footer>Anthropic (2024), subsección «Agents». Traducción del curso.</footer></blockquote>
+    <figure class="figura">
+      <img src="assets/img/langgraph_flujos_y_agentes.png" alt="Diagrama de LangGraph: a la izquierda, flujos con rutas fijas, como el encadenamiento y el enrutamiento; a la derecha, un agente que dirige sus acciones con la respuesta del entorno">
+      <figcaption>Flujos y agentes en la documentación de LangGraph.</figcaption>
+    </figure>
+  </div>
+  <p class="mediano texto-suave" style="margin-top:10px">Los patrones de flujo, como el encadenamiento y el enrutamiento, son de la sesión 7.</p>
+  <p class="credito">Original: «open-ended problems where it's difficult or impossible to predict the required number of steps, and where you can't hardcode a fixed path». Diagrama: <a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">LangGraph</a>, licencia MIT.</p>
+  <aside class="notes">
+    <p>Qué decir: un agente conviene cuando no sabes de antemano cuántos pasos necesita la tarea, ni cuáles.</p>
+    <p>El diagrama de LangGraph muestra flujos a la izquierda y un agente a la derecha. Los patrones se estudian en la sesión 7.</p>
+    <p>Minuto acumulado: 38 de 60.</p>
+  </aside>
+</section>
+
+<!-- 21. La tabla común gana una columna -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · Los criterios de decisión</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="decision"></div></div>
+  <h2>La tabla común gana una columna</h2>
+  <div class="tabla-comun">
+    <span>sesion</span><span>laboratorio</span><span>variante</span><span class="nueva fragment surgir">forma</span><span>caso_id</span><span>etapa</span><span>resultado</span><span>pasos</span><span>costo_usd</span><span>latencia_s</span><span>…</span>
+  </div>
+  <div class="columnas-3 fragment surgir" style="margin-top:22px">
+    <p class="valor-forma"><code>llm_directo</code></p>
+    <p class="valor-forma"><code>flujo</code></p>
+    <p class="valor-forma"><code>agente</code></p>
+  </div>
+  <p class="mediano" style="margin-top:18px">El Laboratorio 4B hace su primera entrada. Las sesiones 5 a 7 siguen llenándola.</p>
+  <p class="credito">Esquema de la tabla de resultados: Anexo J.7 del curso.</p>
+  <aside class="notes">
+    <p>Qué decir: la tabla de resultados del curso suma la columna forma.</p>
+    <p>Clic 1: la columna. Clic 2: sus tres valores.</p>
+    <p>Así se comparan las formas con los mismos casos, a lo largo del curso.</p>
+    <p>Minuto acumulado: 39 de 60.</p>
+  </aside>
+</section>
+
+<!-- 22. La decisión de la capa 3 -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · La capa 3, parte 2</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="pedido,modelo,decision,herramientas,respuesta,limite"></div></div>
+  <h2>La decisión: qué partes son flujo y cuáles agente</h2>
+  <ol class="pasos-ficha">
+    <li class="fragment surgir"><b>Lista los pasos</b> de tu proyecto, de la entrada a la salida.</li>
+    <li class="fragment surgir"><b>Recorre el árbol</b> con cada paso: ¿basta una llamada?, ¿es fijo?, ¿depende de lo que encuentra?</li>
+    <li class="fragment surgir"><b>Revisa los tres criterios</b> donde dudes.</li>
+    <li class="fragment surgir"><b>Escribe la decisión y su razón</b> en la sección 3 de la ficha.</li>
+  </ol>
+  <aside class="notes">
+    <p>Qué decir: la parte 2 de la capa empieza por la decisión.</p>
+    <p>Clic 1 a 4: listar los pasos, recorrer el árbol, revisar los criterios y escribir la razón.</p>
+    <p>Un proyecto puede ser un flujo con un solo paso agente. Eso también es una decisión válida.</p>
+    <p>Minuto acumulado: 41 de 60.</p>
+  </aside>
+</section>
+
+<!-- 23. El grafo del proyecto: un ejemplo -->
+<section data-min="2" class="diapo-programa">
+  <span class="antetitulo">Parte 5 · La capa 3, parte 2 · Ejemplo</span>
+  <h2>El grafo del proyecto: un ejemplo</h2>
+  <div class="programa" data-programa="grafo-proyecto"></div>
+  <aside class="notes">
+    <p>Qué decir: así se ve el grafo de un proyecto en la ficha. Es un ejemplo con la tarea del bloque.</p>
+    <p>Supón que los fallos nuevos piden varias búsquedas. Entonces investigar sería un paso agente dentro del flujo.</p>
+    <p>Las aristas punteadas son condicionales. Cada parte dice si es flujo o agente, y por qué.</p>
+    <p>El grafo se dibuja a mano o con Mermaid.</p>
+    <p>Minuto acumulado: 43 de 60.</p>
+  </aside>
+</section>
+
+<!-- 24. El esqueleto y la plantilla -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · La capa 3, parte 2</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="pedido,modelo,decision,herramientas,respuesta,limite"></div></div>
+  <h2>El esqueleto en LangGraph</h2>
+  <div class="columnas" style="align-items:start">
+    <div class="tarjeta acento">
+      <h3 style="color:var(--acento)">La plantilla del curso</h3>
+      <p class="mediano">Construyes el esqueleto de tu grafo con la plantilla de la capa 3. Se publica con los laboratorios.</p>
+    </div>
+    <ul class="mediano">
+      <li class="fragment surgir">Los nodos y las aristas de tu grafo.</li>
+      <li class="fragment surgir">Las herramientas pueden ser simuladas: se construyen en la capa 4.</li>
+      <li class="fragment surgir">Se permite el vibe coding (generar código describiéndolo), siempre con pruebas.</li>
+    </ul>
+  </div>
+  <p class="credito">Vibe coding con pruebas: Anexo A.6 del curso.</p>
+  <aside class="notes">
+    <p>Qué decir: el esqueleto es el grafo que corre, aunque sus piezas sean simples.</p>
+    <p>La plantilla del curso viene con los laboratorios de la sesión 4. No mostramos su código: llega con ellos.</p>
+    <p>Clic 1 a 3: los nodos y las aristas, las herramientas simuladas y el vibe coding con pruebas.</p>
+    <p>Minuto acumulado: 45 de 60.</p>
+  </aside>
+</section>
+
+<!-- 25. Las pruebas de la capa 3 -->
+<section data-min="3" class="diapo-programa">
+  <span class="antetitulo">Parte 5 · La capa 3, parte 2 · Animación</span>
+  <h2>Las pruebas de la capa 3</h2>
+  <div class="programa" data-programa="pruebas-capa3"></div>
+  <aside class="notes">
+    <p>Qué decir: las pruebas de la capa 3 se organizan así.</p>
+    <p>Clic 1: cada nodo, con entradas fijas. Clic 2: la ruta esperada en los casos del grupo.</p>
+    <p>Clic 3: la condición de parada y el límite de pasos. Clic 4: un caso que no necesita herramientas.</p>
+    <p>Clic 5: cada prueba queda en la tabla de resultados, con las columnas del Anexo J.7 que necesita.</p>
+    <p>Los resultados de la cuadrícula son ilustrativos. La evaluación se practica en los laboratorios.</p>
+    <p>Minuto acumulado: 48 de 60.</p>
+  </aside>
+</section>
+
+<!-- 26. Si basta un flujo, y cómo trabajar -->
+<section data-min="2">
+  <span class="antetitulo">Parte 5 · La capa 3, parte 2 · En grupo</span>
+  <h2>Si basta un flujo, y cómo trabajar</h2>
+  <div class="columnas c-40-60" style="align-items:start">
+    <div class="tarjeta acento-2">
+      <h3 style="color:var(--acento-2)">Si basta un flujo</h3>
+      <p class="mediano">El criterio puede mostrar que tu proyecto no necesita un agente. Ajusta la idea con el docente en esta capa.</p>
+    </div>
+    <ul class="casillas mediano">
+      <li class="fragment marcar"><span class="casilla"></span><span>La clave del curso vive en un archivo <code>.env</code>. Nunca va en el código ni se publica.</span></li>
+      <li class="fragment marcar"><span class="casilla"></span><span>Mientras desarrollan, graben respuestas y trabajen con ellas.</span></li>
+      <li class="fragment marcar"><span class="casilla"></span><span>Los datos son sintéticos o anonimizados.</span></li>
+      <li class="fragment marcar"><span class="casilla"></span><span>El código puede partir de los laboratorios 4A y 4B.</span></li>
+    </ul>
+  </div>
+  <p class="credito">Anexos A.7 (clave), C.1 (grabaciones) y C.7 (datos) del curso.</p>
+  <aside class="notes">
+    <p>Qué decir: si el criterio dice que basta un flujo, no fuerces un agente. Ajusten la idea con el docente.</p>
+    <p>Clic 1 a 4: la clave, las grabaciones, los datos y el código de los laboratorios.</p>
+    <p>Minuto acumulado: 50 de 60.</p>
+  </aside>
+</section>
+
+<!-- 27. Qué entregas -->
+<section data-min="2">
+  <span class="antetitulo">Parte 5 · La capa 3</span>
+  <h2>Qué entregas al inicio del bloque 5.1</h2>
+  <div class="columnas">
+    <div class="tarjeta acento">
+      <h3>La sección 3 de la ficha</h3>
+      <ul class="mediano"><li>El dibujo del grafo</li><li>Qué es flujo y qué es agente, y por qué</li><li>Las pruebas de cada nodo y la ruta esperada</li><li>La condición de parada</li></ul>
+      <p class="mediano" style="margin-top:10px"><b>Y el código de la capa</b>, con sus resultados.</p>
+    </div>
+    <div>
+      <p class="mediano">Vale el <b>5 %</b> de la calificación. Se revisa con los criterios del Anexo D:</p>
+      <div class="criterios-capa">
+        <div class="criterio fragment surgir" style="--w: 40%"><span>Funciona según su criterio de éxito</span><b>40 %</b></div>
+        <div class="criterio fragment surgir" style="--w: 40%"><span>Las pruebas están completas y corridas</span><b>40 %</b></div>
+        <div class="criterio fragment surgir" style="--w: 20%"><span>La ficha está al día</span><b>20 %</b></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: esto entregan al inicio del bloque 5.1. La capa completa: las partes 1 y 2.</p>
+    <p>Clic 1 a 3: los criterios del Anexo D.</p>
+    <p>La consigna completa está en el trabajo independiente del bloque 4.2.</p>
+    <p>Minuto acumulado: 52 de 60.</p>
+  </aside>
+</section>
+
+<!-- 28. Síntesis -->
+<section data-min="1" class="diapo-programa">
+  <span class="antetitulo">Cierre</span>
+  <h2>La sesión 4 en tres ideas</h2>
+  <div class="programa" data-programa="mapa-sintesis-42" style="max-width:980px"></div>
+  <div class="columnas-3 ideas-cierre">
+    <div class="tarjeta acento fragment surgir"><h3>Quién decide la ruta</h3><p class="chico">El código en un flujo, el modelo en un agente.</p></div>
+    <div class="tarjeta alerta fragment surgir"><h3>El precio de la autonomía</h3><p class="chico">Más pasos, más costo y errores que se acumulan.</p></div>
+    <div class="tarjeta exito fragment surgir"><h3>Lo más simple primero</h3><p class="chico">Un agente solo donde no se puede fijar la ruta.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la sesión 4 en tres ideas, sobre el mapa completo.</p>
+    <p>Clic 1 a 3: quién decide la ruta, el precio de la autonomía y lo más simple primero.</p>
+    <p>Minuto acumulado: 53 de 60.</p>
+  </aside>
+</section>
+
+<!-- 29. La lectura del bloque 5.1 -->
+<section data-min="1">
+  <span class="antetitulo">Cierre · Lectura del bloque 5.1</span>
+  <h2>Para el próximo bloque: las herramientas</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <div class="tarjeta acento-2">
+      <h3>Anthropic (Ken Aizawa) (2025, 11 de septiembre)</h3>
+      <p class="mediano"><em>Writing effective tools for AI agents</em>.</p>
+      <p class="chico texto-suave" style="margin-top:10px">Unas 3 200 palabras. Solo en inglés.</p>
+    </div>
+    <div>
+      <p class="mediano">Cómo escribir buenas herramientas para tu agente.</p>
+      <p class="mediano">Las dos preguntas guía están en el trabajo independiente.</p>
+    </div>
+  </div>
+  <p class="credito"><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">anthropic.com/engineering/writing-tools-for-agents</a></p>
+  <aside class="notes">
+    <p>Qué decir: la lectura del bloque 5.1 trata de las herramientas, la capa 4.</p>
+    <p>No adelantes sus ideas: se discuten en el club del bloque 5.1.</p>
+    <p>Hoy la página firma «Ken A». La versión original firmaba Ken Aizawa.</p>
+    <p>Minuto acumulado: 54 de 60.</p>
+  </aside>
+</section>
+
+<!-- 30. Anuncio del Laboratorio 4B -->
+<section data-min="1">
+  <span class="antetitulo">Después del club · 60 minutos en clase</span>
+  <h2>Laboratorio 4B: ¿LLM, flujo o agente?</h2>
+  <div class="anuncio-lab">
+    <ul>
+      <li><b>Practicas</b> resolver el triaje de los reportes de FotoNube de tres formas: un LLM directo, un flujo con rutas fijas y un agente.</li>
+      <li><b>Configuras</b> los casos y la forma que se ejecuta.</li>
+      <li><b>Mides</b> la tasa de éxito, los pasos, el costo, la latencia y las intervenciones humanas. Es la primera entrada de la tabla común.</li>
+    </ul>
+    <div class="tarjeta acento">
+      <p class="mediano">No escribes código a mano: lees, ejecutas y configuras.</p>
+      <p class="mediano" style="margin-top:10px">Sin clave de API, el notebook usa respuestas grabadas. Con la clave del curso, corre en vivo.</p>
+      <p class="mediano" style="margin-top:10px">La traza se lee dentro del notebook, sin cuenta en la nube.</p>
+      <p class="chico texto-suave" style="margin-top:10px">El notebook trae sus pruebas de funcionamiento y de robustez.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: después del club, el laboratorio. Dura 60 minutos en clase.</p>
+    <p>Es la práctica de las partes 1 a 4: comparar las tres formas con los mismos casos.</p>
+    <p>No muestres resultados: el laboratorio se hace en clase.</p>
+    <p>Fuente: Anexo B, Laboratorio 4B.</p>
+    <p>Minuto acumulado: 55 de 60.</p>
+  </aside>
+</section>
+
+<!-- 31. Club de lectura -->
+<section>
+  <section data-min="5">
+    <span class="antetitulo">Club de lectura · 5 minutos</span>
+    <h2>Club de lectura: OpenAI (2025)</h2>
+    <p class="chico texto-suave" style="margin:-6px 0 12px"><em>A practical guide to building agents</em>. PDF de 34 páginas, solo en inglés. <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">cdn.openai.com</a></p>
+    <ol class="preguntas-club">
+      <li><b>Las condiciones de salida.</b> La guía dice que el ciclo de un agente corre hasta una condición de salida. ¿Cuáles tendrá tu agente, además de la respuesta final?</li>
+      <li><b>Un modelo para cada paso.</b> La guía recomienda empezar con el modelo más capaz y luego probar modelos más pequeños. ¿Qué nodo de tu grafo podría usar un modelo más barato, y cómo lo comprobarías?</li>
+    </ol>
+    <p class="mediano texto-acento" style="margin-top:14px">Después del club: Laboratorio 4B.</p>
+    <aside class="notes">
+      <p>Pregunta 1 y el Laboratorio 4A: allí el agente terminó al responder, o lo detuvo el límite de llamadas. La guía lo trata en la sección «Orchestration», p. 14.</p>
+      <p>Hilos para profundizar: la guía nombra varias condiciones de salida. ¿Qué haría tu agente si una herramienta falla dos veces?</p>
+      <p>Pregunta 2 y el Laboratorio 4A: allí vieron los tokens de cada llamada al modelo. La guía lo trata en «Selecting your models», p. 8.</p>
+      <p>Hilos para profundizar: ¿con qué casos de la capa 1 compararías los dos modelos? ¿Qué medida usarías?</p>
+      <p>No respondas las preguntas: la respuesta es de los estudiantes.</p>
+      <p>Cierra con la transición: «Ahora comparamos las tres formas con datos, en el Laboratorio 4B».</p>
+      <p>Minuto acumulado: 60 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0">
+    <span class="antetitulo">Para profundizar</span>
+    <h2>Referencias</h2>
+    <div class="referencias compactas">
+      <p>OpenAI (2025, abril). <em>A practical guide to building agents</em>. <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">PDF</a> · Crítica de LangChain: Chase (2025), <a href="https://www.langchain.com/blog/how-to-think-about-agent-frameworks"><em>How to think about agent frameworks</em></a></p>
+      <p>Anthropic (Erik Schluntz y Barry Zhang) (2024, 19 de diciembre). <em>Building effective agents</em>. <a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com</a></p>
+      <p>Anthropic (Ken Aizawa) (2025, 11 de septiembre). <em>Writing effective tools for AI agents</em>. <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">anthropic.com</a></p>
+      <p>Yao, Shinn, Razavi y Narasimhan (2025). <em>τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</em>. ICLR. <a href="https://arxiv.org/abs/2406.12045">arxiv.org</a></p>
+      <p>Kapoor, Stroebl, Siegel, Nadgir y Narayanan (2025). <em>AI Agents That Matter</em>. TMLR. <a href="https://arxiv.org/abs/2407.01502">arxiv.org</a></p>
+      <p>Pan et al. (2026). <em>Measuring Agents in Production</em>. ICML. <a href="https://arxiv.org/abs/2512.04123">arxiv.org</a></p>
+      <p>LangGraph. <a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">Flujos y agentes</a> · <a href="https://docs.langchain.com/oss/python/langgraph/graph-api">Graph API</a> · <a href="https://docs.langchain.com/oss/python/langgraph/test">Pruebas</a></p>
+      <p>LangChain. <a href="https://docs.langchain.com/oss/python/langchain/agents">Agentes</a> · Huyen, C. (2024). <em>AI Engineering</em>. O'Reilly. Capítulo 6.</p>
+    </div>
+    <aside class="notes"><p>Referencias del bloque, sin tiempo de clase. Consulta: 29 de noviembre de 2026.</p></aside>
+  </section>
+</section>
+
+</div>
+</div>
+<script src="assets/vendor/reveal.js-6.0.2/reveal.js"></script>
+<script src="assets/vendor/reveal.js-6.0.2/plugin/notes.js"></script>
+<script src="assets/vendor/react-18.3.1/react.production.min.js"></script>
+<script src="assets/vendor/react-18.3.1/react-dom.production.min.js"></script>
+<script src="assets/js/programas.js"></script>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>

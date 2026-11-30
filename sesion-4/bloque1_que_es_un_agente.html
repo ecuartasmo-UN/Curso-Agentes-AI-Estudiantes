@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 4 · Bloque 1: qué es un agente</title>
+<script src="assets/js/tema.js"></script>
+<link rel="stylesheet" href="assets/vendor/reveal.js-6.0.2/reset.css">
+<link rel="stylesheet" href="assets/vendor/reveal.js-6.0.2/reveal.css">
+<link rel="stylesheet" href="assets/css/tema-agentes.css">
+<link rel="stylesheet" href="assets/css/sesion4.css">
+</head>
+<body>
+<a class="boton-indice" href="index.html" data-con-tema data-enlace-indice aria-label="Volver al índice de la sesión">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>Índice</a>
+<div class="reveal" data-total-min="60">
+<div class="slides">
+
+<!-- 1. Portada -->
+<section data-min="0.5">
+  <div class="columnas c-60-40" style="height:100%">
+    <div class="portada">
+      <span class="antetitulo">Sesión 4 · Bloque 1</span>
+      <h1>Qué es un agente</h1>
+      <p class="subtitulo">Del modelo que responde una vez al agente que decide, actúa y se detiene. Y cómo se lee su traza (trace).</p>
+      <div class="meta"><span class="etiqueta">60 minutos</span><span class="etiqueta violeta">Club de lectura al final</span><span class="etiqueta exito">Después: Laboratorio 4A</span></div>
+    </div>
+    <div class="escena3d anillo3d-envoltura" aria-label="Anillo que gira con los cuatro momentos del ciclo de un agente">
+      <div class="anillo3d">
+        <div class="cara">Modelo<small>decide el paso</small></div>
+        <div class="cara">Herramienta<small>actúa</small></div>
+        <div class="cara">Resultado<small>vuelve al modelo</small></div>
+        <div class="cara">Respuesta<small>cuando termina</small></div>
+        <div class="eje"></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: hoy pasamos de una llamada al modelo a un ciclo de llamadas. Eso es un agente.</p>
+    <p>El anillo muestra el ciclo: el modelo decide, una herramienta actúa y el resultado vuelve al modelo.</p>
+    <p>Minuto acumulado: 0.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 2. De una llamada a un ciclo -->
+<section data-min="1" class="diapo-programa">
+  <span class="antetitulo">Apertura · Desde la sesión 3</span>
+  <h2>De una llamada a un ciclo</h2>
+  <div class="programa" data-programa="llamada-ciclo"></div>
+  <p class="mediano texto-suave" style="margin-top:4px">En el Laboratorio 3B leíste el código de una llamada, con sus roles. Un agente repite esa llamada.</p>
+  <aside class="notes">
+    <p>Qué decir: la capa 2 hace una sola llamada. Entra un texto y sale un registro.</p>
+    <p>Clic 1: un agente repite esa llamada en un ciclo. En cada vuelta, el modelo decide el paso siguiente.</p>
+    <p>Las herramientas son funciones que el programa corre cuando el modelo las pide.</p>
+    <p>Minuto acumulado: 1.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 3. El mapa de la sesión -->
+<section data-min="0.5" class="diapo-programa">
+  <span class="antetitulo">Apertura · El mapa de la sesión</span>
+  <h2>El mapa: el ciclo de un agente</h2>
+  <div class="programa" data-programa="mapa-41"></div>
+  <aside class="notes">
+    <p>Qué decir: este es el mapa de la sesión. Es el ciclo de un agente, dibujado como grafo.</p>
+    <p>Clic 1: hoy iluminamos el ciclo y la condición de parada. El contador de pasos tiene un límite.</p>
+    <p>El mapa vuelve en pequeño al inicio de cada parte.</p>
+    <p>Minuto acumulado: 2 de 60.</p>
+  </aside>
+</section>
+
+<!-- 4. Un agente percibe y actúa -->
+<section data-min="1.5" class="diapo-programa">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Qué es un agente</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="pedido,modelo,herramientas"></div></div>
+  <h2>Un agente percibe y actúa</h2>
+  <div class="programa angosto" data-programa="agente-entorno"></div>
+  <blockquote class="cita" style="margin-top:6px">«Un agente es cualquier cosa que puede verse como algo que percibe su entorno con sensores y actúa sobre él con actuadores.»
+    <footer>Russell y Norvig (2021), <em>Artificial Intelligence: A Modern Approach</em>, 4.ª ed., sección 2.1. Traducción del curso.</footer></blockquote>
+  <p class="credito">Diagrama del curso, basado en la figura 2.1 de Russell y Norvig. <a href="https://aima.cs.berkeley.edu/">aima.cs.berkeley.edu</a></p>
+  <aside class="notes">
+    <p>Qué decir: empezamos por la noción clásica. Es un repaso breve: el estudio formal es de otra asignatura.</p>
+    <p>Un agente recibe percepciones de su entorno con sensores. Actúa sobre el entorno con actuadores.</p>
+    <p>El signo de pregunta es lo que decide qué hacer. En un agente con un LLM, ahí va el modelo.</p>
+    <p>Cita original: «An agent is anything that can be viewed as perceiving its environment through sensors and acting upon that environment through actuators.»</p>
+    <p>Fuente: capítulo 2, sección 2.1. Página 36 de la edición de EE. UU. y página 54 de la edición global.</p>
+    <p>Minuto acumulado: 3.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 5. El LLM como motor de decisión -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Qué es un agente</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="pedido,modelo,herramientas"></div></div>
+  <h2>El LLM como motor de decisión</h2>
+  <div class="columnas-3">
+    <div class="tarjeta acento fragment surgir"><h3 style="color:var(--acento)">Percibe</h3><p class="mediano">Lo que hay en sus mensajes: el pedido y los resultados de las herramientas.</p></div>
+    <div class="tarjeta acento fragment surgir"><h3 style="color:var(--acento)">Decide</h3><p class="mediano">El paso siguiente: responder ya, o pedir una herramienta.</p></div>
+    <div class="tarjeta acento fragment surgir"><h3 style="color:var(--acento)">Actúa</h3><p class="mediano">Pide una herramienta con sus argumentos. El programa la ejecuta.</p></div>
+  </div>
+  <p class="mediano texto-suave fragment surgir" style="margin-top:24px">Sus sensores son los mensajes. Sus actuadores son las herramientas.</p>
+  <aside class="notes">
+    <p>Qué decir: en un agente con un LLM, el modelo es el motor de decisión.</p>
+    <p>Clic 1: percibe solo lo que está en sus mensajes. No ve nada más.</p>
+    <p>Clic 2: decide el paso siguiente. Clic 3: actúa pidiendo una herramienta; el modelo no la ejecuta, la pide.</p>
+    <p>Clic 4: así se traduce la noción clásica a un agente con un LLM.</p>
+    <p>Minuto acumulado: 5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 6. Percibir, decidir, actuar -->
+<section data-min="2.5" class="diapo-programa">
+  <span class="antetitulo">Parte 1 · Qué es un agente · Animación</span>
+  <h2>Percibir, decidir, actuar</h2>
+  <div class="programa" data-programa="percibir-decidir-actuar"></div>
+  <aside class="notes">
+    <p>Qué decir: así funciona un agente con un LLM, paso a paso.</p>
+    <p>Clic 1: un pedido del usuario entra al agente. Clic 2: el modelo lo lee y decide si responde o usa una herramienta.</p>
+    <p>Clic 3: pide una herramienta, y el programa la ejecuta. Clic 4: el resultado vuelve al modelo. Es lo que percibe en el paso siguiente.</p>
+    <p>Clic 5: cuando ya no necesita herramientas, responde. El ciclo se cierra.</p>
+    <p>Minuto acumulado: 7.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 7. Lo que ya vimos en la sesión 1 -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Qué es un agente</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="pedido,modelo,herramientas"></div></div>
+  <h2>Lo que ya vimos en la sesión 1</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <blockquote class="cita">«Un agente es un modelo que llama herramientas en un ciclo hasta completar una tarea.»
+      <footer>Documentación de LangChain sobre agentes. Traducción del curso. <a href="../Sesion%201/charla1_ecosistema.html#/1">Diapositiva 2 de la sesión 1, charla 1</a>.</footer></blockquote>
+    <div class="tarjeta acento-2 fragment surgir">
+      <h3 style="color:var(--acento-2)">No todo sistema con un LLM es un agente</h3>
+      <p class="mediano">Hay sistemas de una sola llamada y flujos (workflows) con pasos fijos.</p>
+      <p class="chico texto-suave" style="margin-top:10px">Cuándo conviene cada forma lo discute el club y lo estudia el bloque 4.2.</p>
+    </div>
+  </div>
+  <p class="credito">LangChain: «An agent is a model calling tools in a loop until a given task is complete». <a href="https://docs.langchain.com/oss/python/langchain/agents">docs.langchain.com</a>. Consulta: 29 de noviembre de 2026.</p>
+  <aside class="notes">
+    <p>Qué decir: en la sesión 1 vimos esta definición de LangChain. Hoy la vemos funcionar.</p>
+    <p>Clic 1: no todo sistema con un LLM es un agente. No decimos aquí cuándo conviene cada forma: eso lo discute el club.</p>
+    <p>Minuto acumulado: 9 de 60.</p>
+  </aside>
+</section>
+
+<!-- 8. ReAct: razonar y actuar -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · Razonar y actuar</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="modelo,decision,herramientas"></div></div>
+  <h2>El ciclo de razonar y actuar (ReAct)</h2>
+  <p class="mediano" style="margin-bottom:10px">Yao et al. (2023) intercalan tres piezas: <b class="texto-acento-2">pensamiento</b>, <b class="texto-acento">acción</b> y <b class="texto-exito">observación</b>.</p>
+  <figure class="figura figura-papel" style="max-width:1080px; margin:0 auto">
+    <img src="assets/img/react_figura1.svg#svgView(viewBox(0,0,642,270))" alt="Figura 1 de ReAct: cuatro formas de responder una pregunta de HotpotQA. Solo ReAct, que intercala pensamientos, acciones y observaciones, llega a la respuesta correcta" style="aspect-ratio: 642 / 270">
+  </figure>
+  <p class="credito">Figura 1 de Yao et al. (2023), recortada: la pregunta de HotpotQA. Licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://arxiv.org/abs/2210.03629">arxiv.org/abs/2210.03629</a></p>
+  <aside class="notes">
+    <p>Qué decir: el patrón del agente viene de ReAct, un artículo de 2023.</p>
+    <p>La figura compara cuatro formas de responder una pregunta. Responder directo falla. Razonar solo inventa un dato. Actuar solo se pierde.</p>
+    <p>ReAct, a la derecha, intercala un pensamiento, una acción y una observación, y llega a la respuesta.</p>
+    <p>Usaron PaLM-540B, un modelo de 2022, con pocos ejemplos en el prompt. Las tareas también son de 2022 o antes.</p>
+    <p>Fuente: Yao et al. (2023), ICLR. arXiv 2210.03629, versión 3.</p>
+    <p>Minuto acumulado: 11 de 60.</p>
+  </aside>
+</section>
+
+<!-- 9. Lo que midió ReAct -->
+<section>
+  <section data-min="2" class="diapo-programa">
+    <span class="antetitulo">Parte 2 · Razonar y actuar · Gráfico</span>
+    <h2>Lo que midió ReAct</h2>
+    <div class="programa" data-programa="resultados-react"></div>
+    <p class="nota-metodo recuadro" style="margin-top:16px"><b>Método.</b> PaLM-540B con pocos ejemplos en el prompt. En ALFWorld, el mejor de 6 intentos. En HotpotQA, ReAct solo no supera a razonar solo: lo superan sus combinaciones.</p>
+    <p class="credito">Fuente: Yao et al. (2023), tablas 1, 3 y 4. Gráfico del curso. <a href="https://arxiv.org/abs/2210.03629">arxiv.org/abs/2210.03629</a></p>
+    <aside class="notes">
+      <p>Qué decir: ReAct se comparó con solo razonar y con solo actuar, en cuatro tareas.</p>
+      <p>En FEVER, que verifica afirmaciones, ReAct gana: 60.9 frente a 56.3 de razonar solo.</p>
+      <p>En ALFWorld, un juego de texto en una casa, la diferencia es grande: 71 frente a 45 de actuar solo.</p>
+      <p>En WebShop, una tienda simulada, ReAct logra el 40 % de las compras, frente al 30.1 %.</p>
+      <p>Sé honesto con HotpotQA: ReAct solo saca 27.4 y razonar solo, 29.4. Los autores lo dicen. Sus combinaciones llegan a 35.1.</p>
+      <p>Minuto acumulado: 13 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0">
+    <span class="antetitulo">Para consultar</span>
+    <h2>El ejemplo original de ReAct</h2>
+    <figure class="figura figura-papel" style="max-width:560px; margin:0 auto">
+      <img src="assets/img/react_figura1.svg" alt="Figura 1 completa de ReAct: arriba, cuatro formas de responder una pregunta de HotpotQA; abajo, actuar solo y ReAct en un juego de ALFWorld" style="aspect-ratio: 642 / 525">
+    </figure>
+    <p class="chico texto-suave" style="margin-top:8px">Arriba, HotpotQA: ¿qué otro dispositivo controla el programa para el que se diseñó el Apple Remote? Abajo, ALFWorld: poner un salero en un cajón.</p>
+    <p class="credito">Figura 1 de Yao et al. (2023). Licencia CC BY 4.0. <a href="https://arxiv.org/html/2210.03629v3">arxiv.org/html/2210.03629v3</a></p>
+    <aside class="notes"><p>Diapositiva de consulta, sin tiempo de clase. HotpotQA pide combinar datos de varias páginas de Wikipedia. El agente usa tres acciones: buscar, consultar y terminar.</p></aside>
+  </section>
+</section>
+
+<!-- 10. Pensar, actuar, observar -->
+<section data-min="3" class="diapo-programa">
+  <span class="antetitulo">Parte 2 · Razonar y actuar · Animación</span>
+  <h2>Pensar, actuar, observar</h2>
+  <div class="programa" data-programa="pensar-actuar-observar"></div>
+  <aside class="notes">
+    <p>Qué decir: el mismo ciclo, con el ejemplo de la sesión. FotoNube es una app de fotos ficticia del curso.</p>
+    <p>El agente es un asistente de dependencias: consulta qué versión de cada paquete usa la app.</p>
+    <p>Clic 1: el pedido. Clic 2: un razonamiento corto. Clic 3: una acción, con el nombre de la herramienta y su argumento.</p>
+    <p>Clic 4: la observación, lo que devolvió la herramienta. Clic 5: el ciclo se repite hasta la respuesta.</p>
+    <p>Los pensamientos son ilustrativos. Las versiones salen de la tabla ficticia del Laboratorio 4A.</p>
+    <p>Minuto acumulado: 16 de 60.</p>
+  </aside>
+</section>
+
+<!-- 11. Cómo se ve hoy -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · Razonar y actuar</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="modelo,decision,herramientas"></div></div>
+  <h2>Cómo se ve hoy</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <div style="display:grid; gap:12px">
+      <div class="tarjeta acento fragment surgir"><h3 style="color:var(--acento)">La acción es una llamada estructurada</h3><p class="mediano">El modelo no escribe «Action:». Devuelve el nombre de la herramienta y sus argumentos.</p></div>
+      <div class="tarjeta acento-2 fragment surgir"><h3 style="color:var(--acento-2)">El razonamiento puede ir por dentro</h3><p class="mediano">Como tokens de razonamiento, que vimos en el bloque 3.2.</p></div>
+      <div class="tarjeta exito fragment surgir"><h3 style="color:var(--exito)">El ciclo es el mismo</h3><p class="mediano">Pedir, ejecutar, observar y decidir otra vez.</p></div>
+    </div>
+    <figure class="figura">
+      <img class="sin-fondo" src="assets/img/langchain_ciclo_agente.svg" alt="Diagrama de LangChain: el pedido llega al modelo; el modelo pide una acción a las herramientas; la observación vuelve al modelo; al final, el resultado" style="border-radius:16px">
+      <figcaption>El ciclo de un agente en la documentación de LangChain.</figcaption>
+    </figure>
+  </div>
+  <p class="credito">Diagrama: LangChain, <a href="https://docs.langchain.com/oss/python/langchain/agents">documentación de agentes</a>, licencia MIT. La llamada estructurada se llama function calling: la explica la sesión 5.</p>
+  <aside class="notes">
+    <p>Qué decir: hoy los agentes no escriben «Action:» como texto.</p>
+    <p>Clic 1: el modelo devuelve una llamada a una herramienta, con un formato estructurado. Se llama function calling (llamar funciones). La sesión 5 la explica.</p>
+    <p>Clic 2: el razonamiento puede ir por dentro, como tokens de razonamiento. Clic 3: el ciclo es el mismo de ReAct.</p>
+    <p>El diagrama de la derecha es el de la documentación de LangChain.</p>
+    <p>Minuto acumulado: 18 de 60.</p>
+  </aside>
+</section>
+
+<!-- 12. Cinco piezas de un agente -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · La anatomía de un agente</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="modelo,herramientas"></div></div>
+  <h2>Cinco piezas de un agente</h2>
+  <div class="anatomia">
+    <div class="tarjeta fragment surgir" style="--c: var(--t1)"><h3>El modelo</h3><p>El LLM que decide. Capa 1, sesión 2.</p></div>
+    <div class="tarjeta fragment surgir" style="--c: var(--t2)"><h3>Las instrucciones</h3><p>El prompt de sistema y el esquema. Capa 2, sesión 3.</p></div>
+    <div class="tarjeta fragment surgir" style="--c: var(--t4)"><h3>Las herramientas</h3><p>Lo que el agente puede hacer. Capa 4, sesión 5.</p></div>
+    <div class="tarjeta fragment surgir" style="--c: var(--t5)"><h3>La memoria y el contexto</h3><p>Lo que sabe en cada paso. Capa 5, sesión 6.</p></div>
+    <div class="tarjeta fragment surgir" style="--c: var(--t3)"><h3>El ciclo de ejecución</h3><p>Repite decidir y actuar hasta terminar. Capa 3, hoy.</p></div>
+  </div>
+  <p class="mediano texto-suave fragment surgir" style="margin-top:22px">La orquestación de varios agentes es la capa 6, de la sesión 7.</p>
+  <aside class="notes">
+    <p>Qué decir: un agente tiene cinco piezas. Cada una es una capa de tu proyecto.</p>
+    <p>Clic 1 a 5: el modelo, las instrucciones, las herramientas, la memoria y el ciclo.</p>
+    <p>Clic 6: la orquestación de varios agentes llega en la sesión 7.</p>
+    <p>Fuente: Anexo C.3 del curso, las seis capas.</p>
+    <p>Minuto acumulado: 20 de 60.</p>
+  </aside>
+</section>
+
+<!-- 13. Armar un agente -->
+<section data-min="3" class="diapo-programa">
+  <span class="antetitulo">Parte 3 · La anatomía de un agente · Animación 3D</span>
+  <h2>Armar un agente</h2>
+  <div class="programa" data-programa="armar-agente"></div>
+  <aside class="notes">
+    <p>Qué decir: armamos un agente pieza por pieza.</p>
+    <p>Clic 1: el modelo. Clic 2: las instrucciones. Clic 3: las herramientas. Clic 4: la memoria y el contexto.</p>
+    <p>Clic 5: el ciclo de ejecución. Es la capa de hoy: une las otras piezas en un ciclo.</p>
+    <p>Minuto acumulado: 23 de 60.</p>
+  </aside>
+</section>
+
+<!-- 14. El código de un agente -->
+<section data-min="3" class="diapo-programa">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · La anatomía de un agente · Código</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="modelo,herramientas"></div></div>
+  <h2>El código de un agente</h2>
+  <div class="programa angosto" data-programa="codigo-agente"></div>
+  <div class="columnas" style="margin-top:14px; align-items:center">
+    <p class="mediano"><span class="codigo-chico">@tool</span> es la marca que convierte una función en herramienta. Su diseño es de la sesión 5.</p>
+    <p class="mediano">El <span class="codigo-chico">checkpointer</span> guarda cada paso: es la memoria de la conversación. Llega en la sesión 6.</p>
+  </div>
+  <p class="credito">Probado con langchain 1.5.0 y langgraph 1.2.22. <span class="logo-esquina" style="vertical-align:middle; height:30px; padding:3px 8px"><img src="assets/img/logo_langchain.svg" alt="Logotipo de LangChain" style="height:20px"></span></p>
+  <aside class="notes">
+    <p>Qué decir: con LangChain, un agente se crea en seis líneas. No hace falta escribirlas: hay que saber leerlas.</p>
+    <p>Clic 1: el modelo, de la capa 1. Clic 2: las instrucciones, de la capa 2. Clic 3: las herramientas.</p>
+    <p>Clic 4: el checkpointer, que guarda cada paso. Clic 5: create_agent arma el ciclo por ti.</p>
+    <p>Las herramientas son funciones de Python con la marca @tool. El Laboratorio 4A trae dos.</p>
+    <p>Minuto acumulado: 26 de 60.</p>
+  </aside>
+</section>
+
+<!-- 15. La traza: una lista de mensajes -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · La traza de un agente</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="modelo,herramientas,respuesta"></div></div>
+  <h2>La traza: una lista de mensajes</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <ol class="tz-lista">
+      <li class="tz-mensaje rol-usuario fragment surgir"><span class="tz-rol">Usuario</span><span class="tz-texto">El pedido</span></li>
+      <li class="tz-mensaje rol-modelo fragment surgir"><span class="tz-rol">Modelo</span><span class="tz-llamada">pide una herramienta: su nombre y sus argumentos</span></li>
+      <li class="tz-mensaje rol-herramienta fragment surgir"><span class="tz-rol">Herramienta</span><span class="tz-texto">El resultado</span></li>
+      <li class="tz-mensaje rol-modelo fragment surgir"><span class="tz-rol">Modelo</span><span class="tz-texto">La respuesta final, sin llamadas</span></li>
+    </ol>
+    <div>
+      <p class="mediano">La traza es la lista de mensajes que el agente acumula, paso a paso.</p>
+      <p class="mediano texto-suave" style="margin-top:14px">Se lee de arriba abajo. Cada paso agrega mensajes.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la traza (trace) es el registro de todo lo que hizo el agente.</p>
+    <p>Clic 1: el mensaje del usuario. Clic 2: un mensaje del modelo que pide una herramienta. Lleva su nombre y sus argumentos.</p>
+    <p>Clic 3: un mensaje de herramienta, con el resultado. Clic 4: el mensaje final del modelo, sin llamadas.</p>
+    <p>Minuto acumulado: 28 de 60.</p>
+  </aside>
+</section>
+
+<!-- 16. La traza paso a paso -->
+<section data-min="5" class="diapo-programa">
+  <span class="antetitulo">Parte 4 · La traza de un agente · Programa</span>
+  <h2>La traza paso a paso: «¿Está al día visorpix?»</h2>
+  <div class="programa" data-programa="traza-paso"></div>
+  <aside class="notes">
+    <p>Qué decir: esta es una traza del asistente de dependencias de FotoNube. Cada clic agrega un mensaje.</p>
+    <p>Clic 1: el modelo pide version_instalada. El mapa ilumina el nodo model. Clic 2: el nodo tools devuelve visorpix 2.3.0.</p>
+    <p>Clic 3: el modelo pide ultima_version. Clic 4: la herramienta devuelve 2.5.1.</p>
+    <p>Clic 5: el modelo responde sin pedir herramientas, y el agente termina. Fueron 5 pasos, 2 llamadas a herramientas y unos USD 0.000088.</p>
+    <p>Mira el contador de tokens: la entrada crece en cada llamada al modelo.</p>
+    <p>La traza sale de un modelo simulado: la clave del curso no respondió al prepararla. Los pasos, los tokens y el costo salen de una corrida real de LangChain. Ver ejemplos/agente_s4.py.</p>
+    <p>Minuto acumulado: 33 de 60.</p>
+  </aside>
+</section>
+
+<!-- 17. Los tokens crecen en cada paso -->
+<section data-min="2" class="diapo-programa">
+  <span class="antetitulo">Parte 4 · La traza de un agente · Gráfico</span>
+  <h2>Los tokens de entrada crecen en cada paso</h2>
+  <div class="programa angosto" data-programa="tokens-paso"></div>
+  <aside class="notes">
+    <p>Qué decir: son las tres llamadas al modelo de la traza anterior.</p>
+    <p>Clic 1 a 3: cada barra es una llamada. La parte violeta es fija: las instrucciones y la descripción de las herramientas, 148 tokens.</p>
+    <p>La parte azul es la conversación, que crece en cada paso: 156, 183 y 209 tokens en total.</p>
+    <p>Contamos con tiktoken y o200k_base. Cada API cuenta con su propio tokenizer. La API de Claude suma además unos 286 tokens por usar herramientas.</p>
+    <p>Minuto acumulado: 35 de 60.</p>
+  </aside>
+</section>
+
+<!-- 18. El grafo por dentro -->
+<section data-min="2" class="diapo-programa">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · La traza de un agente</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="modelo,decision,herramientas"></div></div>
+  <h2>El grafo por dentro</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <div class="programa" data-programa="grafo-agente"></div>
+    <div>
+      <p class="mediano"><code>create_agent</code> arma un grafo de LangGraph con dos nodos: <code>model</code> y <code>tools</code>.</p>
+      <p class="mediano" style="margin-top:12px">Una arista condicional sale de <code>model</code>: va a <code>tools</code> si pidió herramientas, o al final si no.</p>
+      <p class="chico texto-suave" style="margin-top:12px">Es el dibujo real de <code>draw_mermaid()</code>, redibujado.</p>
+      <span class="logo-esquina" style="margin-top:12px"><img src="assets/img/logo_langgraph.svg" alt="Logotipo de LangGraph"></span>
+    </div>
+  </div>
+  <p class="credito">Grafo de create_agent con langchain 1.5.0 y langgraph 1.2.22. <a href="https://reference.langchain.com/python/langchain/agents/factory/create_agent">Referencia de create_agent</a>.</p>
+  <aside class="notes">
+    <p>Qué decir: por dentro, un agente es un grafo de LangGraph.</p>
+    <p>Tiene dos nodos. model llama al modelo. tools corre las herramientas que pidió.</p>
+    <p>Clic 1: las aristas punteadas son condicionales. De model se va a tools o al final, según la respuesta del modelo. De tools siempre se vuelve a model.</p>
+    <p>El grafo de la traza anterior pasó por model, tools, model, tools y model.</p>
+    <p>Minuto acumulado: 37 de 60.</p>
+  </aside>
+</section>
+
+<!-- 19. La traza en un notebook -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · La traza de un agente · Código</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="modelo,herramientas,respuesta"></div></div>
+  <h2>Cómo se ve la traza en un notebook</h2>
+  <pre class="codigo-figura chico-codigo"><span class="k">pedido</span> = {<span class="s">"messages"</span>: [{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"¿Está al día visorpix?"</span>}]}
+<span class="k">config</span> = {<span class="s">"configurable"</span>: {<span class="s">"thread_id"</span>: <span class="s">"fotonube-1"</span>}}
+<span class="k">for</span> paso <span class="k">in</span> agente.stream(pedido, config, stream_mode=<span class="s">"updates"</span>):
+    print(list(paso))  <span class="c"># ['model'], ['tools'], ['model'] ...</span>
+<span class="k">pasos_guardados</span> = list(agente.get_state_history(config))
+print(agente.get_graph().draw_mermaid())</pre>
+  <div class="columnas-3" style="margin-top:16px">
+    <p class="mediano fragment surgir"><code>stream_mode="updates"</code> entrega un paso por vez.</p>
+    <p class="mediano fragment surgir"><code>get_state_history</code> recupera los pasos que guardó el checkpointer.</p>
+    <p class="mediano fragment surgir">Todo es local y sin cuenta. LangSmith y Langfuse son opcionales.</p>
+  </div>
+  <p class="credito">Probado con langchain 1.5.0 y langgraph 1.2.22. Documentación de LangGraph: <a href="https://docs.langchain.com/oss/python/langgraph/streaming">streaming</a> y <a href="https://docs.langchain.com/oss/python/langgraph/persistence">persistencia</a>.</p>
+  <aside class="notes">
+    <p>Qué decir: así se lee la traza dentro de un notebook. El Laboratorio 4A lo hace.</p>
+    <p>Clic 1: stream_mode="updates" entrega un paso por vez. En la traza de visorpix salen model, tools, model, tools y model.</p>
+    <p>Clic 2: get_state_history recupera los pasos guardados. Necesita un checkpointer y un thread_id, el nombre de la conversación.</p>
+    <p>Clic 3: las trazas son locales. LangSmith y Langfuse guardan trazas en la nube y tienen planes gratuitos, pero no hacen falta.</p>
+    <p>Planes al 29 de noviembre de 2026: LangSmith Developer, 5 000 trazas al mes. Langfuse Hobby, 50 000 unidades al mes.</p>
+    <p>Minuto acumulado: 39 de 60.</p>
+  </aside>
+</section>
+
+<!-- 20. Las medidas de una traza -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · La traza de un agente</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="modelo,herramientas,respuesta"></div></div>
+  <h2>Las medidas de una traza</h2>
+  <div class="columnas-5 medidas-traza">
+    <div class="cifra-grande"><b>5</b><span>pasos</span></div>
+    <div class="cifra-grande"><b>2</b><span>llamadas a herramientas</span></div>
+    <div class="cifra-grande"><b>548</b><span>tokens de entrada, y 67 de salida</span></div>
+    <div class="cifra-grande"><b>USD 0.000088</b><span>de costo</span></div>
+    <div class="cifra-grande"><b>sí</b><span>terminó la tarea</span></div>
+  </div>
+  <p class="mediano" style="margin-top:22px">Son las medidas del Laboratorio 4A. <span class="marca-ilustrativo en-diapositiva">Traza simulada · o200k_base</span></p>
+  <aside class="notes">
+    <p>Qué decir: de una traza salen cinco medidas. Estas son las de la traza de visorpix.</p>
+    <p>Los pasos, las llamadas a herramientas, los tokens, el costo y si el agente terminó.</p>
+    <p>El costo usa los precios de Claude Haiku 5.5: USD 0.10 por millón de tokens de entrada y USD 0.50 por millón de salida.</p>
+    <p>Minuto acumulado: 40 de 60.</p>
+  </aside>
+</section>
+
+<!-- 21. Cuándo termina un agente -->
+<section data-min="2.5" class="diapo-programa">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · La condición de parada</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="decision,respuesta,limite"></div></div>
+  <h2>Cuándo termina un agente: tres trazas que se tuercen</h2>
+  <div class="programa" data-programa="tres-trazas"></div>
+  <aside class="notes">
+    <p>Qué decir: un agente termina cuando el modelo responde sin pedir herramientas. Tres trazas muestran qué puede pasar.</p>
+    <p>Clic 1 y 2: una pregunta que no necesita herramientas. El modelo responde en un paso.</p>
+    <p>Clic 3 y 4: una herramienta que falla. Con ToolErrorMiddleware, el error vuelve al modelo como mensaje, y el modelo lo informa. Sin él, la excepción detiene al agente.</p>
+    <p>Clic 5 y 6: un bucle. El modelo repite la misma llamada. ModelCallLimitMiddleware lo detiene a las 3 llamadas y lo reporta.</p>
+    <p>Un middleware es código que se mete en el ciclo del agente, antes o después de cada paso.</p>
+    <p>Las tres trazas salen de un modelo simulado. Los mensajes de error son los reales de LangChain.</p>
+    <p>Minuto acumulado: 42.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 22. El límite de pasos -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · La condición de parada</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="limite"></div></div>
+  <h2>El límite de pasos</h2>
+  <div class="columnas">
+    <div class="tarjeta alerta">
+      <h3>Sin un límite propio</h3>
+      <p class="mediano">El bucle simulado se detuvo a los 9 999 pasos:</p>
+      <pre class="codigo-figura chico-codigo" style="margin-top:10px; white-space:pre-wrap">GraphRecursionError: Recursion limit of 9999
+reached without hitting a stop condition.</pre>
+    </div>
+    <div class="tarjeta exito fragment surgir">
+      <h3>Con un límite de llamadas</h3>
+      <p class="mediano"><code>ModelCallLimitMiddleware(run_limit=3)</code> lo detuvo a las tres llamadas al modelo:</p>
+      <pre class="codigo-figura chico-codigo" style="margin-top:10px">Model call limits exceeded: run limit (3/3)</pre>
+    </div>
+  </div>
+  <p class="mediano texto-suave" style="margin-top:18px">LangChain recomienda un límite más bajo para producción.</p>
+  <p class="credito">Mensajes reales con langchain 1.5.0 y langgraph 1.2.22. <a href="https://docs.langchain.com/oss/python/langchain/agents">Agentes</a> y <a href="https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT">GRAPH_RECURSION_LIMIT</a>.</p>
+  <aside class="notes">
+    <p>Qué decir: sin un límite propio, create_agent se detiene a los 9 999 pasos.</p>
+    <p>Con un modelo simulado, eso no cuesta nada. Con un modelo real, cada vuelta cobra tokens.</p>
+    <p>Clic 1: por eso el límite se fija a mano. ModelCallLimitMiddleware cuenta las llamadas al modelo. También existe ToolCallLimitMiddleware, que cuenta las llamadas a herramientas.</p>
+    <p>La documentación lo dice así: create_agent fija ese límite en 9 999 pasos. Para producción, recomienda un recursion_limit más bajo.</p>
+    <p>Minuto acumulado: 43.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 23. Lo que cuesta un bucle -->
+<section>
+  <section data-min="1.5" class="diapo-programa">
+    <span class="antetitulo">Parte 5 · La condición de parada · Animación</span>
+    <h2>Lo que cuesta un bucle</h2>
+    <div class="programa angosto" data-programa="costo-bucle"></div>
+    <aside class="notes">
+      <p>Qué decir: cada vuelta del bucle reenvía toda la traza. El costo crece más rápido que las vueltas.</p>
+      <p>Clic 1: una vuelta. Clic 2: cinco vueltas. Clic 3: veinte vueltas, unos USD 0.001.</p>
+      <p>Clic 4: a la escala del límite de create_agent, son unas 5 000 vueltas y unos USD 95.</p>
+      <p>Por encima de 100 000 tokens de entrada, Claude Haiku 5.5 cobra cinco veces más. El bucle cruza ese umbral en la vuelta 3 699.</p>
+      <p>Es una cuenta, no una corrida: usa los tokens de la traza en bucle y los precios del Anexo G.1.</p>
+      <p>Minuto acumulado: 45 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0" data-opcional class="diapo-programa">
+    <span class="antetitulo">Demostración en vivo · Opcional</span>
+    <h2>Cambia el límite y mira el costo</h2>
+    <div class="programa angosto" data-programa="demo-limite"></div>
+    <aside class="notes">
+      <p>Diapositiva opcional, sin tiempo de clase. Úsala si sobra tiempo.</p>
+      <p>Qué hacer: sube o baja el límite con los botones. Se ven las vueltas, el mensaje del límite y el costo acumulado.</p>
+      <p>Funciona sin internet. Usa la traza simulada y los precios del Anexo G.1.</p>
+    </aside>
+  </section>
+</section>
+
+<!-- 24. La capa 3 -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 6 · La capa 3, parte 1</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="pedido,modelo,decision,herramientas,respuesta,limite"></div></div>
+  <div class="columnas" style="align-items:center">
+    <div class="escena3d capas6-envoltura" aria-label="Seis capas del proyecto apiladas; la capa 3, el ciclo del agente, está iluminada">
+      <div class="capas6">
+        <div class="capa" style="--i:0; --c: var(--t1)"><div class="rotulo">1. El modelo</div></div>
+        <div class="capa" style="--i:1; --c: var(--t2)"><div class="rotulo">2. Las instrucciones</div></div>
+        <div class="capa encendida" style="--i:2; --c: var(--t3)"><div class="rotulo">3. El ciclo del agente<small>Hoy y en el bloque 4.2</small></div></div>
+        <div class="capa" style="--i:3; --c: var(--t4)"><div class="rotulo">4. Las herramientas</div></div>
+        <div class="capa" style="--i:4; --c: var(--t5)"><div class="rotulo">5. El contexto</div></div>
+        <div class="capa" style="--i:5; --c: var(--t6)"><div class="rotulo">6. La orquestación</div></div>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:1.25em">La capa 3: el ciclo del agente</h2>
+      <ul class="mediano">
+        <li class="fragment surgir">Hoy, la parte 1: la anatomía de tu agente y sus trazas esperadas.</li>
+        <li class="fragment surgir">En el bloque 4.2, la parte 2: el grafo, el esqueleto y las pruebas.</li>
+        <li class="fragment surgir">Se entrega al inicio del bloque 5.1.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la capa 3 del proyecto es el ciclo del agente.</p>
+    <p>Clic 1: hoy empiezas la parte 1. Clic 2: el bloque 4.2 trae la parte 2. Clic 3: la capa completa se entrega al inicio del bloque 5.1.</p>
+    <p>Fuente: Anexo C.3, las seis capas.</p>
+    <p>Minuto acumulado: 46.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 25. La sección 3 de la ficha -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 6 · La capa 3, parte 1</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="pedido,modelo,decision,herramientas,respuesta,limite"></div></div>
+  <h2>La sección 3 de la ficha del agente</h2>
+  <ol class="pasos-ficha">
+    <li class="fragment surgir"><b>El dibujo del grafo</b></li>
+    <li class="fragment surgir"><b>Qué partes son flujo y cuáles agente</b>, y por qué</li>
+    <li class="fragment surgir"><b>Las pruebas de cada nodo</b></li>
+    <li class="fragment surgir"><b>La ruta esperada</b></li>
+    <li class="fragment surgir"><b>La condición de parada</b></li>
+  </ol>
+  <p class="mediano texto-suave fragment surgir" style="margin-top:18px">La parte 1 adelanta tres: un boceto del grafo, las trazas esperadas y la condición de parada.</p>
+  <aside class="notes">
+    <p>Qué decir: la sección 3 de la ficha del agente tiene cinco partes (Anexo C.4).</p>
+    <p>Clic 1 a 5: el grafo, la decisión entre flujo y agente, las pruebas, la ruta y la condición de parada.</p>
+    <p>Clic 6: hoy adelantas tres. Las trazas esperadas anticipan la ruta.</p>
+    <p>La ficha de la sesión trae una línea de guía para cada campo.</p>
+    <p>Minuto acumulado: 48 de 60.</p>
+  </aside>
+</section>
+
+<!-- 26. La consigna de la parte 1 -->
+<section data-min="2.5">
+  <span class="antetitulo">Parte 6 · La capa 3, parte 1 · En grupo</span>
+  <h2>La consigna de la parte 1</h2>
+  <ul class="casillas mediano">
+    <li class="fragment marcar"><span class="casilla"></span><span><b>La anatomía de tu agente</b>, con sus cinco piezas. Las herramientas van solo con su nombre y su propósito.</span></li>
+    <li class="fragment marcar"><span class="casilla"></span><span><b>Tres trazas esperadas</b>, escritas a mano, de casos de tu capa 1: qué herramienta usa en cada paso y cuándo termina.</span></li>
+    <li class="fragment marcar"><span class="casilla"></span><span><b>Un caso sin herramientas:</b> uno de los tres no debe necesitarlas.</span></li>
+    <li class="fragment marcar"><span class="casilla"></span><span><b>La condición de parada</b> y un límite de pasos.</span></li>
+    <li class="fragment marcar"><span class="casilla"></span><span><b>Un primer boceto del grafo.</b></span></li>
+  </ul>
+  <p class="chico texto-suave" style="margin-top:12px">La decisión entre flujo y agente no va aquí: la toma la parte 2, en el bloque 4.2.</p>
+  <aside class="notes">
+    <p>Qué decir: esta es la consigna de la parte 1. Se hace en grupo, después del laboratorio.</p>
+    <p>Clic 1 a 5: la anatomía, tres trazas esperadas, un caso sin herramientas, la condición de parada y un boceto del grafo.</p>
+    <p>Las herramientas se diseñan en la capa 4. Hoy basta su nombre y para qué sirven.</p>
+    <p>Todo se lleva al bloque 4.2. No se califica por separado.</p>
+    <p>Minuto acumulado: 50.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 27. Una traza esperada, escrita a mano -->
+<section data-min="1.5">
+  <span class="antetitulo">Parte 6 · La capa 3, parte 1 · Ejemplo</span>
+  <h2>Una traza esperada, escrita a mano</h2>
+  <div class="columnas c-60-40" style="align-items:start">
+    <table class="tabla-datos traza-mano">
+      <thead><tr><th>Paso</th><th>Quién</th><th>Qué pasa</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Modelo</td><td>pide <code>version_instalada("filtrolab")</code></td></tr>
+        <tr><td>2</td><td>Herramienta</td><td>devuelve «filtrolab 1.8.0»</td></tr>
+        <tr><td>3</td><td>Modelo</td><td>pide <code>ultima_version("filtrolab")</code></td></tr>
+        <tr><td>4</td><td>Herramienta</td><td>devuelve «filtrolab 2.0.0»</td></tr>
+        <tr><td>5</td><td>Modelo</td><td>responde: no está al día</td></tr>
+      </tbody>
+    </table>
+    <div class="tarjeta acento">
+      <p class="mediano"><b>Caso:</b> «¿Está al día filtrolab?»</p>
+      <p class="mediano" style="margin-top:10px"><b>Termina:</b> cuando responde sin pedir herramientas.</p>
+      <p class="mediano" style="margin-top:10px"><b>Límite:</b> 6 llamadas al modelo.</p>
+      <p style="margin-top:12px"><span class="marca-ilustrativo">Ejemplo ilustrativo</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: así se escribe una traza esperada, antes de correr nada.</p>
+    <p>Es un caso del asistente de dependencias de FotoNube. La tabla ficticia dice que filtrolab va en la 1.8.0 y la última es la 2.0.0.</p>
+    <p>Cada fila dice quién actúa y qué pasa. Al final van la condición de parada y el límite.</p>
+    <p>Después, la prueba compara la traza real con esta.</p>
+    <p>Minuto acumulado: 52 de 60.</p>
+  </aside>
+</section>
+
+<!-- 28. Síntesis -->
+<section data-min="1.5" class="diapo-programa">
+  <span class="antetitulo">Cierre</span>
+  <h2>El bloque 4.1 en tres ideas</h2>
+  <div class="programa" data-programa="mapa-sintesis-41" style="max-width:900px"></div>
+  <div class="columnas-3 ideas-cierre">
+    <div class="tarjeta acento fragment surgir"><h3>Un ciclo</h3><p class="chico">El modelo decide cada paso. Las herramientas actúan.</p></div>
+    <div class="tarjeta exito fragment surgir"><h3>Una traza</h3><p class="chico">Mensajes, pasos, tokens y costo, de arriba abajo.</p></div>
+    <div class="tarjeta alerta fragment surgir"><h3>Un límite</h3><p class="chico">Termina al responder, o lo detiene el límite de pasos.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: el bloque en tres ideas, sobre el mapa de la sesión.</p>
+    <p>Clic 1 a 3: un ciclo, una traza y un límite.</p>
+    <p>Minuto acumulado: 53.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 29. Anuncio del Laboratorio 4A -->
+<section data-min="1.5">
+  <span class="antetitulo">Después del club · 60 minutos en clase</span>
+  <h2>Laboratorio 4A: la traza de un agente</h2>
+  <div class="anuncio-lab">
+    <ul>
+      <li><b>Practicas</b> ejecutar el asistente de dependencias de FotoNube, creado con <code>create_agent</code>, y leer su traza paso a paso.</li>
+      <li><b>Configuras</b> las instrucciones del agente, sus dos herramientas y el límite de pasos.</li>
+      <li><b>Mides</b> los pasos, las llamadas a herramientas, los tokens, el costo y si el agente terminó.</li>
+    </ul>
+    <div class="tarjeta acento">
+      <p class="mediano">No escribes código a mano: lees, ejecutas y configuras.</p>
+      <p class="mediano" style="margin-top:10px">Sin clave de API, el notebook usa respuestas grabadas. Con la clave del curso, corre en vivo.</p>
+      <p class="mediano" style="margin-top:10px">La traza se lee dentro del notebook, sin cuenta en la nube.</p>
+      <p class="chico texto-suave" style="margin-top:10px">El notebook trae sus pruebas de funcionamiento y de robustez.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: después del club, el laboratorio. Dura 60 minutos en clase.</p>
+    <p>Es la práctica de la parte 4: leer la traza de un agente, con tus propias corridas.</p>
+    <p>No muestres resultados: el laboratorio se hace en clase.</p>
+    <p>Fuente: Anexo B, Laboratorio 4A.</p>
+    <p>Minuto acumulado: 55 de 60.</p>
+  </aside>
+</section>
+
+<!-- 30. Club de lectura -->
+<section>
+  <section data-min="5">
+    <span class="antetitulo">Club de lectura · 5 minutos</span>
+    <h2>Club de lectura: Anthropic (2024)</h2>
+    <p class="chico texto-suave" style="margin:-6px 0 12px"><em>Building effective agents</em>, de Erik Schluntz y Barry Zhang. <a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com/engineering/building-effective-agents</a></p>
+    <ol class="preguntas-club">
+      <li><b>¿Flujo o agente?</b> Relee la sección «When (and when not) to use agents». ¿Qué paso de tu proyecto no puedes fijar de antemano en código? Si no hay ninguno, ¿por qué no te basta un flujo?</li>
+      <li><b>¿Qué patrón y a qué precio?</b> Elige el patrón de la sección «Building blocks, workflows, and agents» que mejor describe tu proyecto. ¿Qué ganarías y qué pagarías en latencia y costo frente a una sola llamada?</li>
+    </ol>
+    <p class="mediano texto-acento" style="margin-top:14px">Después del club: Laboratorio 4A.</p>
+    <aside class="notes">
+      <p>Pregunta 1. Sección «When (and when not) to use agents». La lectura recomienda la solución más simple posible, incluso sin agentes.</p>
+      <p>Hilos para profundizar: la subsección «Agents» habla de problemas abiertos, donde no se puede predecir el número de pasos. ¿Qué pasaría si ese paso dudoso se volviera una regla fija?</p>
+      <p>Pregunta 2. Sección «Building blocks, workflows, and agents»: cinco patrones de flujo y los agentes.</p>
+      <p>Hilos para profundizar: la lectura dice que los sistemas agénticos cambian latencia y costo por mejor desempeño. ¿Cuántas llamadas al modelo haría su patrón por caso?</p>
+      <p>No respondas las preguntas: la respuesta es de los estudiantes. Los patrones se estudian en la sesión 7.</p>
+      <p>Un detalle: Anthropic actualizó la página. Hoy firma «Erik S.» y avisa que las herramientas que describe cambiaron.</p>
+      <p>Cierra con la transición: «Ahora corremos un agente y leemos su traza, en el Laboratorio 4A».</p>
+      <p>Minuto acumulado: 60 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0">
+    <span class="antetitulo">Para profundizar</span>
+    <h2>Referencias</h2>
+    <div class="referencias compactas">
+      <p>Anthropic (Erik Schluntz y Barry Zhang) (2024, 19 de diciembre). <em>Building effective agents</em>. <a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com</a></p>
+      <p>Russell, S. y Norvig, P. (2021). <em>Artificial Intelligence: A Modern Approach</em>, 4.ª ed. Pearson. Capítulo 2. <a href="https://aima.cs.berkeley.edu/">aima.cs.berkeley.edu</a></p>
+      <p>Yao et al. (2023). <em>ReAct: Synergizing Reasoning and Acting in Language Models</em>. ICLR. <a href="https://arxiv.org/abs/2210.03629">arxiv.org</a></p>
+      <p>Verma, Bhambri y Kambhampati (2024). <em>On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models</em>. Preprint. <a href="https://arxiv.org/abs/2405.13966">arxiv.org</a></p>
+      <p>LangChain. <a href="https://docs.langchain.com/oss/python/langchain/agents">Agentes</a> · <a href="https://docs.langchain.com/oss/python/langchain/middleware/built-in">Middleware</a> · <a href="https://reference.langchain.com/python/langchain/agents/factory/create_agent">create_agent</a></p>
+      <p>LangGraph. <a href="https://docs.langchain.com/oss/python/langgraph/streaming">Streaming</a> · <a href="https://docs.langchain.com/oss/python/langgraph/persistence">Persistencia</a> · <a href="https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT">GRAPH_RECURSION_LIMIT</a> · <a href="https://docs.langchain.com/oss/python/langgraph/graph-api-visualize">Visualizar un grafo</a></p>
+      <p>Anthropic. <a href="https://platform.claude.com/docs/en/about-claude/pricing">Precios de la API</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Uso de herramientas</a></p>
+      <p>Trazas en la nube, opcionales: <a href="https://www.langchain.com/pricing">LangSmith</a> · <a href="https://langfuse.com/pricing">Langfuse</a></p>
+      <p>Huyen, C. (2024). <em>AI Engineering</em>. O'Reilly. Capítulo 6.</p>
+    </div>
+    <aside class="notes"><p>Referencias del bloque, sin tiempo de clase. Consulta: 29 de noviembre de 2026.</p></aside>
+  </section>
+</section>
+
+</div>
+</div>
+<script src="assets/vendor/reveal.js-6.0.2/reveal.js"></script>
+<script src="assets/vendor/reveal.js-6.0.2/plugin/notes.js"></script>
+<script src="assets/vendor/react-18.3.1/react.production.min.js"></script>
+<script src="assets/vendor/react-18.3.1/react-dom.production.min.js"></script>
+<script src="assets/js/programas.js"></script>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>
