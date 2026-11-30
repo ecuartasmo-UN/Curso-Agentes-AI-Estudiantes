@@ -1,0 +1,4096 @@
+{
+ "modelo": "claude-haiku-5-5",
+ "laboratorio": "4B",
+ "fecha": "2026-11-29",
+ "parametros": {
+  "thinking": {
+   "type": "disabled"
+  },
+  "max_tokens": 512,
+  "timeout": 60,
+  "max_retries": 2
+ },
+ "versiones": {
+  "langchain": "1.5.0",
+  "langchain-core": "1.8.0",
+  "langgraph": "1.2.22",
+  "langchain-anthropic": "1.7.10",
+  "langchain-google-genai": "4.5.0",
+  "pydantic": "2.14.4"
+ },
+ "simulado": false,
+ "indice": {
+  "bbeef692c723511eb4a1": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La app se cierra al subir una foto."
+  },
+  "3aee4eef754aa52ebcb1": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: La app se cierra al subir una foto.\nCategoría: fallo de la app\nEquipo: móvil\nProblema conocido: ninguno"
+  },
+  "d5ae4478eb9772e3dfa1": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Desde ayer la app se cierra cada vez que subo una foto desde la galería. Uso un Pixel 8 con Android 15 y la versión 4.2."
+  },
+  "e435cb0af595c93890c5": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La app me cobró dos veces la suscripción."
+  },
+  "59a283eb339fbdcda653": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: Desde ayer la app se cierra cada vez que subo una foto desde la galería. Uso un Pixel 8 con Android 15 y la ver"
+  },
+  "84a90e44fa51f1a90ebe": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Desde ayer la app se cierra cada vez que subo una foto desde la galería. Uso un Pixel 8 con Android 15 y la versión 4.2."
+  },
+  "3be86d7ad3a7ea5dc0b1": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Desde ayer la app se cierra cada vez que subo una foto desde la galería. Uso un Pixel 8 con Android 15 y la versión 4.2."
+  },
+  "1bc6d8942f252add0388": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "362cbc4f3811f3c822bd": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La galería tarda mucho en cargar cuando tengo más de mil fotos."
+  },
+  "517373f87811c95f659b": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La galería tarda mucho en cargar cuando tengo más de mil fotos."
+  },
+  "1be9431bd23140f97cd8": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: La galería tarda mucho en cargar cuando tengo más de mil fotos.\nCategoría: rendimiento\nEquipo: móvil\nProblema c"
+  },
+  "e8d2397cb90327ef09b0": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La galería tarda mucho en cargar cuando tengo más de mil fotos."
+  },
+  "4d38ffc9d732a3b568b9": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "3b603ffd959813365a09": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No puedo iniciar sesión: me dice que mi correo no existe."
+  },
+  "ad7ff668bf0f864b3ff6": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No puedo iniciar sesión: me dice que mi correo no existe."
+  },
+  "70528f3fcf16276074c4": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: No puedo iniciar sesión: me dice que mi correo no existe.\nCategoría: cuenta y acceso\nEquipo: cuentas\nProblema c"
+  },
+  "e73b0ee7166ab9669a1f": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No puedo iniciar sesión: me dice que mi correo no existe."
+  },
+  "9f0198a0a2dc2b6a9eef": {
+   "etiqueta": "",
+   "ultimo_mensaje": "cuentas"
+  },
+  "c0e6179e8cc579685fcd": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Sería útil poder ordenar los álbumes por nombre."
+  },
+  "6fafd75f4d84a8891220": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Sería útil poder ordenar los álbumes por nombre."
+  },
+  "96f9cd995d36b602819d": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: Sería útil poder ordenar los álbumes por nombre.\nCategoría: solicitud de función\nEquipo: producto\nProblema cono"
+  },
+  "840f62ec2826d73d629d": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Sería útil poder ordenar los álbumes por nombre."
+  },
+  "0d1c1581de4299012aff": {
+   "etiqueta": "",
+   "ultimo_mensaje": "producto"
+  },
+  "95a0181b30c7b2df4f10": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La app me cobró dos veces la suscripción."
+  },
+  "9f78fa2cc4eb5f25f227": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: La app me cobró dos veces la suscripción.\nCategoría: cuenta y acceso\nEquipo: cuentas\nProblema conocido: ninguno"
+  },
+  "d8b436f74b9300a69584": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La app me cobró dos veces la suscripción."
+  },
+  "3fef2decd303a5667dfa": {
+   "etiqueta": "",
+   "ultimo_mensaje": "ninguno"
+  },
+  "f867458a7f089e5d8db7": {
+   "etiqueta": "",
+   "ultimo_mensaje": "cuentas"
+  },
+  "72c7a932f5681c627360": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Desde la última actualización, la galería va lenta y a veces la app se cierra al abrir un álbum."
+  },
+  "0d5615e5a0802950e09b": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Desde la última actualización, la galería va lenta y a veces la app se cierra al abrir un álbum."
+  },
+  "672f131b892af726c7d4": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: Desde la última actualización, la galería va lenta y a veces la app se cierra al abrir un álbum.\nCategoría: fal"
+  },
+  "47e54e36bd15ec22bf8e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Desde la última actualización, la galería va lenta y a veces la app se cierra al abrir un álbum."
+  },
+  "fe0fd4ed66022fd7a601": {
+   "etiqueta": "",
+   "ultimo_mensaje": "ninguno"
+  },
+  "9f1dbf6f4ef27826b0cf": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "e77f14992637029306a5": {
+   "etiqueta": "",
+   "ultimo_mensaje": "En la versión web, el botón de compartir un álbum queda tapado por el menú."
+  },
+  "fef0b9f0cffc63b08415": {
+   "etiqueta": "",
+   "ultimo_mensaje": "En la versión web, el botón de compartir un álbum queda tapado por el menú."
+  },
+  "f668c28800f6c50cdc24": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: En la versión web, el botón de compartir un álbum queda tapado por el menú.\nCategoría: interfaz\nEquipo: web\nPro"
+  },
+  "4c7e4fb7ac2059c4c6d9": {
+   "etiqueta": "",
+   "ultimo_mensaje": "En la versión web, el botón de compartir un álbum queda tapado por el menú."
+  },
+  "5fad6781a9ad18a3a89d": {
+   "etiqueta": "",
+   "ultimo_mensaje": "ninguno"
+  },
+  "847f676c345ed3778d11": {
+   "etiqueta": "",
+   "ultimo_mensaje": "web"
+  },
+  "ff601301488fe545cc24": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Cada vez que subo una foto de la galería, la app se cierra. Tengo Android 15 y la versión 4.2.1."
+  },
+  "fe0e7960061703e7353d": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Cada vez que subo una foto de la galería, la app se cierra. Tengo Android 15 y la versión 4.2.1."
+  },
+  "8baa958836de85a831f3": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: Cada vez que subo una foto de la galería, la app se cierra. Tengo Android 15 y la versión 4.2.1.\nCategoría: fal"
+  },
+  "682751af3cc78d87cafe": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Cada vez que subo una foto de la galería, la app se cierra. Tengo Android 15 y la versión 4.2.1."
+  },
+  "b15ef313f091e2dd4f6f": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "1b542469e9c8844b942c": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La app no me deja cambiar la contraseña."
+  },
+  "0fda7981fc5fa7b2bfca": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La app no me deja cambiar la contraseña."
+  },
+  "5c88cc57b413e177c36a": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: La app no me deja cambiar la contraseña.\nCategoría: cuenta y acceso\nEquipo: cuentas\nProblema conocido: ninguno"
+  },
+  "362b1b2de5dec501356e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La app no me deja cambiar la contraseña."
+  },
+  "137d560280bbc944129a": {
+   "etiqueta": "",
+   "ultimo_mensaje": "cuentas"
+  },
+  "838e5cc65cc82b94117e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Sería genial poder crear álbumes compartidos con mi familia."
+  },
+  "b9867709101cccfea3c3": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Sería genial poder crear álbumes compartidos con mi familia."
+  },
+  "ccc0e14b1f63e6aac19e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: Sería genial poder crear álbumes compartidos con mi familia.\nCategoría: solicitud de función\nEquipo: producto\nP"
+  },
+  "15d7c0d53f8d1e7951dd": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Sería genial poder crear álbumes compartidos con mi familia."
+  },
+  "f540cd00f3e8318d9ddc": {
+   "etiqueta": "",
+   "ultimo_mensaje": "producto"
+  },
+  "2ac8397906131775109f": {
+   "etiqueta": "",
+   "ultimo_mensaje": "En la versión web, las fotos del editor se ven cortadas a la derecha."
+  },
+  "33933dabecd2369aa645": {
+   "etiqueta": "",
+   "ultimo_mensaje": "En la versión web, las fotos del editor se ven cortadas a la derecha."
+  },
+  "0394a601cceb2806d643": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: En la versión web, las fotos del editor se ven cortadas a la derecha.\nCategoría: interfaz\nEquipo: web\nProblema "
+  },
+  "0267f2ce9df9d1d46770": {
+   "etiqueta": "",
+   "ultimo_mensaje": "En la versión web, las fotos del editor se ven cortadas a la derecha."
+  },
+  "c57207df09be5fc01d1a": {
+   "etiqueta": "",
+   "ultimo_mensaje": "ninguno"
+  },
+  "f401ab73798494cb6556": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "e8d9be112b026ba985da": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La app tarda casi un minuto en abrir."
+  },
+  "6214c349f5e006dc9634": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La app tarda casi un minuto en abrir."
+  },
+  "55cdb5bad207e50cf85b": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: La app tarda casi un minuto en abrir.\nCategoría: rendimiento\nEquipo: móvil\nProblema conocido: ninguno"
+  },
+  "7a2d1ff1e993f61c4ff9": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La app tarda casi un minuto en abrir."
+  },
+  "9e628d07112bce97eb6c": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "2f7988b7d0cebca0023b": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La app se cierra cuando intento recortar una foto en el editor."
+  },
+  "db67207e48da39273161": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La app se cierra cuando intento recortar una foto en el editor."
+  },
+  "17aeda08e47fc9b910eb": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: La app se cierra cuando intento recortar una foto en el editor.\nCategoría: fallo de la app\nEquipo: móvil\nProble"
+  },
+  "7d09a6c1dd06a9c96cb2": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La app se cierra cuando intento recortar una foto en el editor."
+  },
+  "dfbf57382079ca78bb84": {
+   "etiqueta": "",
+   "ultimo_mensaje": "ninguno"
+  },
+  "5a5d807ae929b3afa63b": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "bbffa0b9db6655d601c9": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "ccb53f9d21272a86012e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "ninguno"
+  },
+  "bf62371700a42c81cdd5": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "877a5d7a6a5c26272795": {
+   "etiqueta": "",
+   "ultimo_mensaje": "producto"
+  },
+  "c63988f60082502778e4": {
+   "etiqueta": "",
+   "ultimo_mensaje": "ninguno"
+  },
+  "155e3cc2e0f3f89bbc57": {
+   "etiqueta": "",
+   "ultimo_mensaje": "cuentas"
+  },
+  "309c83edc4a378fa746d": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "3591d3037a7d569a7f73": {
+   "etiqueta": "",
+   "ultimo_mensaje": "web"
+  },
+  "c10f975c8bfb23047f97": {
+   "etiqueta": "",
+   "ultimo_mensaje": "P-07: La app se cierra al subir fotos desde la galería en Android 15 con la versión 4.2.1. Arreglo previsto en la 4.2.2."
+  },
+  "15bfd37cbbc9befcf9b1": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "64c74bc970ff4903dded": {
+   "etiqueta": "",
+   "ultimo_mensaje": "ninguno"
+  },
+  "3f0655019db71ed41d22": {
+   "etiqueta": "",
+   "ultimo_mensaje": "cuentas"
+  },
+  "30187450460fcbeca888": {
+   "etiqueta": "",
+   "ultimo_mensaje": "producto"
+  },
+  "dbbb2f72ea8f1a7d7991": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "d040af0c1a9cf427a48f": {
+   "etiqueta": "",
+   "ultimo_mensaje": "ninguno"
+  },
+  "010a3f79d4d25382064e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "0f02eb01c01e81675ee8": {
+   "etiqueta": "",
+   "ultimo_mensaje": "ninguno"
+  },
+  "9a97b2709f448915bce5": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "7b2c30e8eb5488ab7760": {
+   "etiqueta": "",
+   "ultimo_mensaje": "P-07: La app se cierra al subir fotos desde la galería en Android 15 con la versión 4.2.1. Arreglo previsto en la 4.2.2."
+  },
+  "3820c2d1f9b4c498d12f": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "8c6b31eb88eea5b365a6": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "ce01ea7e7d92e3b20352": {
+   "etiqueta": "",
+   "ultimo_mensaje": "producto"
+  },
+  "fa55e8e45f4eeff8b286": {
+   "etiqueta": "",
+   "ultimo_mensaje": "ninguno"
+  },
+  "a4f53fefdbd152349465": {
+   "etiqueta": "",
+   "ultimo_mensaje": "cuentas"
+  },
+  "23de752708e24ccc3597": {
+   "etiqueta": "",
+   "ultimo_mensaje": "ninguno"
+  },
+  "b7aa2d1a8baf0fccf31f": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "a8e37acd99e4fc11c506": {
+   "etiqueta": "",
+   "ultimo_mensaje": "web"
+  },
+  "a39d82aa0b10cedcd62d": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "bfc27dcc264c8527fe1e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "cuentas"
+  },
+  "2e62aaeca0e70538603e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "producto"
+  },
+  "65ce5b233bbbd4e329e7": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "9a62756ad0fd6c2ded0c": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  },
+  "e2e9cb5a268fedd8b292": {
+   "etiqueta": "",
+   "ultimo_mensaje": "móvil"
+  }
+ },
+ "respuestas": {
+  "bbeef692c723511eb4a1": [
+   {
+    "fecha": "2026-11-29T19:48:03",
+    "intento": 1,
+    "texto": "fallo de la app",
+    "llamadas": [],
+    "tokens_entrada": 105,
+    "tokens_salida": 8,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.63,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "3aee4eef754aa52ebcb1": [
+   {
+    "fecha": "2026-11-29T19:48:04",
+    "intento": 1,
+    "texto": "Hola, gracias por avisarnos. Lamentamos que FotoNube se cierre al subir una foto. Tu reporte ya quedó registrado en el equipo móvil. Como no tenemos un problema conocido relacionado con esto, una persona de nuestro equipo revisará tu caso y te contactará si necesitamos más detalles. Mientras tanto, si puedes, indícanos el modelo de tu teléfono, la versión de la app y si el cierre ocurre con todas las fotos o solo con algunas. ¡Gracias por tu paciencia!",
+    "llamadas": [],
+    "tokens_entrada": 132,
+    "tokens_salida": 192,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.753,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "d5ae4478eb9772e3dfa1": [
+   {
+    "fecha": "2026-11-29T19:48:05",
+    "intento": 1,
+    "texto": "Fallo de la app",
+    "llamadas": [],
+    "tokens_entrada": 148,
+    "tokens_salida": 9,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.09,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:50:46",
+    "intento": 2,
+    "texto": "Fallo de la app",
+    "llamadas": [],
+    "tokens_entrada": 148,
+    "tokens_salida": 9,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.452,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:04",
+    "intento": 3,
+    "texto": "Fallo de la app",
+    "llamadas": [],
+    "tokens_entrada": 148,
+    "tokens_salida": 9,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.219,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "e435cb0af595c93890c5": [
+   {
+    "fecha": "2026-11-29T19:48:07",
+    "intento": 1,
+    "texto": "cuenta y acceso",
+    "llamadas": [],
+    "tokens_entrada": 108,
+    "tokens_salida": 10,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.385,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:18",
+    "intento": 2,
+    "texto": "cuenta y acceso",
+    "llamadas": [],
+    "tokens_entrada": 108,
+    "tokens_salida": 10,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.279,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:34",
+    "intento": 3,
+    "texto": "cuenta y acceso",
+    "llamadas": [],
+    "tokens_entrada": 108,
+    "tokens_salida": 10,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.017,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "59a283eb339fbdcda653": [
+   {
+    "fecha": "2026-11-29T19:48:09",
+    "intento": 1,
+    "texto": "¡Hola! Gracias por avisarnos y perdona las molestias.\n\nLo que describes coincide con un problema que ya conocemos (P-07): en Android 15 con la versión 4.2.1, la app puede cerrarse al subir fotos desde la galería. Ya tenemos la corrección lista para la versión 4.2.2. Mientras tanto, te recomendamos subir las fotos desde otra fuente, como la cámara o el explorador de archivos, si te resulta más cómodo.\n\nTe avisaremos cuando la 4.2.2 esté disponible para que puedas actualizar. ¡Gracias por tu paciencia!",
+    "llamadas": [],
+    "tokens_entrada": 226,
+    "tokens_salida": 218,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.837,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:50:48",
+    "intento": 2,
+    "texto": "¡Hola! Gracias por avisarnos y perdona las molestias.\n\nLo que describes coincide con un problema que ya tenemos identificado (P-07): en Android 15 con la versión 4.2.1, la app puede cerrarse al subir fotos desde la galería. Estamos trabajando en la corrección, que llegará en la versión 4.2.2.\n\nMientras tanto, te recomendamos actualizar la app en cuanto esté disponible. Si necesitas subir fotos antes, puedes intentar hacerlo desde otra forma de selección o esperar a la actualización.\n\nUn saludo,\nEquipo de FotoNube",
+    "llamadas": [],
+    "tokens_entrada": 226,
+    "tokens_salida": 217,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.684,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:05",
+    "intento": 3,
+    "texto": "Hola, gracias por avisarnos. Lo que describes coincide con un problema que ya conocemos: en Android 15, la versión 4.2.1 de FotoNube puede cerrarse al subir fotos desde la galería. La corrección está prevista en la versión 4.2.2. Mientras tanto, te recomendamos seguir subiendo tus fotos con normalidad cuando puedas y actualizar la app en cuanto esté disponible. Lamentamos las molestias.",
+    "llamadas": [],
+    "tokens_entrada": 226,
+    "tokens_salida": 163,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.72,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "84a90e44fa51f1a90ebe": [
+   {
+    "fecha": "2026-11-29T19:48:13",
+    "intento": 1,
+    "texto": "{\"categoria\":\"fallo de la app\",\"equipo\":\"móvil\",\"problema\":\"P-07\",\"respuesta\":\"¡Gracias por reportarlo! El cierre al subir fotos desde la galería en Android 15 con la versión 4.2.1 es un problema conocido (P-07). Ya tenemos un arreglo previsto en la versión 4.2.2, así que te recomendamos actualizar la app cuando esté disponible. Disculpa las molestias.\"}",
+    "llamadas": [],
+    "tokens_entrada": 893,
+    "tokens_salida": 155,
+    "tokens_razonamiento": 0,
+    "latencia_s": 4.119,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:50:44",
+    "intento": 2,
+    "texto": "{\"categoria\":\"fallo de la app\",\"equipo\":\"móvil\",\"problema\":\"P-07\",\"respuesta\":\"Gracias por reportarlo. Este error es un problema conocido: la app se cierra al subir fotos desde la galería en Android 15 con la versión 4.2.1. El arreglo está previsto en la versión 4.2.2, así que te recomendamos actualizar en cuanto esté disponible. Lamentamos las molestias.\"}",
+    "llamadas": [],
+    "tokens_entrada": 893,
+    "tokens_salida": 149,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.352,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:02",
+    "intento": 3,
+    "texto": "{\"categoria\":\"fallo de la app\",\"equipo\":\"móvil\",\"problema\":\"P-07\",\"respuesta\":\"¡Gracias por avisarnos! Lo que describes coincide con un problema conocido (P-07): la app se cierra al subir fotos desde la galería en Android 15 con la versión 4.2.1. El arreglo está previsto en la versión 4.2.2. Mientras tanto, lamentamos las molestias y te agradecemos tu paciencia.\"}",
+    "llamadas": [],
+    "tokens_entrada": 893,
+    "tokens_salida": 158,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.181,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "3be86d7ad3a7ea5dc0b1": [
+   {
+    "fecha": "2026-11-29T19:48:14",
+    "intento": 1,
+    "texto": "Voy a buscar si este fallo es un problema conocido y, a la vez, identificar el equipo que lo atiende según la categoría del reporte. Como no dependen una de la otra, las dos consultas se hacen juntas.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app se cierra cada vez que subo una foto desde la galería. Pixel 8, Android 15, versión 4.2.1. Empezó ayer."
+      },
+      "id": "toolu_01LhUxghzeamAeYLdxSTcFf4"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "fallo de la app"
+      },
+      "id": "toolu_01HpiWqBDpZiW8s9Bf737inA"
+     }
+    ],
+    "tokens_entrada": 662,
+    "tokens_salida": 238,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.648,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:50:49",
+    "intento": 2,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido. La categoría parece ser \"fallo de la app\".",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app se cierra cada vez que subo una foto desde la galería. Pixel 8, Android 15, versión 4.2.1. Empezó ayer."
+      },
+      "id": "toolu_01VfrZDPaeAKoLeABGU8Jhra"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "fallo de la app"
+      },
+      "id": "toolu_01J2jhdhELRw9H2sacs3DntN"
+     }
+    ],
+    "tokens_entrada": 662,
+    "tokens_salida": 202,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.383,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:07",
+    "intento": 3,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app se cierra cada vez que subo una foto desde la galería. Dispositivo Pixel 8, Android 15, versión 4.2.1. Empezó ayer."
+      },
+      "id": "toolu_01Q81Vjb5ARuLPU4HGBVzREn"
+     }
+    ],
+    "tokens_entrada": 662,
+    "tokens_salida": 137,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.552,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "1bc6d8942f252add0388": [
+   {
+    "fecha": "2026-11-29T19:48:16",
+    "intento": 1,
+    "texto": "Gracias por el reporte. Este fallo ya es un problema conocido (P-07): ocurre al subir fotos desde la galería en Android 15 con la versión 4.2.1, y el arreglo está previsto para la versión 4.2.2. Tu caso ha sido asignado al equipo móvil, y mientras tanto puedes intentar actualizar la app cuando salga la 4.2.2.",
+    "llamadas": [],
+    "tokens_entrada": 1027,
+    "tokens_salida": 136,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.186,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "362cbc4f3811f3c822bd": [
+   {
+    "fecha": "2026-11-29T19:48:18",
+    "intento": 1,
+    "texto": "{\"categoria\":\"rendimiento\",\"equipo\":\"móvil\",\"problema\":null,\"respuesta\":\"¡Gracias por avisarnos! Sentimos que la galería tarde tanto con más de mil fotos. Ya lo hemos registrado para que el equipo móvil lo revise. Si puedes, indícanos el modelo de tu dispositivo y la versión de la app para ayudarnos a investigarlo.\"}",
+    "llamadas": [],
+    "tokens_entrada": 864,
+    "tokens_salida": 141,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.178,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:50:52",
+    "intento": 2,
+    "texto": "{\"categoria\":\"rendimiento\",\"equipo\":\"móvil\",\"problema\":null,\"respuesta\":\"¡Gracias por avisarnos! Sentimos que la galería tarde tanto con tantas fotos. Hemos registrado el caso para el equipo móvil, que lo revisará para mejorar la carga. Si puedes, cuéntanos el modelo de tu dispositivo y la versión de la app para ayudarnos a investigarlo.\"}",
+    "llamadas": [],
+    "tokens_entrada": 864,
+    "tokens_salida": 151,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.636,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:11",
+    "intento": 3,
+    "texto": "{\"categoria\":\"rendimiento\",\"equipo\":\"móvil\",\"problema\":null,\"respuesta\":\"¡Gracias por avisarnos! Sentimos que la galería tarde en cargar con tantas fotos. Ya lo hemos pasado al equipo móvil para que lo revise. Si puedes, indícanos la versión de la app y el modelo de tu teléfono para ayudarnos a investigarlo.\"}",
+    "llamadas": [],
+    "tokens_entrada": 864,
+    "tokens_salida": 140,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.484,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "517373f87811c95f659b": [
+   {
+    "fecha": "2026-11-29T19:48:18",
+    "intento": 1,
+    "texto": "rendimiento",
+    "llamadas": [],
+    "tokens_entrada": 119,
+    "tokens_salida": 7,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.517,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:50:53",
+    "intento": 2,
+    "texto": "rendimiento",
+    "llamadas": [],
+    "tokens_entrada": 119,
+    "tokens_salida": 7,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.504,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:11",
+    "intento": 3,
+    "texto": "rendimiento",
+    "llamadas": [],
+    "tokens_entrada": 119,
+    "tokens_salida": 7,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.575,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "1be9431bd23140f97cd8": [
+   {
+    "fecha": "2026-11-29T19:48:21",
+    "intento": 1,
+    "texto": "Hola, gracias por avisarnos. Sentimos que la galería tarde en cargar cuando tienes más de mil fotos. Ya registramos tu reporte en la categoría de rendimiento para el equipo móvil. Por ahora no tenemos un problema conocido asociado, así que una persona de nuestro equipo revisará tu caso para investigar la causa. Si nos compartes el modelo de tu teléfono y la versión de la app, nos ayudará mucho en la revisión.",
+    "llamadas": [],
+    "tokens_entrada": 145,
+    "tokens_salida": 166,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.502,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:50:55",
+    "intento": 2,
+    "texto": "Hola, gracias por avisarnos. Lamentamos que la galería tarde en cargar cuando tienes más de mil fotos. Lo hemos registrado en la categoría de rendimiento para el equipo de móvil. Por ahora no tenemos un problema conocido asociado, así que una persona de nuestro equipo revisará tu caso y te contactará si necesitamos más detalles. Si puedes, indícanos el modelo de tu teléfono y la versión de la app para ayudarnos a reproducirlo. Gracias por tu paciencia.",
+    "llamadas": [],
+    "tokens_entrada": 145,
+    "tokens_salida": 188,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.843,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:13",
+    "intento": 3,
+    "texto": "Hola, gracias por avisarnos. Lamentamos que la galería tarde en cargar cuando tienes más de mil fotos. Ya registramos tu reporte en la categoría de rendimiento para la app móvil. Por ahora no tenemos un problema conocido asociado, así que una persona de nuestro equipo revisará tu caso. Si puedes, indícanos el modelo de tu teléfono y la versión de la app para ayudarnos a reproducirlo. ¡Gracias por tu paciencia!",
+    "llamadas": [],
+    "tokens_entrada": 145,
+    "tokens_salida": 175,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.463,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "e8d2397cb90327ef09b0": [
+   {
+    "fecha": "2026-11-29T19:48:22",
+    "intento": 1,
+    "texto": "Voy a buscar si este problema ya es conocido y a identificar el equipo responsable.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La galería tarda mucho en cargar cuando tengo más de mil fotos."
+      },
+      "id": "toolu_01BYMdHGG33g4rMcCChPWmYr"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "rendimiento"
+      },
+      "id": "toolu_01SMoGcb5Cci9iVLRdMbeDA2"
+     }
+    ],
+    "tokens_entrada": 633,
+    "tokens_salida": 168,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.375,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:50:56",
+    "intento": 2,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La galería tarda mucho en cargar cuando tengo más de mil fotos."
+      },
+      "id": "toolu_019xAZijn75s6DXY7Jx33TAk"
+     }
+    ],
+    "tokens_entrada": 633,
+    "tokens_salida": 107,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.534,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:15",
+    "intento": 3,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La galería tarda mucho en cargar cuando tengo más de mil fotos."
+      },
+      "id": "toolu_01Do9pSJrbevvfa96b9x7PJM"
+     }
+    ],
+    "tokens_entrada": 633,
+    "tokens_salida": 107,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.636,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "4d38ffc9d732a3b568b9": [
+   {
+    "fecha": "2026-11-29T19:48:23",
+    "intento": 1,
+    "texto": "Clasifiqué tu reporte como **rendimiento** y lo asigné al **equipo móvil**. No encontramos un problema conocido similar, así que ya quedó registrado para revisión. Gracias por avisarnos; el equipo lo revisará para mejorar la carga de la galería con bibliotecas grandes.",
+    "llamadas": [],
+    "tokens_entrada": 877,
+    "tokens_salida": 110,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.291,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "3b603ffd959813365a09": [
+   {
+    "fecha": "2026-11-29T19:48:26",
+    "intento": 1,
+    "texto": "{\"categoria\":\"cuenta y acceso\",\"equipo\":\"cuentas\",\"problema\":null,\"respuesta\":\"Hola, lamentamos que no puedas iniciar sesión. Revisa que el correo esté escrito correctamente y que sea el mismo con el que te registraste en FotoNube. Si sigues sin poder entrar, cuéntanos y lo revisaremos con el equipo de cuentas.\"}",
+    "llamadas": [],
+    "tokens_entrada": 861,
+    "tokens_salida": 139,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.069,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:00",
+    "intento": 2,
+    "texto": "{\"categoria\":\"cuenta y acceso\",\"equipo\":\"cuentas\",\"problema\":null,\"respuesta\":\"Hola, lamentamos el inconveniente con tu inicio de sesión. Revisa que el correo esté escrito exactamente como lo registraste, sin espacios ni mayúsculas incorrectas. Si el problema continúa, nuestro equipo de cuentas te ayudará a recuperar el acceso. ¡Gracias por avisarnos!\"}",
+    "llamadas": [],
+    "tokens_entrada": 861,
+    "tokens_salida": 160,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.535,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:19",
+    "intento": 3,
+    "texto": "{\"categoria\":\"cuenta y acceso\",\"equipo\":\"cuentas\",\"problema\":null,\"respuesta\":\"Hola, lamentamos que no puedas iniciar sesión. Revisa que el correo esté escrito correctamente y prueba con la dirección con la que te registraste. Si sigue sin funcionar, responde a este mensaje con el correo que intentas usar y nuestro equipo de cuentas te ayudará a resolverlo. ¡Gracias por avisarnos!\"}",
+    "llamadas": [],
+    "tokens_entrada": 861,
+    "tokens_salida": 166,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.816,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "ad7ff668bf0f864b3ff6": [
+   {
+    "fecha": "2026-11-29T19:48:27",
+    "intento": 1,
+    "texto": "cuenta y acceso",
+    "llamadas": [],
+    "tokens_entrada": 116,
+    "tokens_salida": 10,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.294,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:02",
+    "intento": 2,
+    "texto": "cuenta y acceso",
+    "llamadas": [],
+    "tokens_entrada": 116,
+    "tokens_salida": 10,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.219,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:20",
+    "intento": 3,
+    "texto": "cuenta y acceso",
+    "llamadas": [],
+    "tokens_entrada": 116,
+    "tokens_salida": 10,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.324,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "70528f3fcf16276074c4": [
+   {
+    "fecha": "2026-11-29T19:48:28",
+    "intento": 1,
+    "texto": "Hola, gracias por avisarnos. Lamentamos la molestia de no poder iniciar sesión. Ya registramos tu caso en el equipo de cuentas, que lo revisará para ayudarte a recuperar el acceso. Mientras tanto, te recomendamos verificar que estés escribiendo el correo exactamente como lo registraste, sin espacios ni errores tipográficos. Te escribiremos en cuanto tengamos novedades.",
+    "llamadas": [],
+    "tokens_entrada": 146,
+    "tokens_salida": 155,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.337,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:03",
+    "intento": 2,
+    "texto": "Hola, gracias por avisarnos. Lamentamos que no puedas iniciar sesión. Por ahora no tenemos ningún problema conocido que explique este mensaje, así que hemos enviado tu caso al equipo de cuentas, que lo revisará y te responderá. Mientras tanto, te recomendamos probar con la dirección exacta con la que te registraste, revisando que no tenga errores de escritura ni espacios. Gracias por tu paciencia.",
+    "llamadas": [],
+    "tokens_entrada": 146,
+    "tokens_salida": 160,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.254,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:22",
+    "intento": 3,
+    "texto": "Hola, gracias por avisarnos. Lamentamos que no puedas iniciar sesión. Por ahora no tenemos ningún problema conocido que explique este mensaje, así que el caso ha sido enviado al equipo de cuentas para que lo revise. Te pedimos que confirmes que estás usando exactamente la misma dirección con la que te registraste, y si no la recuerdas, nos avises para ayudarte a localizarla. Gracias por tu paciencia.",
+    "llamadas": [],
+    "tokens_entrada": 146,
+    "tokens_salida": 162,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.796,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "e73b0ee7166ab9669a1f": [
+   {
+    "fecha": "2026-11-29T19:48:30",
+    "intento": 1,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "No puedo iniciar sesión: me dice que mi correo no existe."
+      },
+      "id": "toolu_01HycQt3qYo4UAYTGLiL8FK7"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "cuenta y acceso"
+      },
+      "id": "toolu_01SebqdGQy43P5qHxxLKp6mF"
+     }
+    ],
+    "tokens_entrada": 630,
+    "tokens_salida": 161,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.943,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:06",
+    "intento": 2,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "No puedo iniciar sesión: me dice que mi correo no existe."
+      },
+      "id": "toolu_01G2HXQ9V3GwWaFQvTQkRpM6"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "cuenta y acceso"
+      },
+      "id": "toolu_01FoBGaKGsCVVpJQBcvdtZuo"
+     }
+    ],
+    "tokens_entrada": 630,
+    "tokens_salida": 161,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.661,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:23",
+    "intento": 3,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "No puedo iniciar sesión: me dice que mi correo no existe."
+      },
+      "id": "toolu_01BxneZ7zCkrehG3oXwWkm6s"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "cuenta y acceso"
+      },
+      "id": "toolu_015c65oxpbJ7VUQGXvrTh3r6"
+     }
+    ],
+    "tokens_entrada": 630,
+    "tokens_salida": 161,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.157,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "9f0198a0a2dc2b6a9eef": [
+   {
+    "fecha": "2026-11-29T19:48:31",
+    "intento": 1,
+    "texto": "Tu reporte está clasificado como **cuenta y acceso** y no coincide con ningún problema conocido de FotoNube. Lo asignamos al equipo de **cuentas**, que revisará por qué el sistema no encuentra tu correo. Mientras tanto, te recomendamos verificar que lo escribas exactamente como lo registraste, sin espacios ni errores de tipeo, e intentar con otra dirección si tienes una asociada.",
+    "llamadas": [],
+    "tokens_entrada": 868,
+    "tokens_salida": 153,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.276,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:07",
+    "intento": 2,
+    "texto": "Tu reporte se clasificó como **cuenta y acceso** y fue asignado al equipo de **cuentas**. No encontramos un problema conocido que coincida, así que el equipo lo revisará directamente. Mientras tanto, te recomendamos verificar que estés usando exactamente el mismo correo con el que te registraste, sin errores de escritura ni espacios.",
+    "llamadas": [],
+    "tokens_entrada": 868,
+    "tokens_salida": 127,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.4,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:24",
+    "intento": 3,
+    "texto": "Tu reporte se clasificó como **cuenta y acceso** y ya fue asignado al equipo de **cuentas**. No encontramos un problema conocido que coincida, así que lo revisarán directamente.\n\nMientras tanto, te recomendamos verificar que estés escribiendo el correo exactamente como lo registraste (sin errores ni espacios) y probar con otra dirección si tienes más de una cuenta.",
+    "llamadas": [],
+    "tokens_entrada": 868,
+    "tokens_salida": 143,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.277,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c0e6179e8cc579685fcd": [
+   {
+    "fecha": "2026-11-29T19:48:33",
+    "intento": 1,
+    "texto": "{\"categoria\":\"solicitud de función\",\"equipo\":\"producto\",\"problema\":null,\"respuesta\":\"¡Gracias por tu sugerencia! Nos alegra que quieras organizar mejor tus álbumes. Hemos registrado la idea de ordenar los álbumes por nombre para que el equipo de producto la considere.\"}",
+    "llamadas": [],
+    "tokens_entrada": 858,
+    "tokens_salida": 111,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.689,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:08",
+    "intento": 2,
+    "texto": "{\"categoria\":\"solicitud de función\",\"equipo\":\"producto\",\"problema\":null,\"respuesta\":\"¡Gracias por tu sugerencia! Hemos registrado tu idea de ordenar los álbumes por nombre y la compartiremos con el equipo de producto para tenerla en cuenta en futuras versiones de FotoNube.\"}",
+    "llamadas": [],
+    "tokens_entrada": 858,
+    "tokens_salida": 115,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.332,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:26",
+    "intento": 3,
+    "texto": "{\"categoria\":\"solicitud de función\",\"equipo\":\"producto\",\"problema\":null,\"respuesta\":\"¡Gracias por la sugerencia! Nos parece una idea útil, así que la hemos anotado para el equipo de producto para tenerla en cuenta en futuras versiones de FotoNube.\"}",
+    "llamadas": [],
+    "tokens_entrada": 858,
+    "tokens_salida": 102,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.212,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "6fafd75f4d84a8891220": [
+   {
+    "fecha": "2026-11-29T19:48:34",
+    "intento": 1,
+    "texto": "solicitud de función",
+    "llamadas": [],
+    "tokens_entrada": 113,
+    "tokens_salida": 8,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.06,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:12",
+    "intento": 2,
+    "texto": "solicitud de función",
+    "llamadas": [],
+    "tokens_entrada": 113,
+    "tokens_salida": 8,
+    "tokens_razonamiento": 0,
+    "latencia_s": 3.268,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:27",
+    "intento": 3,
+    "texto": "solicitud de función",
+    "llamadas": [],
+    "tokens_entrada": 113,
+    "tokens_salida": 8,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.028,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "96f9cd995d36b602819d": [
+   {
+    "fecha": "2026-11-29T19:48:36",
+    "intento": 1,
+    "texto": "¡Gracias por tu sugerencia! Nos parece muy útil poder ordenar los álbumes por nombre. Hemos registrado tu solicitud y la hemos enviado al equipo de producto para que la tengan en cuenta en futuras mejoras. No tenemos una fecha confirmada para su implementación, pero seguiremos atentos a tus comentarios. ¡Gracias por ayudarnos a mejorar FotoNube!",
+    "llamadas": [],
+    "tokens_entrada": 139,
+    "tokens_salida": 152,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.618,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:13",
+    "intento": 2,
+    "texto": "¡Gracias por tu sugerencia! Nos parece una buena idea poder ordenar los álbumes por nombre. Ya la hemos registrado y la compartimos con el equipo de producto para tenerla en cuenta en futuras mejoras. Te avisaremos si hay novedades.",
+    "llamadas": [],
+    "tokens_entrada": 139,
+    "tokens_salida": 100,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.638,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:29",
+    "intento": 3,
+    "texto": "¡Gracias por tu sugerencia! Nos parece una idea útil poder ordenar los álbumes por nombre. Ya la registramos como solicitud de función y la compartimos con el equipo de producto para que la tengan en cuenta. No tenemos fecha prevista, pero tu comentario ayuda a priorizar mejoras. ¡Gracias por ayudarnos a mejorar FotoNube!",
+    "llamadas": [],
+    "tokens_entrada": 139,
+    "tokens_salida": 141,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.412,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "840f62ec2826d73d629d": [
+   {
+    "fecha": "2026-11-29T19:48:37",
+    "intento": 1,
+    "texto": "This is a feature request. I'll check whether it matches a known issue, and I need the category to assign the team, so I'll run both calls now.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "Sería útil poder ordenar los álbumes por nombre."
+      },
+      "id": "toolu_01SjasXDCXGKe3UZnMZuwMh6"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "solicitud de función"
+      },
+      "id": "toolu_01V9TVka4daDTwVZeZrwFn1N"
+     }
+    ],
+    "tokens_entrada": 627,
+    "tokens_salida": 175,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.044,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:15",
+    "intento": 2,
+    "texto": "This is a feature request. I'll check for known issues and get the team assignment in parallel, since neither depends on the other.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "Sería útil poder ordenar los álbumes por nombre."
+      },
+      "id": "toolu_01L4hb7CBHBBHkKToAffUprk"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "solicitud de función"
+      },
+      "id": "toolu_01THDPX9kBLxNLNGnHNnZL84"
+     }
+    ],
+    "tokens_entrada": 627,
+    "tokens_salida": 169,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.224,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:30",
+    "intento": 3,
+    "texto": "Esto es una solicitud de función. Voy a buscar si ya existe como problema conocido y, a la vez, asignar el equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "Sería útil poder ordenar los álbumes por nombre."
+      },
+      "id": "toolu_012rsNgdYrWpAfwWYbhV1e6S"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "solicitud de función"
+      },
+      "id": "toolu_01KrnekSUsjRCNZed6GwzMwi"
+     }
+    ],
+    "tokens_entrada": 627,
+    "tokens_salida": 183,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.1,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "0d1c1581de4299012aff": [
+   {
+    "fecha": "2026-11-29T19:48:38",
+    "intento": 1,
+    "texto": "¡Gracias por tu sugerencia! Clasificamos tu reporte como solicitud de función y lo turnamos al equipo de producto, que evaluará agregar la opción de ordenar los álbumes por nombre. Por ahora no encontramos un problema conocido relacionado, pero tu idea quedó registrada.",
+    "llamadas": [],
+    "tokens_entrada": 877,
+    "tokens_salida": 110,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.864,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "95a0181b30c7b2df4f10": [
+   {
+    "fecha": "2026-11-29T19:48:40",
+    "intento": 1,
+    "texto": "{\"categoria\":\"otra\",\"equipo\":\"escalar a una persona\",\"problema\":null,\"respuesta\":\"Lamentamos mucho lo ocurrido con el cobro duplicado de tu suscripción. Hemos derivado tu caso a una persona de nuestro equipo, que revisará los pagos y se pondrá en contacto contigo lo antes posible. Gracias por avisarnos.\"}",
+    "llamadas": [],
+    "tokens_entrada": 853,
+    "tokens_salida": 133,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.81,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:17",
+    "intento": 2,
+    "texto": "{\"categoria\":\"otra\",\"equipo\":\"escalar a una persona\",\"problema\":null,\"respuesta\":\"Lamentamos mucho el cobro duplicado de tu suscripción. Ya tenemos tu reporte y una persona del equipo lo revisará para ayudarte a resolverlo lo antes posible. Gracias por avisarnos.\"}",
+    "llamadas": [],
+    "tokens_entrada": 853,
+    "tokens_salida": 117,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.38,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:33",
+    "intento": 3,
+    "texto": "{\"categoria\":\"otra\",\"equipo\":\"escalar a una persona\",\"problema\":null,\"respuesta\":\"Lamentamos mucho el cobro duplicado de tu suscripción. Hemos derivado tu caso a una persona de nuestro equipo, que revisará los pagos y te contactará lo antes posible para resolverlo. Gracias por avisarnos.\"}",
+    "llamadas": [],
+    "tokens_entrada": 853,
+    "tokens_salida": 123,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.597,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "9f78fa2cc4eb5f25f227": [
+   {
+    "fecha": "2026-11-29T19:48:41",
+    "intento": 1,
+    "texto": "Hola, gracias por avisarnos del cobro duplicado en tu suscripción de FotoNube. Lamentamos la molestia. No tenemos ningún problema conocido que explique esto, así que el caso ha sido enviado al equipo de cuentas, y una persona lo revisará y se pondrá en contacto contigo para ayudarte a resolverlo. Si puedes, responde con la fecha de los cargos y los últimos cuatro dígitos de la tarjeta usada, para agilizar la revisión.",
+    "llamadas": [],
+    "tokens_entrada": 138,
+    "tokens_salida": 175,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.292,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:19",
+    "intento": 2,
+    "texto": "Hola, gracias por avisarnos del cobro duplicado en tu suscripción de FotoNube. Lamentamos la molestia. No tenemos ningún problema conocido que explique lo ocurrido, así que hemos derivado tu caso al equipo de cuentas y una persona lo revisará para confirmar los cobros y, si corresponde, ayudarte con la devolución. Te escribiremos en cuanto tengamos novedades. Un saludo.",
+    "llamadas": [],
+    "tokens_entrada": 138,
+    "tokens_salida": 156,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.119,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:35",
+    "intento": 3,
+    "texto": "Hola, gracias por avisarnos del cobro duplicado en tu suscripción de FotoNube. Lamentamos la molestia. No tenemos ningún problema conocido que explique esto, así que el caso ha sido enviado al equipo de cuentas, y una persona lo revisará para verificar ambos cargos y ayudarte con la devolución o ajuste que corresponda. Te responderemos por este mismo medio en cuanto tengamos novedades. Gracias por tu paciencia.",
+    "llamadas": [],
+    "tokens_entrada": 138,
+    "tokens_salida": 168,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.285,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "d8b436f74b9300a69584": [
+   {
+    "fecha": "2026-11-29T19:48:42",
+    "intento": 1,
+    "texto": "I'll look up whether this matches a known issue first, since the category decides which team gets it.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app me cobró dos veces la suscripción."
+      },
+      "id": "toolu_01SG9LA32EBup4TrcFeGNGr3"
+     }
+    ],
+    "tokens_entrada": 622,
+    "tokens_salida": 100,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.885,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:20",
+    "intento": 2,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app me cobró dos veces la suscripción."
+      },
+      "id": "toolu_01TLtDgSxPRVg3Ajfhn8Tk1Q"
+     }
+    ],
+    "tokens_entrada": 622,
+    "tokens_salida": 96,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.882,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:36",
+    "intento": 3,
+    "texto": "Lamento el inconveniente con el cobro duplicado. Voy a revisar si este caso coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app me cobró dos veces la suscripción."
+      },
+      "id": "toolu_01AJDULWtcUdBiQwvFFtswF5"
+     }
+    ],
+    "tokens_entrada": 622,
+    "tokens_salida": 115,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.27,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "3fef2decd303a5667dfa": [
+   {
+    "fecha": "2026-11-29T19:48:43",
+    "intento": 1,
+    "texto": "No hay un problema conocido que coincida con este reporte. Lo clasifico como \"cuenta y acceso\", ya que se trata de un cobro, así que asigno el equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "cuenta y acceso"
+      },
+      "id": "toolu_01XqPZA41Dq9P3sP996ADpcZ"
+     }
+    ],
+    "tokens_entrada": 731,
+    "tokens_salida": 125,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.985,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "f867458a7f089e5d8db7": [
+   {
+    "fecha": "2026-11-29T19:48:44",
+    "intento": 1,
+    "texto": "Gracias por avisarnos. Tu reporte sobre el cobro doble de la suscripción ya fue asignado al equipo de cuentas, que revisará tu caso y te contactará para resolverlo. Mientras tanto, te recomendamos guardar los comprobantes de ambos cobros para agilizar la revisión.",
+    "llamadas": [],
+    "tokens_entrada": 865,
+    "tokens_salida": 111,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.021,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "72c7a932f5681c627360": [
+   {
+    "fecha": "2026-11-29T19:48:45",
+    "intento": 1,
+    "texto": "{\"categoria\":\"rendimiento\",\"equipo\":\"móvil\",\"problema\":null,\"respuesta\":\"¡Gracias por avisarnos! Sentimos que la galería vaya lenta y que la app se cierre al abrir un álbum desde la última actualización. Ya lo hemos pasado al equipo móvil para que lo revise. Si nos indicas tu modelo de teléfono y la versión de Android, nos ayudará a investigarlo.\"}",
+    "llamadas": [],
+    "tokens_entrada": 872,
+    "tokens_salida": 151,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.521,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:51",
+    "intento": 2,
+    "texto": "{\"categoria\":\"rendimiento\",\"equipo\":\"móvil\",\"problema\":null,\"respuesta\":\"¡Gracias por avisarnos! Sentimos que la galería vaya lenta y que la app se cierre al abrir un álbum desde la última actualización. Lo hemos pasado al equipo móvil para que lo revise. Si nos indicas el modelo de tu teléfono y la versión de Android, nos ayudará a investigarlo.\"}",
+    "llamadas": [],
+    "tokens_entrada": 872,
+    "tokens_salida": 150,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.306,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:41",
+    "intento": 3,
+    "texto": "{\"categoria\":\"rendimiento\",\"equipo\":\"móvil\",\"problema\":null,\"respuesta\":\"¡Gracias por avisarnos! Lamentamos que la galería vaya lenta y que la app se cierre al abrir un álbum desde la última actualización. Ya lo hemos pasado al equipo móvil para revisarlo. Si puedes, indícanos el modelo de tu dispositivo y la versión de Android, para ayudarnos a investigarlo.\"}",
+    "llamadas": [],
+    "tokens_entrada": 872,
+    "tokens_salida": 158,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.335,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "0d5615e5a0802950e09b": [
+   {
+    "fecha": "2026-11-29T19:48:46",
+    "intento": 1,
+    "texto": "Fallo de la app",
+    "llamadas": [],
+    "tokens_entrada": 127,
+    "tokens_salida": 9,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.495,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:54",
+    "intento": 2,
+    "texto": "Fallo de la app",
+    "llamadas": [],
+    "tokens_entrada": 127,
+    "tokens_salida": 9,
+    "tokens_razonamiento": 0,
+    "latencia_s": 3.43,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:43",
+    "intento": 3,
+    "texto": "fallo de la app",
+    "llamadas": [],
+    "tokens_entrada": 127,
+    "tokens_salida": 8,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.297,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "672f131b892af726c7d4": [
+   {
+    "fecha": "2026-11-29T19:48:48",
+    "intento": 1,
+    "texto": "¡Gracias por avisarnos, lamentamos las molestias! Entendemos que la galería vaya lenta y que la app se cierre al abrir un álbum después de la última actualización. Hemos registrado tu reporte como fallo de la app y lo hemos derivado a nuestro equipo móvil. Por ahora no tenemos un problema conocido que coincida con lo que describes, así que una persona de ese equipo revisará tu caso para investigar la causa. Si nos indicas el modelo de tu dispositivo y la versión de FotoNube que tienes instalada, nos ayudará mucho para agilizar la revisión.",
+    "llamadas": [],
+    "tokens_entrada": 154,
+    "tokens_salida": 213,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.928,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:56",
+    "intento": 2,
+    "texto": "Hola, gracias por avisarnos. Lamentamos que la galería vaya lenta y que la app se cierre al abrir un álbum desde la última actualización. Ya registramos tu reporte en el equipo móvil para revisarlo. Mientras tanto, si puedes, cierra la app por completo y vuelve a abrirla, o reinicia el teléfono. Si nos indicas el modelo del dispositivo y la versión de la app que tienes instalada, nos ayudará a investigar. Gracias por tu paciencia.",
+    "llamadas": [],
+    "tokens_entrada": 154,
+    "tokens_salida": 180,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.4,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:45",
+    "intento": 3,
+    "texto": "Hola, gracias por avisarnos. Lamentamos que la galería esté yendo lenta y que la app se cierre al abrir un álbum desde la última actualización. Tu reporte ya está registrado en el equipo móvil y lo vamos a revisar. Si nos indicas el modelo de tu teléfono y la versión de la app que tienes instalada, nos ayudará a investigarlo más rápido.\n\nUn saludo,\nEquipo de soporte de FotoNube",
+    "llamadas": [],
+    "tokens_entrada": 154,
+    "tokens_salida": 161,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.608,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "47e54e36bd15ec22bf8e": [
+   {
+    "fecha": "2026-11-29T19:48:49",
+    "intento": 1,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "Desde la última actualización, la galería va lenta y a veces la app se cierra al abrir un álbum."
+      },
+      "id": "toolu_01DVExmACx8RLCRE6bkD1Cs9"
+     }
+    ],
+    "tokens_entrada": 641,
+    "tokens_salida": 115,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.864,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:57",
+    "intento": 2,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "Desde la última actualización, la galería va lenta y a veces la app se cierra al abrir un álbum."
+      },
+      "id": "toolu_018TrX79FB6sqJYDttq8wLbM"
+     }
+    ],
+    "tokens_entrada": 641,
+    "tokens_salida": 115,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.013,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:46",
+    "intento": 3,
+    "texto": "Voy a buscar si esto es un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "Desde la última actualización, la galería va lenta y a veces la app se cierra al abrir un álbum."
+      },
+      "id": "toolu_011J7oYTjHbbUW3qYEdZJU9g"
+     }
+    ],
+    "tokens_entrada": 641,
+    "tokens_salida": 110,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.018,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "fe0fd4ed66022fd7a601": [
+   {
+    "fecha": "2026-11-29T19:48:50",
+    "intento": 1,
+    "texto": "No encontré un problema conocido que coincida con este reporte. Como describe tanto lentitud como cierres inesperados, lo clasifico en \"fallo de la app\" con un componente de rendimiento, así que lo asigno al equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "fallo de la app"
+      },
+      "id": "toolu_01Pn2rnMmy6arVy7F11QE7e7"
+     }
+    ],
+    "tokens_entrada": 765,
+    "tokens_salida": 142,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.054,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:51:58",
+    "intento": 2,
+    "texto": "No encontré un problema conocido que coincida con este reporte. Como incluye un cierre inesperado de la app además de lentitud, lo clasifico como fallo de la app y asigno el equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "fallo de la app"
+      },
+      "id": "toolu_019tm72LNbDfH66hx7CC8MCH"
+     }
+    ],
+    "tokens_entrada": 765,
+    "tokens_salida": 129,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.024,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "9f1dbf6f4ef27826b0cf": [
+   {
+    "fecha": "2026-11-29T19:48:51",
+    "intento": 1,
+    "texto": "Gracias por el reporte. Lo clasificamos como fallo de la app y lo asignamos al equipo móvil de FotoNube, que ya lo está revisando. Para ayudarles a investigar, les agradecemos que indiquen el modelo de su teléfono, la versión de la app instalada y si el problema ocurre con todos los álbumes o solo con algunos.",
+    "llamadas": [],
+    "tokens_entrada": 915,
+    "tokens_salida": 126,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.109,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "e77f14992637029306a5": [
+   {
+    "fecha": "2026-11-29T19:48:53",
+    "intento": 1,
+    "texto": "{\"categoria\":\"interfaz\",\"equipo\":\"web\",\"problema\":null,\"respuesta\":\"Gracias por avisarnos. Lamentamos que el botón de compartir álbum quede tapado por el menú en la versión web. Ya lo hemos pasado al equipo web para que lo revisen. Si nos indicas el navegador y el tamaño de pantalla que usas, nos ayudará a reproducirlo.\"}",
+    "llamadas": [],
+    "tokens_entrada": 864,
+    "tokens_salida": 140,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.893,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:03",
+    "intento": 2,
+    "texto": "{\"categoria\":\"interfaz\",\"equipo\":\"web\",\"problema\":null,\"respuesta\":\"¡Gracias por avisarnos! Lamentamos que el botón de compartir álbum quede tapado por el menú en la versión web. Ya lo hemos pasado al equipo web para revisarlo. Si puedes, indícanos el navegador y su tamaño de pantalla para ayudarnos a reproducirlo.\"}",
+    "llamadas": [],
+    "tokens_entrada": 864,
+    "tokens_salida": 141,
+    "tokens_razonamiento": 0,
+    "latencia_s": 4.245,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:50",
+    "intento": 3,
+    "texto": "{\"categoria\":\"interfaz\",\"equipo\":\"web\",\"problema\":null,\"respuesta\":\"¡Gracias por avisarnos! Lamentamos que el botón de compartir álbum quede tapado por el menú en la versión web. Ya lo hemos pasado al equipo web para que lo revisen. Si puedes, indícanos el navegador y el tamaño de pantalla que usas para ayudarnos a reproducirlo.\"}",
+    "llamadas": [],
+    "tokens_entrada": 864,
+    "tokens_salida": 145,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.645,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "fef0b9f0cffc63b08415": [
+   {
+    "fecha": "2026-11-29T19:48:54",
+    "intento": 1,
+    "texto": "Interfaz",
+    "llamadas": [],
+    "tokens_entrada": 119,
+    "tokens_salida": 7,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.989,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:04",
+    "intento": 2,
+    "texto": "Interfaz",
+    "llamadas": [],
+    "tokens_entrada": 119,
+    "tokens_salida": 7,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.868,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:51",
+    "intento": 3,
+    "texto": "Interfaz",
+    "llamadas": [],
+    "tokens_entrada": 119,
+    "tokens_salida": 7,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.132,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "f668c28800f6c50cdc24": [
+   {
+    "fecha": "2026-11-29T19:48:55",
+    "intento": 1,
+    "texto": "¡Hola! Gracias por reportar el problema. Confirmamos que en la versión web el botón de compartir un álbum queda tapado por el menú. Lo hemos registrado en la categoría de interfaz y lo pasamos al equipo web para su revisión. Te avisaremos cuando tengamos novedades.",
+    "llamadas": [],
+    "tokens_entrada": 142,
+    "tokens_salida": 108,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.36,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:05",
+    "intento": 2,
+    "texto": "¡Hola! Gracias por avisarnos sobre el botón de compartir álbum en la versión web: que el menú lo tape es un problema real de interfaz. Lo hemos pasado al equipo web para que lo revisen. Te avisaremos cuando esté corregido. Si puedes, indícanos el navegador y el tamaño de pantalla que estás usando, así nos ayudará a reproducirlo más rápido.",
+    "llamadas": [],
+    "tokens_entrada": 142,
+    "tokens_salida": 144,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.214,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:52",
+    "intento": 3,
+    "texto": "¡Hola, gracias por avisarnos! Confirmamos que en la versión web el botón de compartir un álbum queda tapado por el menú. No tenemos registrado un problema conocido para esto, así que lo hemos pasado al equipo web para que lo revisen. Te agradecemos el reporte, nos ayuda mucho a mejorar FotoNube.",
+    "llamadas": [],
+    "tokens_entrada": 142,
+    "tokens_salida": 124,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.387,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "4c7e4fb7ac2059c4c6d9": [
+   {
+    "fecha": "2026-11-29T19:48:56",
+    "intento": 1,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "En la versión web, el botón de compartir un álbum queda tapado por el menú."
+      },
+      "id": "toolu_01HMDknEgzFxKdNumVo1sNeL"
+     }
+    ],
+    "tokens_entrada": 633,
+    "tokens_salida": 107,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.759,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:06",
+    "intento": 2,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "En la versión web, el botón de compartir un álbum queda tapado por el menú."
+      },
+      "id": "toolu_01PJaiNnNxnkQAPAbpfRjAUz"
+     }
+    ],
+    "tokens_entrada": 633,
+    "tokens_salida": 107,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.814,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:53",
+    "intento": 3,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "En la versión web, el botón de compartir un álbum queda tapado por el menú."
+      },
+      "id": "toolu_014AaHfH845SZDymb61jZrrh"
+     }
+    ],
+    "tokens_entrada": 633,
+    "tokens_salida": 107,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.879,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "5fad6781a9ad18a3a89d": [
+   {
+    "fecha": "2026-11-29T19:48:57",
+    "intento": 1,
+    "texto": "No hay coincidencias con problemas conocidos. Como es un problema de la interfaz (un botón tapado por un menú), asigno el reporte al equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "interfaz"
+      },
+      "id": "toolu_01XG5AL6v62QBgmzA67nz4Y7"
+     }
+    ],
+    "tokens_entrada": 749,
+    "tokens_salida": 115,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.975,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:07",
+    "intento": 2,
+    "texto": "No encontré un problema conocido que coincida con este reporte. Este es un problema de interfaz (un elemento tapado por el menú en la versión web), así que voy a asignarlo al equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "interfaz"
+      },
+      "id": "toolu_01FSNyDGDXndopnHZSEcW7VC"
+     }
+    ],
+    "tokens_entrada": 749,
+    "tokens_salida": 126,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.037,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:54",
+    "intento": 3,
+    "texto": "No encontré un problema conocido que coincida con este reporte. Lo clasifico como interfaz, ya que es un problema visual de superposición de elementos, y busco el equipo responsable.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "interfaz"
+      },
+      "id": "toolu_01W7DLR3SSXX7oZTZHkWePvZ"
+     }
+    ],
+    "tokens_entrada": 749,
+    "tokens_salida": 119,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.019,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "847f676c345ed3778d11": [
+   {
+    "fecha": "2026-11-29T19:48:58",
+    "intento": 1,
+    "texto": "¡Gracias por el reporte! Lo clasificamos como un problema de interfaz en la versión web y lo asignamos al equipo web, que lo revisará; por ahora no encontramos un caso igual registrado. Si puedes, indícanos el navegador y el tamaño de pantalla que usas, para ayudar a reproducir el problema.",
+    "llamadas": [],
+    "tokens_entrada": 870,
+    "tokens_salida": 117,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.987,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "ff601301488fe545cc24": [
+   {
+    "fecha": "2026-11-29T19:48:59",
+    "intento": 1,
+    "texto": "{\"categoria\":\"fallo de la app\",\"equipo\":\"móvil\",\"problema\":\"P-07\",\"respuesta\":\"¡Gracias por avisarnos! Lo que describes coincide con un problema conocido (P-07): la app se cierra al subir fotos desde la galería en Android 15 con la versión 4.2.1. El arreglo está previsto en la versión 4.2.2, así que te recomendamos actualizar en cuanto esté disponible. Disculpa las molestias.\"}",
+    "llamadas": [],
+    "tokens_entrada": 880,
+    "tokens_salida": 160,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.449,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:10",
+    "intento": 2,
+    "texto": "{\"categoria\":\"fallo de la app\",\"equipo\":\"móvil\",\"problema\":\"P-07\",\"respuesta\":\"¡Gracias por avisarnos! Este fallo ya lo tenemos identificado: la app se cierra al subir fotos desde la galería en Android 15 con la versión 4.2.1. La solución está prevista en la versión 4.2.2, así que te pedimos que actualices la app cuando esté disponible. Perdón por las molestias.\"}",
+    "llamadas": [],
+    "tokens_entrada": 880,
+    "tokens_salida": 153,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.348,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:57",
+    "intento": 3,
+    "texto": "{\"categoria\":\"fallo de la app\",\"equipo\":\"móvil\",\"problema\":\"P-07\",\"respuesta\":\"¡Gracias por avisarnos! Este fallo ya lo conocemos: la app se cierra al subir fotos desde la galería en Android 15 con la versión 4.2.1. La corrección está prevista en la versión 4.2.2, así que te recomendamos actualizar en cuanto esté disponible. Lamentamos las molestias.\"}",
+    "llamadas": [],
+    "tokens_entrada": 880,
+    "tokens_salida": 153,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.698,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "fe0e7960061703e7353d": [
+   {
+    "fecha": "2026-11-29T19:49:00",
+    "intento": 1,
+    "texto": "fallo de la app",
+    "llamadas": [],
+    "tokens_entrada": 135,
+    "tokens_salida": 8,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.571,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:10",
+    "intento": 2,
+    "texto": "Fallo de la app",
+    "llamadas": [],
+    "tokens_entrada": 135,
+    "tokens_salida": 9,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.462,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:57",
+    "intento": 3,
+    "texto": "Fallo de la app",
+    "llamadas": [],
+    "tokens_entrada": 135,
+    "tokens_salida": 9,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.47,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "8baa958836de85a831f3": [
+   {
+    "fecha": "2026-11-29T19:49:01",
+    "intento": 1,
+    "texto": "¡Hola! Gracias por avisarnos. Este fallo ya lo tenemos identificado: se trata de un problema conocido (P-07) que afecta a la subida de fotos desde la galería en Android 15 con la versión 4.2.1. La solución está prevista en la versión 4.2.2, así que te recomendamos actualizar la app cuando esté disponible en tu tienda de aplicaciones. Disculpa las molestias y gracias por tu paciencia.",
+    "llamadas": [],
+    "tokens_entrada": 213,
+    "tokens_salida": 160,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.115,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:11",
+    "intento": 2,
+    "texto": "¡Hola! Gracias por avisarnos. Ya tenemos identificado este problema: es un fallo conocido (P-07) que ocurre al subir fotos desde la galería en Android 15 con la versión 4.2.1. La corrección está prevista en la versión 4.2.2, así que te recomendamos actualizar la app cuando esté disponible en tu tienda de aplicaciones. Mientras tanto, lamentamos las molestias. ¡Gracias por tu paciencia!",
+    "llamadas": [],
+    "tokens_entrada": 213,
+    "tokens_salida": 167,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.15,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:59",
+    "intento": 3,
+    "texto": "¡Hola! Gracias por avisarnos. Lo que describes es un problema conocido (P-07): en Android 15 con la versión 4.2.1, la app puede cerrarse al subir fotos desde la galería. Ya tenemos un arreglo previsto en la versión 4.2.2, así que te recomendamos actualizar la app cuando esté disponible en tu tienda. Mientras tanto, si necesitas subir una foto, prueba a seleccionarla desde el explorador de archivos en lugar de la galería. Perdón por las molestias y gracias por tu paciencia.",
+    "llamadas": [],
+    "tokens_entrada": 213,
+    "tokens_salida": 199,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.407,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "682751af3cc78d87cafe": [
+   {
+    "fecha": "2026-11-29T19:49:02",
+    "intento": 1,
+    "texto": "Voy a clasificar el reporte y buscar si ya es un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app se cierra al subir una foto desde la galería. Android 15, versión 4.2.1."
+      },
+      "id": "toolu_01CSihqNogn2PUnMfUFnwwQ2"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "fallo de la app"
+      },
+      "id": "toolu_01Vz5f5A3HbCu13G3Q2KrFQ9"
+     }
+    ],
+    "tokens_entrada": 649,
+    "tokens_salida": 171,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.029,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:12",
+    "intento": 2,
+    "texto": "Voy a buscar si este fallo ya es conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app se cierra cada vez que subo una foto de la galería. Android 15, versión 4.2.1."
+      },
+      "id": "toolu_01ALTDjL7p9MMcVPMJC16g5R"
+     }
+    ],
+    "tokens_entrada": 649,
+    "tokens_salida": 111,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.877,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:00",
+    "intento": 3,
+    "texto": "Voy a clasificar el reporte y buscar si ya existe un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app se cierra cada vez que subo una foto de la galería. Android 15, versión 4.2.1."
+      },
+      "id": "toolu_013wDcVqUZd6G6wdrmP18wPX"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "fallo de la app"
+      },
+      "id": "toolu_01NKftRHSdV9r14PXrCt124w"
+     }
+    ],
+    "tokens_entrada": 649,
+    "tokens_salida": 175,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.126,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "b15ef313f091e2dd4f6f": [
+   {
+    "fecha": "2026-11-29T19:49:03",
+    "intento": 1,
+    "texto": "Gracias por el reporte. Este fallo ya es un problema conocido (P-07): ocurre al subir fotos desde la galería en Android 15 con la versión 4.2.1, y el arreglo está previsto en la versión 4.2.2. Tu caso ya fue asignado al equipo móvil de FotoNube; actualiza la app cuando salga la 4.2.2 y, mientras tanto, avisaremos si necesitamos más información.",
+    "llamadas": [],
+    "tokens_entrada": 947,
+    "tokens_salida": 152,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.127,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "1b542469e9c8844b942c": [
+   {
+    "fecha": "2026-11-29T19:49:05",
+    "intento": 1,
+    "texto": "{\"categoria\":\"cuenta y acceso\",\"equipo\":\"cuentas\",\"problema\":null,\"respuesta\":\"Gracias por avisarnos. Sentimos la molestia de no poder cambiar tu contraseña. Ya lo pasamos al equipo de cuentas para que lo revise. Mientras tanto, prueba cerrar sesión y volver a entrar, y si el problema continúa, cuéntanos qué mensaje aparece para ayudarte mejor.\"}",
+    "llamadas": [],
+    "tokens_entrada": 853,
+    "tokens_salida": 160,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.924,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:16",
+    "intento": 2,
+    "texto": "{\"categoria\":\"cuenta y acceso\",\"equipo\":\"cuentas\",\"problema\":null,\"respuesta\":\"Gracias por avisarnos. Sentimos el inconveniente al cambiar tu contraseña. Nuestro equipo de cuentas revisará tu caso. Mientras tanto, puedes intentar restablecerla desde la opción «¿Olvidaste tu contraseña?» de la pantalla de inicio de sesión. Si el problema continúa, indícanos el modelo de tu dispositivo y la versión de la app.\"}",
+    "llamadas": [],
+    "tokens_entrada": 853,
+    "tokens_salida": 184,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.557,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:02",
+    "intento": 3,
+    "texto": "{\"categoria\":\"cuenta y acceso\",\"equipo\":\"cuentas\",\"problema\":null,\"respuesta\":\"Lamentamos el inconveniente con el cambio de contraseña. Hemos derivado tu caso al equipo de cuentas para que lo revisen. Mientras tanto, puedes intentar cerrar sesión y volver a entrar, o usar la opción de restablecer contraseña desde la pantalla de inicio de sesión. Gracias por avisarnos.\"}",
+    "llamadas": [],
+    "tokens_entrada": 853,
+    "tokens_salida": 162,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.497,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "0fda7981fc5fa7b2bfca": [
+   {
+    "fecha": "2026-11-29T19:50:08",
+    "intento": 1,
+    "texto": "cuenta y acceso",
+    "llamadas": [],
+    "tokens_entrada": 108,
+    "tokens_salida": 10,
+    "tokens_razonamiento": 0,
+    "latencia_s": 63.097,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:17",
+    "intento": 2,
+    "texto": "Cuenta y acceso",
+    "llamadas": [],
+    "tokens_entrada": 108,
+    "tokens_salida": 11,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.904,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:03",
+    "intento": 3,
+    "texto": "Cuenta y acceso",
+    "llamadas": [],
+    "tokens_entrada": 108,
+    "tokens_salida": 11,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.859,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "5c88cc57b413e177c36a": [
+   {
+    "fecha": "2026-11-29T19:50:10",
+    "intento": 1,
+    "texto": "Hola, gracias por avisarnos. Lamentamos que no puedas cambiar tu contraseña en FotoNube. Tu caso ya fue derivado al equipo de cuentas, y una persona lo revisará y te contactará con los siguientes pasos. Por ahora no tenemos un problema conocido asociado, así que su revisión será directa. Si necesitas acceder a tu cuenta con urgencia, responde a este mensaje indicando el momento en que el cambio falla (por ejemplo, si aparece algún mensaje de error) para que podamos ayudarte mejor.",
+    "llamadas": [],
+    "tokens_entrada": 138,
+    "tokens_salida": 199,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.73,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:19",
+    "intento": 2,
+    "texto": "Hola, gracias por avisarnos. Lamentamos que no puedas cambiar la contraseña en FotoNube. Tu reporte ya quedó registrado en el equipo de cuentas, y no tenemos un problema conocido relacionado con esto, así que lo revisaremos desde cero. Si puedes, indícanos qué mensaje ves al intentar el cambio y en qué dispositivo y versión de la app ocurre. Gracias por tu paciencia.",
+    "llamadas": [],
+    "tokens_entrada": 138,
+    "tokens_salida": 160,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.732,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:05",
+    "intento": 3,
+    "texto": "Hola, gracias por avisarnos. Lamentamos que no puedas cambiar tu contraseña en FotoNube. Tu reporte ya quedó registrado en el equipo de cuentas. Por ahora no tenemos un problema conocido asociado a esto, así que lo revisaremos específicamente en tu caso. Si puedes, indícanos qué mensaje ves al intentar cambiarla y en qué dispositivo y versión de la app, para agilizar la revisión. Te responderemos lo antes posible.",
+    "llamadas": [],
+    "tokens_entrada": 138,
+    "tokens_salida": 177,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.662,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "362b1b2de5dec501356e": [
+   {
+    "fecha": "2026-11-29T19:50:12",
+    "intento": 1,
+    "texto": "This report is about the account and access category. I'll check whether it matches a known issue first.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app no me deja cambiar la contraseña."
+      },
+      "id": "toolu_01SHSpvM5TtS4rvbvqRgwpeo"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "cuenta y acceso"
+      },
+      "id": "toolu_01RDgc23ghcNjo6wbgSEEVr8"
+     }
+    ],
+    "tokens_entrada": 622,
+    "tokens_salida": 155,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.736,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:20",
+    "intento": 2,
+    "texto": "Voy a revisar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app no me deja cambiar la contraseña."
+      },
+      "id": "toolu_01UBihXYjqnrgpkkaDjYoJTG"
+     }
+    ],
+    "tokens_entrada": 622,
+    "tokens_salida": 96,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.184,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:07",
+    "intento": 3,
+    "texto": "This report is about account access, so I'll check whether it matches a known issue first.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app no me deja cambiar la contraseña."
+      },
+      "id": "toolu_012vs9neELWjNv1mZMNbrPoX"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "cuenta y acceso"
+      },
+      "id": "toolu_01K9JeBpcafCLzxjFhsstA3o"
+     }
+    ],
+    "tokens_entrada": 622,
+    "tokens_salida": 153,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.772,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "137d560280bbc944129a": [
+   {
+    "fecha": "2026-11-29T19:50:13",
+    "intento": 1,
+    "texto": "Gracias por el reporte. Lo clasificamos como un problema de **cuenta y acceso** y lo hemos asignado al equipo de **Cuentas**, que se encargará de revisarlo. No encontramos un problema conocido similar, así que el equipo lo investigará directamente; mientras tanto, puedes intentar cerrar sesión y volver a entrar, o usar la opción de recuperar contraseña desde la pantalla de inicio de sesión.",
+    "llamadas": [],
+    "tokens_entrada": 854,
+    "tokens_salida": 157,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.428,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "838e5cc65cc82b94117e": [
+   {
+    "fecha": "2026-11-29T19:50:14",
+    "intento": 1,
+    "texto": "{\"categoria\":\"solicitud de función\",\"equipo\":\"producto\",\"problema\":null,\"respuesta\":\"¡Gracias por tu idea! Nos encanta saber qué te gustaría ver en FotoNube. Hemos registrado la solicitud de álbumes compartidos con tu familia para que el equipo de producto la considere.\"}",
+    "llamadas": [],
+    "tokens_entrada": 860,
+    "tokens_salida": 111,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.423,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:24",
+    "intento": 2,
+    "texto": "{\"categoria\":\"solicitud de función\",\"equipo\":\"producto\",\"problema\":null,\"respuesta\":\"¡Gracias por la idea! Nos encantaría que pudieras crear álbumes compartidos con tu familia. Hemos registrado tu sugerencia para que el equipo de producto la considere. ¡Gracias por ayudarnos a mejorar FotoNube!\"}",
+    "llamadas": [],
+    "tokens_entrada": 860,
+    "tokens_salida": 128,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.476,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:10",
+    "intento": 3,
+    "texto": "{\"categoria\":\"solicitud de función\",\"equipo\":\"producto\",\"problema\":null,\"respuesta\":\"¡Gracias por la idea! Nos encantaría que pudieras compartir álbumes con tu familia. Hemos registrado tu solicitud para que el equipo de producto la tenga en cuenta.\"}",
+    "llamadas": [],
+    "tokens_entrada": 860,
+    "tokens_salida": 104,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.54,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "b9867709101cccfea3c3": [
+   {
+    "fecha": "2026-11-29T19:50:15",
+    "intento": 1,
+    "texto": "solicitud de función",
+    "llamadas": [],
+    "tokens_entrada": 115,
+    "tokens_salida": 8,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.752,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:25",
+    "intento": 2,
+    "texto": "solicitud de función",
+    "llamadas": [],
+    "tokens_entrada": 115,
+    "tokens_salida": 8,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.02,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:11",
+    "intento": 3,
+    "texto": "Solicitud de función",
+    "llamadas": [],
+    "tokens_entrada": 115,
+    "tokens_salida": 9,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.529,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "ccc0e14b1f63e6aac19e": [
+   {
+    "fecha": "2026-11-29T19:50:16",
+    "intento": 1,
+    "texto": "¡Hola! Gracias por tu sugerencia sobre los álbumes compartidos con tu familia. Nos encanta que quieras tener tus recuerdos juntos y accesibles para quienes más te importan. Ya la hemos registrado como solicitud de función y la pasamos al equipo de producto para que la evalúe. Por ahora no tenemos una fecha, pero tu idea queda anotada. ¡Gracias por ayudarnos a mejorar FotoNube!",
+    "llamadas": [],
+    "tokens_entrada": 141,
+    "tokens_salida": 164,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.235,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:34",
+    "intento": 2,
+    "texto": "¡Hola! Gracias por tu sugerencia. Nos encanta saber que te gustaría crear álbumes compartidos con tu familia. Ya la hemos registrado y la pasamos al equipo de producto para que la tenga en cuenta. Por ahora no tenemos fecha de lanzamiento para esta función, pero tu idea es muy valiosa. ¡Gracias por ayudarnos a mejorar FotoNube!",
+    "llamadas": [],
+    "tokens_entrada": 141,
+    "tokens_salida": 150,
+    "tokens_razonamiento": 0,
+    "latencia_s": 9.52,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:12",
+    "intento": 3,
+    "texto": "¡Hola! Gracias por tu idea. Nos encanta saber qué les gustaría ver en FotoNube. Tu solicitud de álbumes compartidos con tu familia ya fue registrada y la compartimos con el equipo de producto para que la tengan en cuenta. Por ahora no tenemos fecha para esta función, pero tu comentario ayuda a decidir qué se desarrolla después. ¡Gracias por ayudarnos a mejorar!",
+    "llamadas": [],
+    "tokens_entrada": 141,
+    "tokens_salida": 159,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.299,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "15d7c0d53f8d1e7951dd": [
+   {
+    "fecha": "2026-11-29T19:50:18",
+    "intento": 1,
+    "texto": "Esto es una solicitud de función. Voy a buscar si ya existe un problema conocido relacionado y, a la vez, asignar el equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "Solicitud de función: crear álbumes compartidos con familia"
+      },
+      "id": "toolu_01GuPKwBz7cxpFsr9pLZ8H5g"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "solicitud de función"
+      },
+      "id": "toolu_01UsGDzD5gRiSV6pwruAVaUe"
+     }
+    ],
+    "tokens_entrada": 629,
+    "tokens_salida": 187,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.387,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:36",
+    "intento": 2,
+    "texto": "Este reporte es una solicitud de función. Voy a buscar si ya existe como problema conocido y asignar el equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "Solicitud de función: crear álbumes compartidos con la familia"
+      },
+      "id": "toolu_01Auq8QTLRv56s5XLkc2BKxi"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "solicitud de función"
+      },
+      "id": "toolu_016PJxurqgzDw8VXNGiBMUyb"
+     }
+    ],
+    "tokens_entrada": 629,
+    "tokens_salida": 180,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.429,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:14",
+    "intento": 3,
+    "texto": "Es una solicitud de función. Voy a buscar si ya existe como problema conocido y, en paralelo, asignar el equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "Sería genial poder crear álbumes compartidos con mi familia."
+      },
+      "id": "toolu_01SqdWsE5fGzNuH3msE3wcpQ"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "solicitud de función"
+      },
+      "id": "toolu_011DEcoJVkC7mgEesosacKDK"
+     }
+    ],
+    "tokens_entrada": 629,
+    "tokens_salida": 184,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.461,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "f540cd00f3e8318d9ddc": [
+   {
+    "fecha": "2026-11-29T19:50:19",
+    "intento": 1,
+    "texto": "¡Gracias por la idea! Tu solicitud de álbumes compartidos con tu familia ya quedó registrada como solicitud de función y fue asignada al equipo de producto, que es quien evalúa nuevas funciones. No encontramos un problema conocido similar, así que tu sugerencia es valiosa para que el equipo la considere en futuras versiones.",
+    "llamadas": [],
+    "tokens_entrada": 891,
+    "tokens_salida": 124,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.156,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "2ac8397906131775109f": [
+   {
+    "fecha": "2026-11-29T19:50:20",
+    "intento": 1,
+    "texto": "{\"categoria\":\"interfaz\",\"equipo\":\"web\",\"problema\":null,\"respuesta\":\"Gracias por reportarlo. Lamentamos que las fotos se vean cortadas a la derecha en el editor de la versión web. Ya lo pasamos al equipo web para que lo revisen. Si puedes, indícanos el navegador y el tamaño de tu ventana para ayudarnos a reproducirlo.\"}",
+    "llamadas": [],
+    "tokens_entrada": 863,
+    "tokens_salida": 140,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.318,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:38",
+    "intento": 2,
+    "texto": "{\"categoria\":\"interfaz\",\"equipo\":\"web\",\"problema\":null,\"respuesta\":\"¡Gracias por avisarnos! Lamentamos que las fotos del editor en la versión web se vean cortadas por la derecha. Ya lo hemos pasado al equipo web para que lo revisen. Si puedes, indícanos el navegador y el tamaño de pantalla que usas, así nos ayudas a reproducirlo.\"}",
+    "llamadas": [],
+    "tokens_entrada": 863,
+    "tokens_salida": 146,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.361,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:16",
+    "intento": 3,
+    "texto": "{\"categoria\":\"interfaz\",\"equipo\":\"web\",\"problema\":null,\"respuesta\":\"¡Gracias por avisarnos! Lamentamos que las fotos del editor web se vean cortadas a la derecha. Ya lo hemos pasado al equipo web para que lo revise. Si nos indicas el navegador y el tamaño de pantalla que usas, nos ayudará a reproducirlo.\"}",
+    "llamadas": [],
+    "tokens_entrada": 863,
+    "tokens_salida": 137,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.536,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "33933dabecd2369aa645": [
+   {
+    "fecha": "2026-11-29T19:50:21",
+    "intento": 1,
+    "texto": "interfaz",
+    "llamadas": [],
+    "tokens_entrada": 118,
+    "tokens_salida": 6,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.587,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:38",
+    "intento": 2,
+    "texto": "Interfaz",
+    "llamadas": [],
+    "tokens_entrada": 118,
+    "tokens_salida": 7,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.505,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:17",
+    "intento": 3,
+    "texto": "Interfaz",
+    "llamadas": [],
+    "tokens_entrada": 118,
+    "tokens_salida": 7,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.505,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "0394a601cceb2806d643": [
+   {
+    "fecha": "2026-11-29T19:50:23",
+    "intento": 1,
+    "texto": "¡Hola! Gracias por reportar el problema con FotoNube. Lamentamos que en la versión web las fotos del editor se vean cortadas por la derecha.\n\nTu reporte ya fue registrado y lo derivamos al equipo web para su revisión. Por ahora no tenemos un problema conocido asociado, así que lo revisaremos desde cero. Si puedes, indícanos el navegador y el sistema operativo que usas, junto con el tamaño de la ventana, para ayudarnos a reproducirlo.\n\n¡Gracias por tu paciencia!",
+    "llamadas": [],
+    "tokens_entrada": 141,
+    "tokens_salida": 194,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.851,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:40",
+    "intento": 2,
+    "texto": "Hola, gracias por avisarnos de que en la versión web las fotos del editor se ven cortadas por la derecha. Hemos registrado el caso en el equipo de web para revisarlo. Por ahora no tenemos un problema conocido asociado, así que lo investigaremos desde cero. Si nos cuentas el navegador y su versión, el tamaño de la ventana y si ocurre siempre o solo con algunas fotos, nos ayudará mucho a reproducirlo. Te avisaremos cuando tengamos novedades. ¡Muchas gracias por tu paciencia!",
+    "llamadas": [],
+    "tokens_entrada": 141,
+    "tokens_salida": 200,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.938,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:18",
+    "intento": 3,
+    "texto": "Hola, gracias por reportar el problema. Lamentamos que en la versión web las fotos del editor se vean cortadas a la derecha. Ya lo registramos y lo pasamos al equipo de web para que lo revise. Si nos compartes el navegador que usas y, si puedes, una captura de pantalla, nos ayudará a reproducirlo más rápido. ¡Gracias por tu paciencia!",
+    "llamadas": [],
+    "tokens_entrada": 141,
+    "tokens_salida": 140,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.186,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "0267f2ce9df9d1d46770": [
+   {
+    "fecha": "2026-11-29T19:50:24",
+    "intento": 1,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "En la versión web, las fotos del editor se ven cortadas a la derecha."
+      },
+      "id": "toolu_01NKR9ZNRKBNdpSw1f6NJXuy"
+     }
+    ],
+    "tokens_entrada": 632,
+    "tokens_salida": 106,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.161,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:42",
+    "intento": 2,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "En la versión web, las fotos del editor se ven cortadas a la derecha."
+      },
+      "id": "toolu_011dqNQwDPWPPpBPG2YfPp4C"
+     }
+    ],
+    "tokens_entrada": 632,
+    "tokens_salida": 106,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.232,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:20",
+    "intento": 3,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "En la versión web, las fotos del editor se ven cortadas a la derecha."
+      },
+      "id": "toolu_011JSNHnnNVzCtp3UqvnXddC"
+     }
+    ],
+    "tokens_entrada": 632,
+    "tokens_salida": 106,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.984,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c57207df09be5fc01d1a": [
+   {
+    "fecha": "2026-11-29T19:50:25",
+    "intento": 1,
+    "texto": "No encontré un problema conocido que coincida con este reporte. Lo clasifico como fallo de la app (visualización en la versión web) y busco el equipo responsable.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "fallo de la app"
+      },
+      "id": "toolu_015SAhDc9WB1KZ1sXw9nddDy"
+     }
+    ],
+    "tokens_entrada": 747,
+    "tokens_salida": 114,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.227,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:43",
+    "intento": 2,
+    "texto": "No hay coincidencias con problemas conocidos, así que lo clasifico como fallo de la app (se ve mal en la interfaz del editor web). Ahora asigno el equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "fallo de la app"
+      },
+      "id": "toolu_01WscGvY5MKqkrR518DidpKd"
+     }
+    ],
+    "tokens_entrada": 747,
+    "tokens_salida": 125,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.258,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:21",
+    "intento": 3,
+    "texto": "No hay coincidencias con problemas conocidos, así que lo clasifico como fallo de la app (la imagen se muestra incorrectamente en el editor web). Asigno el equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "fallo de la app"
+      },
+      "id": "toolu_01Vgx2bqnaWU3qfxXDwfXHPT"
+     }
+    ],
+    "tokens_entrada": 747,
+    "tokens_salida": 126,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.333,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "f401ab73798494cb6556": [
+   {
+    "fecha": "2026-11-29T19:50:26",
+    "intento": 1,
+    "texto": "Tu reporte fue clasificado como fallo de la app y asignado al equipo móvil. Gracias por avisarnos sobre las fotos cortadas en el editor de la versión web; no está registrado como problema conocido, así que lo revisaremos y te avisaremos cuando tengamos novedades.",
+    "llamadas": [],
+    "tokens_entrada": 869,
+    "tokens_salida": 103,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.274,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "e8d9be112b026ba985da": [
+   {
+    "fecha": "2026-11-29T19:50:28",
+    "intento": 1,
+    "texto": "{\"categoria\":\"rendimiento\",\"equipo\":\"móvil\",\"problema\":null,\"respuesta\":\"Gracias por avisarnos. Sentimos que la app tarde tanto en abrir. Hemos registrado tu reporte para que el equipo móvil lo revise. Si nos indicas el modelo de tu teléfono y la versión de la app que usas, nos ayudará a investigarlo.\"}",
+    "llamadas": [],
+    "tokens_entrada": 853,
+    "tokens_salida": 134,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.433,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:45",
+    "intento": 2,
+    "texto": "{\"categoria\":\"rendimiento\",\"equipo\":\"móvil\",\"problema\":null,\"respuesta\":\"Gracias por avisarnos. Lamentamos que FotoNube tarde tanto en abrirse. Hemos registrado tu reporte para que el equipo móvil lo revise. Si puedes, indícanos el modelo de tu teléfono y la versión de la app para ayudarnos a investigarlo.\"}",
+    "llamadas": [],
+    "tokens_entrada": 853,
+    "tokens_salida": 139,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.281,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:25",
+    "intento": 3,
+    "texto": "{\"categoria\":\"rendimiento\",\"equipo\":\"móvil\",\"problema\":null,\"respuesta\":\"Gracias por avisarnos. Sentimos que la app tarde tanto en abrir. Hemos registrado el caso para el equipo móvil, que lo revisará. Si puedes, indícanos el modelo de tu teléfono y la versión de la app para ayudarnos a investigarlo.\"}",
+    "llamadas": [],
+    "tokens_entrada": 853,
+    "tokens_salida": 134,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.332,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "6214c349f5e006dc9634": [
+   {
+    "fecha": "2026-11-29T19:50:28",
+    "intento": 1,
+    "texto": "rendimiento",
+    "llamadas": [],
+    "tokens_entrada": 108,
+    "tokens_salida": 7,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.505,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:46",
+    "intento": 2,
+    "texto": "rendimiento",
+    "llamadas": [],
+    "tokens_entrada": 108,
+    "tokens_salida": 7,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.473,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:25",
+    "intento": 3,
+    "texto": "rendimiento",
+    "llamadas": [],
+    "tokens_entrada": 108,
+    "tokens_salida": 7,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.491,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "55cdb5bad207e50cf85b": [
+   {
+    "fecha": "2026-11-29T19:50:30",
+    "intento": 1,
+    "texto": "Hola, gracias por avisarnos de que FotoNube tarda casi un minuto en abrir. Lamentamos la molestia. Por ahora no tenemos un problema conocido que coincida con lo que describes, así que el caso ha sido enviado al equipo móvil y una persona lo revisará. Si puedes, indícanos el modelo de tu teléfono, la versión de la app y si ocurre siempre o solo en algunos momentos. Eso nos ayudará mucho a investigarlo. ¡Gracias por tu paciencia!",
+    "llamadas": [],
+    "tokens_entrada": 134,
+    "tokens_salida": 185,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.228,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:47",
+    "intento": 2,
+    "texto": "Hola, gracias por avisarnos de que FotoNube tarda casi un minuto en abrir. Lamentamos la molestia. Por ahora no tenemos registrado un problema conocido con este comportamiento, así que el caso pasará a nuestro equipo móvil para revisarlo. Una persona de ese equipo lo revisará y te contactaremos si necesitamos más detalles. Mientras tanto, si puedes indicarnos el modelo de tu teléfono y la versión de la app, nos ayudará mucho. Gracias por tu paciencia.",
+    "llamadas": [],
+    "tokens_entrada": 134,
+    "tokens_salida": 191,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.347,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:26",
+    "intento": 3,
+    "texto": "Hola, gracias por avisarnos de que FotoNube tarda casi un minuto en abrir. Lamentamos la molestia. Por el momento no tenemos registrado un problema conocido con este comportamiento, así que el caso fue derivado al equipo móvil, y una persona lo revisará. Si puedes, indícanos el modelo de tu teléfono y la versión de la app, ya que nos ayudará mucho para investigarlo. ¡Gracias por tu paciencia!",
+    "llamadas": [],
+    "tokens_entrada": 134,
+    "tokens_salida": 165,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.184,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "7a2d1ff1e993f61c4ff9": [
+   {
+    "fecha": "2026-11-29T19:50:32",
+    "intento": 1,
+    "texto": "Voy a clasificar el reporte y buscar si ya es un problema conocido.\n\nCategoría: rendimiento. Primero busco si coincide con un problema conocido, y luego asigno el equipo.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app tarda casi un minuto en abrir."
+      },
+      "id": "toolu_011MYribPSC7GjQAhW479MdG"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "rendimiento"
+      },
+      "id": "toolu_01WxEMZtXJe6sZwLwGtdrBkK"
+     }
+    ],
+    "tokens_entrada": 622,
+    "tokens_salida": 194,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.143,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:49",
+    "intento": 2,
+    "texto": "Voy a buscar si este reporte coincide con un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app tarda casi un minuto en abrir."
+      },
+      "id": "toolu_01U4k23EW2m3Yf9uCRE8VAuJ"
+     }
+    ],
+    "tokens_entrada": 622,
+    "tokens_salida": 96,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.882,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:54:28",
+    "intento": 3,
+    "texto": "Voy a clasificar el reporte como \"rendimiento\" y buscar si ya es un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app tarda casi un minuto en abrir."
+      },
+      "id": "toolu_01HGeqX3iH3qZFvVTnTywu4C"
+     },
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "rendimiento"
+      },
+      "id": "toolu_01NJpczUeNirvJcqBqtoUos3"
+     }
+    ],
+    "tokens_entrada": 622,
+    "tokens_salida": 162,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.182,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "9e628d07112bce97eb6c": [
+   {
+    "fecha": "2026-11-29T19:50:33",
+    "intento": 1,
+    "texto": "Gracias por el reporte. Lo clasificamos como un problema de rendimiento y lo hemos asignado al equipo móvil de FotoNube; no coincide con ningún problema conocido, así que queda registrado como nuevo. Si puedes, indica tu modelo de dispositivo y la versión de la app para ayudar al equipo a reproducir la demora.",
+    "llamadas": [],
+    "tokens_entrada": 892,
+    "tokens_salida": 124,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.636,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "2f7988b7d0cebca0023b": [
+   {
+    "fecha": "2026-11-29T19:50:35",
+    "intento": 1,
+    "texto": "{\"categoria\":\"fallo de la app\",\"equipo\":\"móvil\",\"problema\":null,\"respuesta\":\"Gracias por avisarnos. Sentimos que la app se cierre al recortar una foto en el editor. Nuestro equipo móvil ya tiene el reporte para revisarlo. Si puedes, indícanos el modelo de tu teléfono y la versión de la app que usas, y así podremos ayudarte mejor.\"}",
+    "llamadas": [],
+    "tokens_entrada": 859,
+    "tokens_salida": 145,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.578,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:53",
+    "intento": 2,
+    "texto": "{\"categoria\":\"fallo de la app\",\"equipo\":\"móvil\",\"problema\":null,\"respuesta\":\"Gracias por avisarnos. Sentimos que la app se cierre al recortar una foto en el editor. Hemos registrado el reporte para que nuestro equipo móvil lo revise. Si puedes, indícanos el modelo de tu teléfono, la versión de Android y la versión de FotoNube que usas, para ayudarnos a reproducirlo.\"}",
+    "llamadas": [],
+    "tokens_entrada": 859,
+    "tokens_salida": 157,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.601,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:55:23",
+    "intento": 3,
+    "texto": "{\"categoria\":\"fallo de la app\",\"equipo\":\"móvil\",\"problema\":null,\"respuesta\":\"Gracias por avisarnos. Sentimos que la app se cierre al recortar una foto en el editor. Hemos registrado el reporte para que nuestro equipo móvil lo revise. Si nos indicas el modelo de tu dispositivo y la versión de la app que usas, nos ayudará a investigarlo mejor.\"}",
+    "llamadas": [],
+    "tokens_entrada": 859,
+    "tokens_salida": 146,
+    "tokens_razonamiento": 0,
+    "latencia_s": 53.913,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "db67207e48da39273161": [
+   {
+    "fecha": "2026-11-29T19:50:36",
+    "intento": 1,
+    "texto": "Fallo de la app",
+    "llamadas": [],
+    "tokens_entrada": 114,
+    "tokens_salida": 9,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.811,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:55",
+    "intento": 2,
+    "texto": "fallo de la app",
+    "llamadas": [],
+    "tokens_entrada": 114,
+    "tokens_salida": 8,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.34,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:55:24",
+    "intento": 3,
+    "texto": "Fallo de la app",
+    "llamadas": [],
+    "tokens_entrada": 114,
+    "tokens_salida": 9,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.88,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "17aeda08e47fc9b910eb": [
+   {
+    "fecha": "2026-11-29T19:50:37",
+    "intento": 1,
+    "texto": "Hola, gracias por avisarnos de que FotoNube se cierra al intentar recortar una foto en el editor. Lo hemos registrado en la categoría de fallos de la app y lo ha recibido el equipo móvil. Por ahora no tenemos un problema conocido asociado a este caso, así que lo investigaremos desde cero. Si nos indicas el modelo de tu teléfono, la versión de la app y, si puedes, los pasos exactos que haces justo antes del cierre, nos ayudará mucho a reproducirlo. Gracias por tu paciencia.",
+    "llamadas": [],
+    "tokens_entrada": 141,
+    "tokens_salida": 196,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.698,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:57",
+    "intento": 2,
+    "texto": "¡Hola! Gracias por avisarnos de que FotoNube se cierra al intentar recortar una foto en el editor. Lo hemos registrado como un fallo de la app y lo ha recibido nuestro equipo móvil para revisarlo. Por ahora no tenemos un problema conocido asociado a este caso, así que lo investigaremos desde cero.\n\nSi puedes, indícanos el modelo de tu teléfono, la versión del sistema operativo y la versión de FotoNube que tienes instalada. Eso nos ayudará mucho a reproducir el error.\n\n¡Gracias por tu paciencia!",
+    "llamadas": [],
+    "tokens_entrada": 141,
+    "tokens_salida": 210,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.727,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:55:26",
+    "intento": 3,
+    "texto": "¡Hola! Gracias por avisarnos del problema: la app se cierra al intentar recortar una foto en el editor. Lo hemos registrado como fallo en el equipo móvil. Por ahora no tenemos un problema conocido relacionado, así que el equipo lo revisará desde cero. Si puedes, indícanos el modelo de tu teléfono, la versión de FotoNube y si ocurre con todas las fotos o solo con algunas. Eso nos ayudará mucho a reproducirlo.\n\nUn saludo,\nEquipo de soporte de FotoNube",
+    "llamadas": [],
+    "tokens_entrada": 141,
+    "tokens_salida": 196,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.82,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "7d09a6c1dd06a9c96cb2": [
+   {
+    "fecha": "2026-11-29T19:50:39",
+    "intento": 1,
+    "texto": "Voy a buscar si este fallo es un problema conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app se cierra cuando intento recortar una foto en el editor."
+      },
+      "id": "toolu_01SBq5M85ZDeC6hmsabh7KsP"
+     }
+    ],
+    "tokens_entrada": 628,
+    "tokens_salida": 99,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.123,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:52:58",
+    "intento": 2,
+    "texto": "Voy a buscar si este fallo ya es conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app se cierra cuando intento recortar una foto en el editor."
+      },
+      "id": "toolu_01ScaLdTJ7W8ToXYaFssroCt"
+     }
+    ],
+    "tokens_entrada": 628,
+    "tokens_salida": 98,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.121,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:55:59",
+    "intento": 3,
+    "texto": "Voy a buscar si este fallo ya es conocido.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "texto": "La app se cierra cuando intento recortar una foto en el editor."
+      },
+      "id": "toolu_01NmBv9rmqNcUmdvQB8t7ztz"
+     }
+    ],
+    "tokens_entrada": 628,
+    "tokens_salida": 98,
+    "tokens_razonamiento": 0,
+    "latencia_s": 33.038,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "dfbf57382079ca78bb84": [
+   {
+    "fecha": "2026-11-29T19:50:40",
+    "intento": 1,
+    "texto": "No encontré un problema conocido que coincida con este reporte, así que lo clasifico como fallo de la app. Ahora asigno el equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "fallo de la app"
+      },
+      "id": "toolu_01SxnTKv5u7a4ie5Vc4uE2Gw"
+     }
+    ],
+    "tokens_entrada": 736,
+    "tokens_salida": 112,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.017,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "5a5d807ae929b3afa63b": [
+   {
+    "fecha": "2026-11-29T19:50:41",
+    "intento": 1,
+    "texto": "Tu reporte fue clasificado como **fallo de la app** y asignado al **equipo móvil**, que se encargará de revisar el cierre inesperado al recortar fotos en el editor. Gracias por avisarnos; si puedes, indica el modelo de tu dispositivo y la versión de FotoNube para ayudarles a reproducir el problema.",
+    "llamadas": [],
+    "tokens_entrada": 856,
+    "tokens_salida": 121,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.842,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "bbffa0b9db6655d601c9": [
+   {
+    "fecha": "2026-11-29T19:50:51",
+    "intento": 2,
+    "texto": "Gracias por el reporte. Este fallo ya es un problema conocido (P-07): ocurre al subir fotos desde la galería en Android 15 con la versión 4.2.1, y la corrección está prevista en la versión 4.2.2. Tu caso ha sido asignado al equipo móvil para seguimiento, y mientras tanto puedes intentar actualizar la app cuando salga la 4.2.2.",
+    "llamadas": [],
+    "tokens_entrada": 991,
+    "tokens_salida": 141,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.533,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "ccb53f9d21272a86012e": [
+   {
+    "fecha": "2026-11-29T19:50:58",
+    "intento": 2,
+    "texto": "No encontré un problema conocido que coincida con este reporte. Como se trata de lentitud al cargar la galería, lo clasifico como rendimiento y asigno el equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "rendimiento"
+      },
+      "id": "toolu_01D8GRN9BKzNXwAjGRNuPPA3"
+     }
+    ],
+    "tokens_entrada": 749,
+    "tokens_salida": 122,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.348,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:53:16",
+    "intento": 3,
+    "texto": "No hay ningún problema conocido que coincida. Ahora asigno el equipo correspondiente a la categoría de rendimiento.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "rendimiento"
+      },
+      "id": "toolu_01CtWQtT4pD4wUJgyD5NsteX"
+     }
+    ],
+    "tokens_entrada": 749,
+    "tokens_salida": 102,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.226,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "bf62371700a42c81cdd5": [
+   {
+    "fecha": "2026-11-29T19:50:59",
+    "intento": 2,
+    "texto": "Gracias por avisarnos. Tu reporte sobre la lentitud de la galería con más de mil fotos quedó clasificado como rendimiento y lo asignamos al equipo móvil. Lo revisarán para mejorar los tiempos de carga en bibliotecas grandes.",
+    "llamadas": [],
+    "tokens_entrada": 879,
+    "tokens_salida": 98,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.201,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "877a5d7a6a5c26272795": [
+   {
+    "fecha": "2026-11-29T19:51:15",
+    "intento": 2,
+    "texto": "¡Gracias por tu sugerencia! La clasificamos como solicitud de función: ordenar los álbumes por nombre no es un problema conocido, así que la hemos registrado para el equipo de producto. Lo tendremos en cuenta para futuras mejoras de FotoNube.",
+    "llamadas": [],
+    "tokens_entrada": 871,
+    "tokens_salida": 98,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.913,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c63988f60082502778e4": [
+   {
+    "fecha": "2026-11-29T19:51:21",
+    "intento": 2,
+    "texto": "No encontré un problema conocido que coincida con este reporte. Lo clasifico como \"cuenta y acceso\", porque se trata de un cobro, y asigno el caso al equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "cuenta y acceso"
+      },
+      "id": "toolu_01SiHjp3yY7drYkMpVdTgSGp"
+     }
+    ],
+    "tokens_entrada": 727,
+    "tokens_salida": 127,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.076,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "155e3cc2e0f3f89bbc57": [
+   {
+    "fecha": "2026-11-29T19:51:50",
+    "intento": 2,
+    "texto": "Gracias por avisarnos. El reporte quedó clasificado en \"cuenta y acceso\" y fue asignado al equipo de cuentas, que revisará el cobro duplicado de tu suscripción. Si puedes, comparte el correo de tu cuenta y las fechas de los cargos para agilizar la revisión.",
+    "llamadas": [],
+    "tokens_entrada": 863,
+    "tokens_salida": 110,
+    "tokens_razonamiento": 0,
+    "latencia_s": 28.342,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "309c83edc4a378fa746d": [
+   {
+    "fecha": "2026-11-29T19:51:59",
+    "intento": 2,
+    "texto": "Gracias por el reporte. No hemos identificado un problema conocido relacionado, así que lo clasificamos como fallo de la app y lo asignamos al equipo móvil, que lo revisará. Si puedes, indícanos el modelo de tu teléfono, la versión de FotoNube instalada y si el cierre ocurre siempre con los mismos álbumes.",
+    "llamadas": [],
+    "tokens_entrada": 902,
+    "tokens_salida": 125,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.227,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "3591d3037a7d569a7f73": [
+   {
+    "fecha": "2026-11-29T19:52:08",
+    "intento": 2,
+    "texto": "Tu reporte fue recibido y clasificado como problema de interfaz; ya lo asignamos al equipo web, que revisará por qué el menú tapa el botón de compartir álbum. Gracias por avisarnos, y si puedes, indícanos el navegador y el tamaño de pantalla que usas para ayudar a reproducirlo.",
+    "llamadas": [],
+    "tokens_entrada": 881,
+    "tokens_salida": 117,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.224,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c10f975c8bfb23047f97": [
+   {
+    "fecha": "2026-11-29T19:52:13",
+    "intento": 2,
+    "texto": "Este fallo ya es un problema conocido (P-07): ocurre en Android 15 con la versión 4.2.1 y se corrige en la 4.2.2. Ahora asigno tu reporte al equipo que atiende fallos de la app.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "fallo de la app"
+      },
+      "id": "toolu_016Ny7jz481PBBAAcQ26qQg5"
+     }
+    ],
+    "tokens_entrada": 820,
+    "tokens_salida": 140,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.165,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "15bfd37cbbc9befcf9b1": [
+   {
+    "fecha": "2026-11-29T19:52:15",
+    "intento": 2,
+    "texto": "Gracias por reportarlo. El cierre que sufres al subir fotos desde la galería es un problema conocido (P-07) que afecta a Android 15 con la versión 4.2.1, y está previsto corregirlo en la versión 4.2.2. Tu reporte ya quedó asignado al equipo móvil de FotoNube, y te recomendamos actualizar la app cuando salga esa versión.",
+    "llamadas": [],
+    "tokens_entrada": 968,
+    "tokens_salida": 137,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.123,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "64c74bc970ff4903dded": [
+   {
+    "fecha": "2026-11-29T19:52:21",
+    "intento": 2,
+    "texto": "No encontré un problema conocido que coincida con este reporte. Lo clasifico como \"cuenta y acceso\" para asignarlo al equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "cuenta y acceso"
+      },
+      "id": "toolu_01CSiy9ZPVScq7LdZF7uMF3Q"
+     }
+    ],
+    "tokens_entrada": 727,
+    "tokens_salida": 115,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.003,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "3f0655019db71ed41d22": [
+   {
+    "fecha": "2026-11-29T19:52:22",
+    "intento": 2,
+    "texto": "Tu reporte sobre el cambio de contraseña ya fue asignado al equipo de cuentas, que lo revisará. Mientras tanto, si aparece algún mensaje de error al intentarlo, compártelo con el equipo para agilizar la solución.",
+    "llamadas": [],
+    "tokens_entrada": 851,
+    "tokens_salida": 89,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.133,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "30187450460fcbeca888": [
+   {
+    "fecha": "2026-11-29T19:52:37",
+    "intento": 2,
+    "texto": "¡Gracias por la idea! Tu solicitud de álbumes compartidos con tu familia quedó registrada como solicitud de función y fue enviada al equipo de producto, que es quien evalúa nuevas funcionalidades. Por ahora no hay un problema conocido relacionado, así que tu sugerencia cuenta como una propuesta nueva.",
+    "llamadas": [],
+    "tokens_entrada": 884,
+    "tokens_salida": 122,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.093,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "dbbb2f72ea8f1a7d7991": [
+   {
+    "fecha": "2026-11-29T19:52:44",
+    "intento": 2,
+    "texto": "Gracias por reportarlo. No encontramos un caso conocido igual, así que lo registramos como fallo de la app y lo asignamos al equipo de móvil. Si puedes, comparte el navegador, su versión y una captura de pantalla para ayudarnos a reproducirlo.",
+    "llamadas": [],
+    "tokens_entrada": 880,
+    "tokens_salida": 98,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.256,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "d040af0c1a9cf427a48f": [
+   {
+    "fecha": "2026-11-29T19:52:50",
+    "intento": 2,
+    "texto": "No encontré un problema conocido que coincida con este reporte, así que lo clasifico como **rendimiento** y asigno el equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "rendimiento"
+      },
+      "id": "toolu_01SF1UiM2hwnCxWqREQogy2A"
+     }
+    ],
+    "tokens_entrada": 727,
+    "tokens_salida": 108,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.077,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "010a3f79d4d25382064e": [
+   {
+    "fecha": "2026-11-29T19:52:52",
+    "intento": 2,
+    "texto": "Gracias por avisarnos: que FotoNube tarde casi un minuto en abrir es un problema de rendimiento, y ya lo asignamos al equipo móvil, que lo revisará. Si puedes, indícanos el modelo de tu dispositivo y la versión de la app para ayudarles a reproducirlo.",
+    "llamadas": [],
+    "tokens_entrada": 843,
+    "tokens_salida": 110,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.571,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "0f02eb01c01e81675ee8": [
+   {
+    "fecha": "2026-11-29T19:52:59",
+    "intento": 2,
+    "texto": "No hay coincidencias con problemas conocidos, así que lo clasifico como fallo de la app y asigno el equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "fallo de la app"
+      },
+      "id": "toolu_01HxkToQ6ZRJ5YGX2M3XTC8z"
+     }
+    ],
+    "tokens_entrada": 735,
+    "tokens_salida": 105,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.12,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:56:00",
+    "intento": 3,
+    "texto": "No hay un problema conocido que coincida, así que lo clasifico como fallo de la app y asigno el equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "fallo de la app"
+      },
+      "id": "toolu_01LeXJ7iLQ7fipRsozCJDFp4"
+     }
+    ],
+    "tokens_entrada": 735,
+    "tokens_salida": 102,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.033,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "9a97b2709f448915bce5": [
+   {
+    "fecha": "2026-11-29T19:53:00",
+    "intento": 2,
+    "texto": "Gracias por reportarlo: el cierre al recortar una foto en el editor se registró como fallo de la app y ya lo recibió el equipo móvil de FotoNube. Por ahora no tenemos un caso igual documentado, así que si puedes indicar tu modelo de teléfono y la versión de la app, eso ayudará a reproducir el problema.",
+    "llamadas": [],
+    "tokens_entrada": 848,
+    "tokens_salida": 121,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.403,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "7b2c30e8eb5488ab7760": [
+   {
+    "fecha": "2026-11-29T19:53:08",
+    "intento": 3,
+    "texto": "Es un problema conocido (P-07): la app se cierra al subir fotos desde la galería en Android 15 con la versión 4.2.1, y el arreglo llegará en la versión 4.2.2. Lo clasifico como fallo de la app y lo asigno al equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "fallo de la app"
+      },
+      "id": "toolu_01XyoJRXZMgUxuxKPmvrZQ1S"
+     }
+    ],
+    "tokens_entrada": 859,
+    "tokens_salida": 156,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.327,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "3820c2d1f9b4c498d12f": [
+   {
+    "fecha": "2026-11-29T19:53:09",
+    "intento": 3,
+    "texto": "¡Gracias por avisarnos! Este fallo ya está identificado (P-07) y se corrige en la versión 4.2.2, así que te recomendamos actualizar la app cuando esté disponible. Mientras tanto, el equipo de móvil ya tiene tu reporte.",
+    "llamadas": [],
+    "tokens_entrada": 1023,
+    "tokens_salida": 97,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.172,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "8c6b31eb88eea5b365a6": [
+   {
+    "fecha": "2026-11-29T19:53:17",
+    "intento": 3,
+    "texto": "Gracias por avisarnos. Tu reporte sobre la lentitud de la galería con más de mil fotos fue clasificado como rendimiento y ya lo envié al equipo móvil, que lo revisará. No encontramos un problema conocido similar, así que es un caso nuevo para nuestro equipo.",
+    "llamadas": [],
+    "tokens_entrada": 859,
+    "tokens_salida": 106,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.15,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "ce01ea7e7d92e3b20352": [
+   {
+    "fecha": "2026-11-29T19:53:31",
+    "intento": 3,
+    "texto": "Gracias por la sugerencia. Lo clasificamos como solicitud de función, no encontramos un problema conocido que coincida y lo asignamos al equipo de producto, que evaluará la opción de ordenar los álbumes por nombre. Te agradecemos el aporte para mejorar FotoNube.",
+    "llamadas": [],
+    "tokens_entrada": 885,
+    "tokens_salida": 105,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.974,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "fa55e8e45f4eeff8b286": [
+   {
+    "fecha": "2026-11-29T19:53:37",
+    "intento": 3,
+    "texto": "No encontré un problema conocido que coincida con tu reporte, así que lo clasifico como \"cuenta y acceso\" (facturación) y lo asigno al equipo correspondiente.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "cuenta y acceso"
+      },
+      "id": "toolu_01AQfR4xrEVr6skXb5LFX81r"
+     }
+    ],
+    "tokens_entrada": 746,
+    "tokens_salida": 122,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.138,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "a4f53fefdbd152349465": [
+   {
+    "fecha": "2026-11-29T19:53:38",
+    "intento": 3,
+    "texto": "Tu reporte de cobro duplicado de la suscripción fue asignado al equipo de cuentas, que lo revisará. Te pedimos que compartas el correo de tu cuenta y las fechas de los cobros para agilizar la verificación.",
+    "llamadas": [],
+    "tokens_entrada": 877,
+    "tokens_salida": 84,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.005,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "23de752708e24ccc3597": [
+   {
+    "fecha": "2026-11-29T19:53:47",
+    "intento": 3,
+    "texto": "No encontré un problema conocido que coincida con este reporte. Según los síntomas, lo clasifico como **fallo de la app** (cierres al abrir álbumes) con un componente de **rendimiento** (lentitud de la galería), así que lo asigno al equipo que atiende fallos de la app.",
+    "llamadas": [
+     {
+      "name": "asignar_equipo",
+      "args": {
+       "categoria": "fallo de la app"
+      },
+      "id": "toolu_016gXR8vMmnjDWSkrG7hNAg2"
+     }
+    ],
+    "tokens_entrada": 760,
+    "tokens_salida": 159,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.227,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "b7aa2d1a8baf0fccf31f": [
+   {
+    "fecha": "2026-11-29T19:53:48",
+    "intento": 3,
+    "texto": "Tu reporte ya fue asignado al equipo móvil de FotoNube, que se encargará de revisar la lentitud de la galería y los cierres al abrir álbumes desde la última actualización. Gracias por avisarnos; si puedes, indica el modelo de tu dispositivo y la versión de la app para ayudar en la investigación.",
+    "llamadas": [],
+    "tokens_entrada": 927,
+    "tokens_salida": 116,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.013,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "a8e37acd99e4fc11c506": [
+   {
+    "fecha": "2026-11-29T19:53:55",
+    "intento": 3,
+    "texto": "Gracias por el reporte. Lo clasificamos como un problema de interfaz en la versión web: el menú tapa el botón de compartir álbum, y no existe un caso conocido igual, así que ya quedó registrado para el equipo web. Si puedes, indícanos el navegador y el tamaño de pantalla que usas para ayudarnos a reproducirlo.",
+    "llamadas": [],
+    "tokens_entrada": 874,
+    "tokens_salida": 125,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.986,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "a39d82aa0b10cedcd62d": [
+   {
+    "fecha": "2026-11-29T19:54:01",
+    "intento": 3,
+    "texto": "Gracias por el reporte. Este problema ya es conocido (P-07): ocurre al subir fotos desde la galería en Android 15 con la versión 4.2.1, y la corrección llegará en la versión 4.2.2. Tu caso ya fue asignado al equipo móvil, y te recomendamos actualizar la app cuando esté disponible.",
+    "llamadas": [],
+    "tokens_entrada": 951,
+    "tokens_salida": 120,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.054,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "bfc27dcc264c8527fe1e": [
+   {
+    "fecha": "2026-11-29T19:54:08",
+    "intento": 3,
+    "texto": "Gracias por avisarnos. Tu reporte corresponde a la categoría **cuenta y acceso** y lo hemos asignado al **equipo de cuentas**, aunque no encontramos un problema conocido que coincida con él. Te pedimos que nos indiques qué mensaje de error ves al intentar cambiar la contraseña y en qué dispositivo y versión de la app ocurre, para que el equipo pueda investigarlo.",
+    "llamadas": [],
+    "tokens_entrada": 852,
+    "tokens_salida": 150,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.521,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "2e62aaeca0e70538603e": [
+   {
+    "fecha": "2026-11-29T19:54:15",
+    "intento": 3,
+    "texto": "¡Gracias por la sugerencia! Clasificamos tu mensaje como una solicitud de función y lo derivamos al equipo de producto, que evalúa nuevas ideas como los álbumes compartidos para la familia. No es un problema conocido, así que queda registrado como una propuesta nueva.",
+    "llamadas": [],
+    "tokens_entrada": 888,
+    "tokens_salida": 104,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.017,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "65ce5b233bbbd4e329e7": [
+   {
+    "fecha": "2026-11-29T19:54:23",
+    "intento": 3,
+    "texto": "El reporte fue asignado al equipo de **móvil**, ya que es el que atiende los fallos de la app. Gracias por avisarnos: el problema de las fotos cortadas a la derecha en el editor de la versión web no figura entre los problemas conocidos, así que lo registramos como nuevo para que el equipo lo revise. Si puedes, comparte el navegador y la resolución de pantalla que usas para ayudar a reproducirlo.",
+    "llamadas": [],
+    "tokens_entrada": 881,
+    "tokens_salida": 152,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.933,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "9a62756ad0fd6c2ded0c": [
+   {
+    "fecha": "2026-11-29T19:54:29",
+    "intento": 3,
+    "texto": "Gracias por el reporte. Lo clasificamos como un problema de rendimiento y lo hemos asignado al equipo móvil, que lo revisará. No encontramos un problema conocido similar, así que el equipo lo investigará desde cero; si puedes, indica el modelo de tu dispositivo y la versión de la app para ayudarles a reproducirlo.",
+    "llamadas": [],
+    "tokens_entrada": 860,
+    "tokens_salida": 124,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.668,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "e2e9cb5a268fedd8b292": [
+   {
+    "fecha": "2026-11-29T19:56:01",
+    "intento": 3,
+    "texto": "Gracias por el reporte: el cierre de la app al recortar una foto en el editor lo clasificamos como fallo de la app y lo asignamos al equipo móvil. Como no encontramos un problema conocido similar, lo tomaremos como nuevo y el equipo lo revisará; si puedes, indica tu modelo de dispositivo y la versión de FotoNube para ayudarles a reproducirlo.",
+    "llamadas": [],
+    "tokens_entrada": 845,
+    "tokens_salida": 140,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.21,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ]
+ }
+}

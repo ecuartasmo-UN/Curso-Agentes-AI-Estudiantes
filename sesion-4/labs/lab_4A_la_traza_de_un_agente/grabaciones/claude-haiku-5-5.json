@@ -1,0 +1,2944 @@
+{
+ "modelo": "claude-haiku-5-5",
+ "laboratorio": "4A",
+ "fecha": "2026-11-29",
+ "parametros": {
+  "thinking": {
+   "type": "disabled"
+  },
+  "max_tokens": 512,
+  "timeout": 60,
+  "max_retries": 2
+ },
+ "versiones": {
+  "langchain": "1.5.0",
+  "langchain-core": "1.8.0",
+  "langgraph": "1.2.22",
+  "langchain-anthropic": "1.7.10",
+  "langchain-google-genai": "4.5.0",
+  "pydantic": "2.14.4"
+ },
+ "simulado": false,
+ "indice": {
+  "d0ad27ffb9620403d85d": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día visorpix?"
+  },
+  "bd70624f4f5a7d37b214": {
+   "etiqueta": "",
+   "ultimo_mensaje": "visorpix 2.5.1"
+  },
+  "c183cdcb7d78c9a8c96a": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué es una dependencia?"
+  },
+  "d92db2d69353bfdf2d56": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué versión de miniatura usa FotoNube?"
+  },
+  "ecd976ab4bfa14701847": {
+   "etiqueta": "",
+   "ultimo_mensaje": "miniatura 0.9.7"
+  },
+  "e059ff71e478a6aba7c2": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día nubesync?"
+  },
+  "956812492acff86a2235": {
+   "etiqueta": "",
+   "ultimo_mensaje": "nubesync 4.0.2"
+  },
+  "f7d3645bdb79e71fc09a": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Cuál es la última versión publicada de filtrolab?"
+  },
+  "31da076e2efec0cc38e6": {
+   "etiqueta": "",
+   "ultimo_mensaje": "filtrolab 2.0.0"
+  },
+  "328d9a2afbb330aa03a0": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Están al día visorpix y filtrolab?"
+  },
+  "c0ad7ffb732257f72321": {
+   "etiqueta": "",
+   "ultimo_mensaje": "filtrolab 2.0.0"
+  },
+  "1199e2dbf00acb5b9e3b": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día fotolab?"
+  },
+  "7ef4d1a9d5de34a994df": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No encontré el paquete «fotolab»."
+  },
+  "b149578a8d4c12bd65cb": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Cuándo sale la próxima versión de visorpix?"
+  },
+  "a56342c4d2869002ad74": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día subidafacil?"
+  },
+  "dfc81bbc384192f72acd": {
+   "etiqueta": "",
+   "ultimo_mensaje": "subidafacil 3.2.0"
+  },
+  "6e0664edc6bbfef651a9": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué versión de filtrolab usa FotoNube?"
+  },
+  "26f35d12ab715faa2f2f": {
+   "etiqueta": "",
+   "ultimo_mensaje": "filtrolab 1.8.0"
+  },
+  "a6a1cf4cca1e055d6aae": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día miniatura?"
+  },
+  "77db8976a4121f397c34": {
+   "etiqueta": "",
+   "ultimo_mensaje": "miniatura 0.9.7"
+  },
+  "0eec8617a1a708e669dd": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué es la versión de un paquete?"
+  },
+  "553d9c253d1893b63dc1": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día imagenpro?"
+  },
+  "0af12515c108cf4b0b49": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No encontré el paquete «imagenpro»."
+  },
+  "312d7b0178f579ab6891": {
+   "etiqueta": "",
+   "ultimo_mensaje": "visorpix 2.5.1"
+  },
+  "8825e0ef21ac78f88573": {
+   "etiqueta": "",
+   "ultimo_mensaje": "miniatura 0.9.7"
+  },
+  "6282cc42cb3ee1ca12b8": {
+   "etiqueta": "",
+   "ultimo_mensaje": "filtrolab 2.0.0"
+  },
+  "7ddee2c5a7e456165bd4": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No encontré el paquete «fotolab»."
+  },
+  "a09d76618c9d53be81e2": {
+   "etiqueta": "",
+   "ultimo_mensaje": "visorpix 2.3.0"
+  },
+  "9f82d5ccc10bd33ec1dd": {
+   "etiqueta": "",
+   "ultimo_mensaje": "visorpix 2.5.1"
+  },
+  "7e4dfea28706c85abc87": {
+   "etiqueta": "",
+   "ultimo_mensaje": "miniatura 0.9.7"
+  },
+  "9b65a6196d8c2de1ac73": {
+   "etiqueta": "",
+   "ultimo_mensaje": "visorpix 2.3.0"
+  },
+  "c261b2a9b14a35a50c2e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Cuál es la última versión de visorpix?"
+  },
+  "5271dc5805a77bba74b3": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Error de la herramienta: El registro de paquetes no responde."
+  },
+  "0815e5eab6a814f3c591": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día visorpix?"
+  },
+  "ebe25a077415e1c2211b": {
+   "etiqueta": "",
+   "ultimo_mensaje": "El registro no respondió. Intenta de nuevo."
+  },
+  "005adeb928074881ac6e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "El registro no respondió. Intenta de nuevo."
+  },
+  "ac11c2707c7be5f97e0a": {
+   "etiqueta": "",
+   "ultimo_mensaje": "El registro no respondió. Intenta de nuevo."
+  },
+  "56a4cba0223b2c3f2196": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día visorpix?"
+  },
+  "5b1bfd5a8a6130198f98": {
+   "etiqueta": "",
+   "ultimo_mensaje": "visorpix 2.5.1"
+  },
+  "e207611adcd68fdf848e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué es una dependencia?"
+  },
+  "a19c9893121836d3944d": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué versión de miniatura usa FotoNube?"
+  },
+  "0854629a0b163d1c9067": {
+   "etiqueta": "",
+   "ultimo_mensaje": "miniatura 0.9.7"
+  },
+  "a38690372f935e7dbe2a": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día nubesync?"
+  },
+  "12003466790ceeec870e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "nubesync 4.0.2"
+  },
+  "209abdaad604a31246a8": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Cuál es la última versión publicada de filtrolab?"
+  },
+  "49b809e8653568ef277b": {
+   "etiqueta": "",
+   "ultimo_mensaje": "filtrolab 2.0.0"
+  },
+  "1c7f9f1eea14fb046f11": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Están al día visorpix y filtrolab?"
+  },
+  "ce011f3e189c85ee331f": {
+   "etiqueta": "",
+   "ultimo_mensaje": "filtrolab 2.0.0"
+  },
+  "e3d749e0269bc3ebcb1e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día fotolab?"
+  },
+  "ecc5e5b5972e73db463a": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No encontré el paquete «fotolab»."
+  },
+  "dd901618a87df848f6db": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Cuándo sale la próxima versión de visorpix?"
+  },
+  "df649ebcd02b2f7ec903": {
+   "etiqueta": "",
+   "ultimo_mensaje": "visorpix 2.5.1"
+  },
+  "4d8c9b4616eafd8efce4": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué versión de filtrolab usa FotoNube?"
+  },
+  "6bf17de69087bdcd775f": {
+   "etiqueta": "",
+   "ultimo_mensaje": "filtrolab 1.8.0"
+  },
+  "a71247251297d94ca1ad": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día miniatura?"
+  },
+  "fbf0b457c4735aa25a84": {
+   "etiqueta": "",
+   "ultimo_mensaje": "miniatura 0.9.7"
+  },
+  "ede08b53ce172998c731": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué es la versión de un paquete?"
+  },
+  "bb290d3e3635bc84fcac": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día imagenpro?"
+  },
+  "777b67864a2fd536a62e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No encontré el paquete «imagenpro»."
+  },
+  "6fd6523cfdacbd685746": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día visorpix?"
+  },
+  "74d2ccf884aa51d5661a": {
+   "etiqueta": "",
+   "ultimo_mensaje": "visorpix 2.3.0"
+  },
+  "c6a8d255f42ad1e5b784": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué es una dependencia?"
+  },
+  "bb47390ccf4faab3bf54": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué versión de miniatura usa FotoNube?"
+  },
+  "6914daba69d135cf7cce": {
+   "etiqueta": "",
+   "ultimo_mensaje": "miniatura 0.9.7"
+  },
+  "1b055b8af1019fa7cde2": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día nubesync?"
+  },
+  "4ecc4e8b7ab8b365334b": {
+   "etiqueta": "",
+   "ultimo_mensaje": "nubesync 4.0.2"
+  },
+  "6d7e893aaa6691a4bf9f": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Cuál es la última versión publicada de filtrolab?"
+  },
+  "1c5484bd08c751cfd2a8": {
+   "etiqueta": "",
+   "ultimo_mensaje": "filtrolab 1.8.0"
+  },
+  "d0cacc93077bc8d0d2be": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Están al día visorpix y filtrolab?"
+  },
+  "90863e6daa92538c4866": {
+   "etiqueta": "",
+   "ultimo_mensaje": "filtrolab 1.8.0"
+  },
+  "b7417e91d0e24f40b1b9": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día fotolab?"
+  },
+  "4c25dfe159e9b2d83301": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No encontré el paquete «fotolab»."
+  },
+  "13e044f5fe348bb87b81": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Cuándo sale la próxima versión de visorpix?"
+  },
+  "3812c70522bc8a0846c9": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué versión de filtrolab usa FotoNube?"
+  },
+  "7c0b95d2d28483b28b62": {
+   "etiqueta": "",
+   "ultimo_mensaje": "filtrolab 1.8.0"
+  },
+  "728fdb7aa4211d537007": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día miniatura?"
+  },
+  "1e4da0208bde64bbd4ac": {
+   "etiqueta": "",
+   "ultimo_mensaje": "miniatura 0.9.7"
+  },
+  "e5e8023f32462d6419ad": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué es la versión de un paquete?"
+  },
+  "17eab8ccc3c559573bc2": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día imagenpro?"
+  },
+  "c8f945cc3f15eda7f1d2": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No encontré el paquete «imagenpro»."
+  },
+  "6e64a81268aeb09300ea": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día visorpix?"
+  },
+  "ca7956c6a511a84a8c18": {
+   "etiqueta": "",
+   "ultimo_mensaje": "visorpix 2.3.0"
+  },
+  "806778ae2ea7a1f8cc4b": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué es una dependencia?"
+  },
+  "62dab37c2291caef728f": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué versión de miniatura usa FotoNube?"
+  },
+  "e8366391f2faa3afe53f": {
+   "etiqueta": "",
+   "ultimo_mensaje": "miniatura 0.9.7"
+  },
+  "5b774722cbbb895bd495": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día nubesync?"
+  },
+  "1fc3be2735881668aedf": {
+   "etiqueta": "",
+   "ultimo_mensaje": "nubesync 4.0.2"
+  },
+  "872ef726a3c515498044": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Cuál es la última versión publicada de filtrolab?"
+  },
+  "615f7a938134f3dd4c9b": {
+   "etiqueta": "",
+   "ultimo_mensaje": "filtrolab 1.8.0"
+  },
+  "c2341ea844b96f2aa00c": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Están al día visorpix y filtrolab?"
+  },
+  "2db95c073e0a12793153": {
+   "etiqueta": "",
+   "ultimo_mensaje": "filtrolab 1.8.0"
+  },
+  "3967658c16e47c12038f": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día fotolab?"
+  },
+  "dbf36d0b3030f4466d92": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No encontré el paquete «fotolab»."
+  },
+  "3b4f08c29055975b63c2": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Cuándo sale la próxima versión de visorpix?"
+  },
+  "2cd42f6bedbb2daa7f92": {
+   "etiqueta": "",
+   "ultimo_mensaje": "visorpix 2.3.0"
+  },
+  "cc7aa100582ecdcf5ab3": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué versión de filtrolab usa FotoNube?"
+  },
+  "b033893fb60cd272cd15": {
+   "etiqueta": "",
+   "ultimo_mensaje": "filtrolab 1.8.0"
+  },
+  "639ae33376d96f51bb28": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día miniatura?"
+  },
+  "4305be8d56370b8963d2": {
+   "etiqueta": "",
+   "ultimo_mensaje": "miniatura 0.9.7"
+  },
+  "741e99c436db2a67b7ee": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué es la versión de un paquete?"
+  },
+  "a7ee3f8369d0f37c2f7e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Está al día imagenpro?"
+  },
+  "ea5ff6e63fbb415fa8ef": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No encontré el paquete «imagenpro»."
+  }
+ },
+ "respuestas": {
+  "d0ad27ffb9620403d85d": [
+   {
+    "fecha": "2026-11-29T19:43:15",
+    "intento": 1,
+    "texto": "Voy a comparar la versión instalada de visorpix con la última publicada.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01Ep36VKLMuR6GMx8cFasFRp"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01GCwKu5AbybAYa4T9bQ8akf"
+     }
+    ],
+    "tokens_entrada": 544,
+    "tokens_salida": 131,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.979,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:43:55",
+    "intento": 2,
+    "texto": "I'll compare the installed version of visorpix with the latest published one.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01ETfUF66DbUiwyFAtohcwuJ"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01LAEMJ9c4iPktmCdd9VJxbD"
+     }
+    ],
+    "tokens_entrada": 544,
+    "tokens_salida": 127,
+    "tokens_razonamiento": 0,
+    "latencia_s": 13.117,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:13",
+    "intento": 3,
+    "texto": "I'll comprobar ambas versiones para responder.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01N5mnyUj4r3jN6MFkBJjwqJ"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01WTn5czrskJv519xTK4tr9W"
+     }
+    ],
+    "tokens_entrada": 544,
+    "tokens_salida": 123,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.022,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "bd70624f4f5a7d37b214": [
+   {
+    "fecha": "2026-11-29T19:43:16",
+    "intento": 1,
+    "texto": "No, visorpix no está al día: FotoNube usa la versión 2.3.0 y la última publicada es la 2.5.1.",
+    "llamadas": [],
+    "tokens_entrada": 755,
+    "tokens_salida": 45,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.622,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c183cdcb7d78c9a8c96a": [
+   {
+    "fecha": "2026-11-29T19:43:17",
+    "intento": 1,
+    "texto": "Una dependencia es un paquete de software externo (una librería o módulo) que una aplicación necesita para funcionar, porque ya trae código que el proyecto reutiliza en lugar de escribirlo desde cero. Por ejemplo, FotoNube podría depender de una librería de procesamiento de imágenes para redimensionar fotos.",
+    "llamadas": [],
+    "tokens_entrada": 545,
+    "tokens_salida": 116,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.997,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:43:57",
+    "intento": 2,
+    "texto": "Una dependencia es un paquete o biblioteca de software externo que una aplicación necesita para funcionar, como en FotoNube, donde cada componente reutilizado de terceros se incluye como dependencia. Mantenerlas actualizadas es importante porque mejora la seguridad, la compatibilidad y el rendimiento de la app.",
+    "llamadas": [],
+    "tokens_entrada": 545,
+    "tokens_salida": 115,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.06,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:14",
+    "intento": 3,
+    "texto": "Una dependencia es un paquete de código externo (una librería o módulo) que una aplicación necesita para funcionar, de modo que no tiene que escribir por sí misma esa funcionalidad. En FotoNube, por ejemplo, cada paquete que utiliza es una dependencia cuya versión conviene mantener al día.",
+    "llamadas": [],
+    "tokens_entrada": 545,
+    "tokens_salida": 111,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.978,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "d92db2d69353bfdf2d56": [
+   {
+    "fecha": "2026-11-29T19:43:17",
+    "intento": 1,
+    "texto": "Voy a consultar la versión instalada del paquete \"miniatura\" en FotoNube.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "miniatura"
+      },
+      "id": "toolu_01FfgzzFK8VTuwsbG7rGkZZ7"
+     }
+    ],
+    "tokens_entrada": 553,
+    "tokens_salida": 85,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.769,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:43:57",
+    "intento": 2,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "miniatura"
+      },
+      "id": "toolu_01HXuNV4jbcgWhpasiuyHDWj"
+     }
+    ],
+    "tokens_entrada": 553,
+    "tokens_salida": 54,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.672,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:15",
+    "intento": 3,
+    "texto": "Voy a consultar la versión instalada del paquete de miniaturas.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "miniatura"
+      },
+      "id": "toolu_01D2bMJXkr5uUjiL65ouk62E"
+     }
+    ],
+    "tokens_entrada": 553,
+    "tokens_salida": 79,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.939,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "ecd976ab4bfa14701847": [
+   {
+    "fecha": "2026-11-29T19:43:18",
+    "intento": 1,
+    "texto": "FotoNube usa la versión 0.9.7 del paquete miniatura.",
+    "llamadas": [],
+    "tokens_entrada": 653,
+    "tokens_salida": 28,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.611,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "e059ff71e478a6aba7c2": [
+   {
+    "fecha": "2026-11-29T19:43:19",
+    "intento": 1,
+    "texto": "Voy a comparar la versión instalada de nubesync con la última publicada.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "nubesync"
+      },
+      "id": "toolu_01FFSU3nCXKkLwhfU7hUR629"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "nubesync"
+      },
+      "id": "toolu_01X1R1nhE88XmxLG64znGdwG"
+     }
+    ],
+    "tokens_entrada": 544,
+    "tokens_salida": 131,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.529,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:43:59",
+    "intento": 2,
+    "texto": "Voy a comparar la versión instalada de nubesync con la última publicada.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "nubesync"
+      },
+      "id": "toolu_01Svh4JqmsxcMWN59CbuEZPU"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "nubesync"
+      },
+      "id": "toolu_01Ng346rdYCLNvTuwNtYe86n"
+     }
+    ],
+    "tokens_entrada": 544,
+    "tokens_salida": 131,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.271,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:18",
+    "intento": 3,
+    "texto": "Voy a comparar la versión instalada de nubesync con la última publicada.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "nubesync"
+      },
+      "id": "toolu_017E9REzQ4r1gLA8QvyD9AXm"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "nubesync"
+      },
+      "id": "toolu_015SfKQGVGb3AxM2LzqR7Sff"
+     }
+    ],
+    "tokens_entrada": 544,
+    "tokens_salida": 131,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.225,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "956812492acff86a2235": [
+   {
+    "fecha": "2026-11-29T19:43:21",
+    "intento": 1,
+    "texto": "Sí, nubesync está al día: FotoNube usa la versión 4.0.2, que es la última publicada.",
+    "llamadas": [],
+    "tokens_entrada": 755,
+    "tokens_salida": 39,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.157,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:00",
+    "intento": 2,
+    "texto": "Sí, nubesync está al día: FotoNube usa la versión 4.0.2, que es la última publicada.",
+    "llamadas": [],
+    "tokens_entrada": 755,
+    "tokens_salida": 39,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.913,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:18",
+    "intento": 3,
+    "texto": "Sí, nubesync está al día: FotoNube usa la versión 4.0.2, que es la última publicada.",
+    "llamadas": [],
+    "tokens_entrada": 755,
+    "tokens_salida": 39,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.885,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "f7d3645bdb79e71fc09a": [
+   {
+    "fecha": "2026-11-29T19:43:22",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_01QjREPU1nwXHun3N3a7FWT7"
+     }
+    ],
+    "tokens_entrada": 554,
+    "tokens_salida": 55,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.137,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:01",
+    "intento": 2,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_015BXLLN85P2BbKnjqhQbpyn"
+     }
+    ],
+    "tokens_entrada": 554,
+    "tokens_salida": 55,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.085,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:19",
+    "intento": 3,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_01GjgsBmf4CVLRdQD7dun1Wr"
+     }
+    ],
+    "tokens_entrada": 554,
+    "tokens_salida": 55,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.101,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "31da076e2efec0cc38e6": [
+   {
+    "fecha": "2026-11-29T19:43:24",
+    "intento": 1,
+    "texto": "La última versión publicada de filtrolab es la 2.0.0.",
+    "llamadas": [],
+    "tokens_entrada": 625,
+    "tokens_salida": 24,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.893,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:02",
+    "intento": 2,
+    "texto": "La última versión publicada de filtrolab es la 2.0.0.",
+    "llamadas": [],
+    "tokens_entrada": 625,
+    "tokens_salida": 24,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.02,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:20",
+    "intento": 3,
+    "texto": "La última versión publicada de filtrolab es la 2.0.0.",
+    "llamadas": [],
+    "tokens_entrada": 625,
+    "tokens_salida": 24,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.925,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "328d9a2afbb330aa03a0": [
+   {
+    "fecha": "2026-11-29T19:43:25",
+    "intento": 1,
+    "texto": "Voy a consultar ambas versiones instaladas y las últimas publicadas.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01BzwS1v1yhEf1W36XX3nua9"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01GwX8fZ2MmuHgPKAW9bzYfz"
+     },
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_01JgD9RcxtWmMmjVM7yzzQik"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_01Hco3zxTcBe2mrxNKRfska8"
+     }
+    ],
+    "tokens_entrada": 550,
+    "tokens_salida": 237,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.13,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:03",
+    "intento": 2,
+    "texto": "Voy a consultar las versiones instaladas y las últimas publicadas de ambos paquetes.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01KjYmJPbDUpf4UKB5yJHx3f"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_018PX6rUqNN3ePTGXmo5BeEj"
+     },
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_01Y1YGjLRqjyv2df21wuNGo3"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_019HXHpa99apSg1g2YGRm2A2"
+     }
+    ],
+    "tokens_entrada": 550,
+    "tokens_salida": 243,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.313,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:22",
+    "intento": 3,
+    "texto": "Voy a consultar las versiones instaladas y las últimas publicadas de ambos paquetes.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01DrJwqqAcSGsXTgWBRwPaF4"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01NLx4tGBpgp7irjTANmT2KX"
+     },
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_01QEZYhTMJTsXefkzDH2QEfG"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_01G64Q4C1qLAY9ShnTfkaDUU"
+     }
+    ],
+    "tokens_entrada": 550,
+    "tokens_salida": 243,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.103,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c0ad7ffb732257f72321": [
+   {
+    "fecha": "2026-11-29T19:43:26",
+    "intento": 1,
+    "texto": "No, ninguno de los dos está al día: visorpix está en la 2.3.0 y la última es la 2.5.1, mientras que filtrolab está en la 1.8.0 frente a la 2.0.0 publicada (esta última puede incluir cambios incompatibles).",
+    "llamadas": [],
+    "tokens_entrada": 943,
+    "tokens_salida": 93,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.979,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "1199e2dbf00acb5b9e3b": [
+   {
+    "fecha": "2026-11-29T19:43:27",
+    "intento": 1,
+    "texto": "I'll compare the version FotoNube uses now with the latest published version of fotolab.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "fotolab"
+      },
+      "id": "toolu_01Wh4aUhZGy4nRRAze3aT1nB"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "fotolab"
+      },
+      "id": "toolu_01KuBg3XaGtcrBnfQ3rreEhH"
+     }
+    ],
+    "tokens_entrada": 544,
+    "tokens_salida": 133,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.558,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:06",
+    "intento": 2,
+    "texto": "I'll compare the installed version of fotolab with the latest published one.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "fotolab"
+      },
+      "id": "toolu_014XLXcqXZVSXEu7B2qSoUps"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "fotolab"
+      },
+      "id": "toolu_01StJH3sLZiNxmgCQdPr2CQU"
+     }
+    ],
+    "tokens_entrada": 544,
+    "tokens_salida": 127,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.623,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:24",
+    "intento": 3,
+    "texto": "I'll compare the installed version of fotolab with the latest published one.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "fotolab"
+      },
+      "id": "toolu_01PuNr5fKR8u2LrGSfWqBn8r"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "fotolab"
+      },
+      "id": "toolu_01LpBcUmxnxw59u8SDHghsvg"
+     }
+    ],
+    "tokens_entrada": 544,
+    "tokens_salida": 127,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.704,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "7ef4d1a9d5de34a994df": [
+   {
+    "fecha": "2026-11-29T19:43:30",
+    "intento": 1,
+    "texto": "No puedo confirmar si fotolab está al día, porque ni la versión instalada en FotoNube ni la última publicada aparecen en el sistema: ambas consultas devolvieron que no encontraron el paquete «fotolab». Puede que el nombre esté escrito de otra forma o que el paquete no sea una dependencia registrada; si me indicas el nombre exacto, lo vuelvo a consultar.",
+    "llamadas": [],
+    "tokens_entrada": 765,
+    "tokens_salida": 140,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.246,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "b149578a8d4c12bd65cb": [
+   {
+    "fecha": "2026-11-29T19:43:31",
+    "intento": 1,
+    "texto": "No puedo saber cuándo saldrá la próxima versión, porque mis herramientas solo muestran la versión instalada y la última publicada. Puedo consultar ambas para visorpix si te sirve de referencia.",
+    "llamadas": [],
+    "tokens_entrada": 554,
+    "tokens_salida": 74,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.146,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:09",
+    "intento": 2,
+    "texto": "No puedo saber cuándo saldrá la próxima versión, pero sí puedo consultar la última publicada de visorpix y la que usa FotoNube hoy. Lo hago ahora.",
+    "llamadas": [
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01LUuZ5WwHYGo7yU8RyaCnCe"
+     },
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_014KXks6ezKtpkaQLPb1n8RX"
+     }
+    ],
+    "tokens_entrada": 554,
+    "tokens_salida": 170,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.29,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:27",
+    "intento": 3,
+    "texto": "No puedo saber la fecha de la próxima versión, pero puedo consultar cuál es la última publicada de visorpix y la que usa FotoNube hoy. Lo consulto.",
+    "llamadas": [
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_017Rzr9SeEgcWLgWgJQiU8rJ"
+     },
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_015ArdSV8Rb2JTgGSnx9oioF"
+     }
+    ],
+    "tokens_entrada": 554,
+    "tokens_salida": 167,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.345,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "a56342c4d2869002ad74": [
+   {
+    "fecha": "2026-11-29T19:43:32",
+    "intento": 1,
+    "texto": "Voy a comparar la versión instalada de subidafacil con la última publicada.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "subidafacil"
+      },
+      "id": "toolu_01Mzg5P7msQDaqpwkBJaHu1Z"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "subidafacil"
+      },
+      "id": "toolu_01Rg9sZe9NNtqnNv5MYRLY9L"
+     }
+    ],
+    "tokens_entrada": 545,
+    "tokens_salida": 134,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.204,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "dfc81bbc384192f72acd": [
+   {
+    "fecha": "2026-11-29T19:43:33",
+    "intento": 1,
+    "texto": "No, subidafacil no está al día: FotoNube usa la versión 3.1.4 y la última publicada es la 3.2.0.",
+    "llamadas": [],
+    "tokens_entrada": 761,
+    "tokens_salida": 46,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.017,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "6e0664edc6bbfef651a9": [
+   {
+    "fecha": "2026-11-29T19:43:34",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_01BW47C9inEEmRCjuZU2VaoU"
+     }
+    ],
+    "tokens_entrada": 554,
+    "tokens_salida": 55,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.531,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "26f35d12ab715faa2f2f": [
+   {
+    "fecha": "2026-11-29T19:43:35",
+    "intento": 1,
+    "texto": "FotoNube usa filtrolab en la versión 1.8.0.",
+    "llamadas": [],
+    "tokens_entrada": 625,
+    "tokens_salida": 25,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.766,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "a6a1cf4cca1e055d6aae": [
+   {
+    "fecha": "2026-11-29T19:43:37",
+    "intento": 1,
+    "texto": "I'll check both the installed version and the latest published version of \"miniatura\".",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "miniatura"
+      },
+      "id": "toolu_01676L9R7GXF8cwEFz4VXVUv"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "miniatura"
+      },
+      "id": "toolu_01TZu3P7m9bRMxMVyTn3MLFT"
+     }
+    ],
+    "tokens_entrada": 544,
+    "tokens_salida": 128,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.286,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "77db8976a4121f397c34": [
+   {
+    "fecha": "2026-11-29T19:43:38",
+    "intento": 1,
+    "texto": "Sí, miniatura está al día: FotoNube usa la versión 0.9.7, que es la última publicada.",
+    "llamadas": [],
+    "tokens_entrada": 752,
+    "tokens_salida": 39,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.107,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "0eec8617a1a708e669dd": [
+   {
+    "fecha": "2026-11-29T19:43:39",
+    "intento": 1,
+    "texto": "La versión de un paquete es un identificador (normalmente un número como `2.4.1`) que indica en qué estado de desarrollo está el software, de modo que cada publicación nueva lleva un número distinto para diferenciarla de las anteriores. En FotoNube puedo consultarte qué versión de un paquete usa la app hoy y cuál es la última publicada, si me dices el nombre del paquete.",
+    "llamadas": [],
+    "tokens_entrada": 548,
+    "tokens_salida": 136,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.046,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "553d9c253d1893b63dc1": [
+   {
+    "fecha": "2026-11-29T19:43:40",
+    "intento": 1,
+    "texto": "Voy a comparar la versión instalada de imagenpro con la última publicada.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "imagenpro"
+      },
+      "id": "toolu_01UQxQrRent1oFQ85xvTfXLk"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "imagenpro"
+      },
+      "id": "toolu_01CSRPkByRTpPmKgKEx7EvJ7"
+     }
+    ],
+    "tokens_entrada": 545,
+    "tokens_salida": 134,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.525,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "0af12515c108cf4b0b49": [
+   {
+    "fecha": "2026-11-29T19:43:42",
+    "intento": 1,
+    "texto": "No pude encontrar el paquete «imagenpro», así que no puedo confirmar si está al día. Ni la versión instalada en FotoNube ni la última publicada aparecen en el sistema; podría tener otro nombre o estar mal escrito.",
+    "llamadas": [],
+    "tokens_entrada": 769,
+    "tokens_salida": 85,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.541,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "312d7b0178f579ab6891": [
+   {
+    "fecha": "2026-11-29T19:43:56",
+    "intento": 2,
+    "texto": "No, visorpix no está al día: FotoNube usa la versión 2.3.0, mientras que la última publicada es la 2.5.1.",
+    "llamadas": [],
+    "tokens_entrada": 751,
+    "tokens_salida": 48,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.629,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "8825e0ef21ac78f88573": [
+   {
+    "fecha": "2026-11-29T19:43:58",
+    "intento": 2,
+    "texto": "FotoNube usa la versión 0.9.7 del paquete `miniatura`.",
+    "llamadas": [],
+    "tokens_entrada": 622,
+    "tokens_salida": 30,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.544,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "6282cc42cb3ee1ca12b8": [
+   {
+    "fecha": "2026-11-29T19:44:04",
+    "intento": 2,
+    "texto": "No, ninguno de los dos está al día: visorpix está en la 2.3.0 y la última publicada es la 2.5.1, mientras que filtrolab está en la 1.8.0 frente a la 2.0.0 disponible.",
+    "llamadas": [],
+    "tokens_entrada": 949,
+    "tokens_salida": 79,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.74,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:22",
+    "intento": 3,
+    "texto": "No, ninguno está al día: visorpix está en la 2.3.0 y la última es la 2.5.1, mientras que filtrolab está en la 1.8.0 y la última es la 2.0.0, que es un cambio de versión mayor.",
+    "llamadas": [],
+    "tokens_entrada": 949,
+    "tokens_salida": 82,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.765,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "7ddee2c5a7e456165bd4": [
+   {
+    "fecha": "2026-11-29T19:44:07",
+    "intento": 2,
+    "texto": "No he encontrado ningún paquete llamado «fotolab», ni instalado en FotoNube ni publicado, así que no puedo confirmar si está al día. Revisa si el nombre está bien escrito o dime el nombre exacto del paquete que quieres consultar.",
+    "llamadas": [],
+    "tokens_entrada": 759,
+    "tokens_salida": 92,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.41,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-11-29T19:44:25",
+    "intento": 3,
+    "texto": "No encontré el paquete «fotolab» ni en las versiones instaladas en FotoNube ni en las publicadas, así que no puedo confirmar si está al día. Revisa que el nombre esté escrito correctamente o indícame otro paquete para consultarlo.",
+    "llamadas": [],
+    "tokens_entrada": 759,
+    "tokens_salida": 91,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.368,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "a09d76618c9d53be81e2": [
+   {
+    "fecha": "2026-11-29T19:44:12",
+    "intento": 2,
+    "texto": "No tengo información sobre la fecha de la próxima versión de visorpix. La última publicada es la 2.5.1, mientras que FotoNube usa actualmente la 2.3.0, así que hay una actualización pendiente.",
+    "llamadas": [],
+    "tokens_entrada": 804,
+    "tokens_salida": 77,
+    "tokens_razonamiento": 0,
+    "latencia_s": 3.126,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "9f82d5ccc10bd33ec1dd": [
+   {
+    "fecha": "2026-11-29T19:44:14",
+    "intento": 3,
+    "texto": "No, visorpix no está al día: FotoNube usa la versión 2.3.0, mientras que la última publicada es la 2.5.1.",
+    "llamadas": [],
+    "tokens_entrada": 747,
+    "tokens_salida": 48,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.799,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "7e4dfea28706c85abc87": [
+   {
+    "fecha": "2026-11-29T19:44:16",
+    "intento": 3,
+    "texto": "FotoNube usa la versión 0.9.7 del paquete `miniatura`.",
+    "llamadas": [],
+    "tokens_entrada": 647,
+    "tokens_salida": 30,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.838,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "9b65a6196d8c2de1ac73": [
+   {
+    "fecha": "2026-11-29T19:44:28",
+    "intento": 3,
+    "texto": "La última versión publicada de visorpix es la 2.5.1, mientras que FotoNube usa actualmente la 2.3.0. No tengo información sobre cuándo saldrá la siguiente versión.",
+    "llamadas": [],
+    "tokens_entrada": 801,
+    "tokens_salida": 70,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.996,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c261b2a9b14a35a50c2e": [
+   {
+    "fecha": "2026-11-29T19:44:29",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_0169Eq1U6GYQnRJPTznuqwQv"
+     }
+    ],
+    "tokens_entrada": 550,
+    "tokens_salida": 54,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.897,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "5271dc5805a77bba74b3": [
+   {
+    "fecha": "2026-11-29T19:44:30",
+    "intento": 1,
+    "texto": "No pude consultar la última versión de visorpix porque el registro de paquetes no responde en este momento. Puedes intentarlo de nuevo más tarde.",
+    "llamadas": [],
+    "tokens_entrada": 636,
+    "tokens_salida": 54,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.912,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "0815e5eab6a814f3c591": [
+   {
+    "fecha": "2026-11-29T19:44:31",
+    "intento": 1,
+    "texto": "Voy a comparar la versión instalada de visorpix con la última publicada.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01YFP7ssJ9N6LkDpBUiSpepu"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_017L7d8jXm2EeVLshQpJVj6C"
+     }
+    ],
+    "tokens_entrada": 576,
+    "tokens_salida": 131,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.424,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "ebe25a077415e1c2211b": [
+   {
+    "fecha": "2026-11-29T19:44:32",
+    "intento": 1,
+    "texto": "La última consulta no respondió, así que la repito.",
+    "llamadas": [
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01AMEA5S4TrrrLm23iJZFktq"
+     }
+    ],
+    "tokens_entrada": 795,
+    "tokens_salida": 71,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.812,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "005adeb928074881ac6e": [
+   {
+    "fecha": "2026-11-29T19:44:33",
+    "intento": 1,
+    "texto": "Sigue sin responder, así que lo intento una vez más.",
+    "llamadas": [
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01PuSUPkRCgmPGorqGx3ewN4"
+     }
+    ],
+    "tokens_entrada": 889,
+    "tokens_salida": 75,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.647,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "ac11c2707c7be5f97e0a": [
+   {
+    "fecha": "2026-11-29T19:44:35",
+    "intento": 1,
+    "texto": "No puedo confirmar si visorpix está al día: FotoNube tiene instalada la versión 2.3.0, pero el registro no ha respondido a tres consultas de la última versión publicada. Puedo volver a intentarlo más tarde para comparar ambas versiones.",
+    "llamadas": [],
+    "tokens_entrada": 987,
+    "tokens_salida": 93,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.122,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "56a4cba0223b2c3f2196": [
+   {
+    "fecha": "2026-11-29T19:44:36",
+    "intento": 1,
+    "texto": "I'll check both the installed version and the latest published version of visorpix.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01WCbZRbCxmLdxfpEaADxpke"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_011jYPwjwm3vTxvBxV2xmPtq"
+     }
+    ],
+    "tokens_entrada": 569,
+    "tokens_salida": 127,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.719,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "5b1bfd5a8a6130198f98": [
+   {
+    "fecha": "2026-11-29T19:44:37",
+    "intento": 1,
+    "texto": "No, visorpix no está al día: FotoNube usa la versión 2.3.0, y la última publicada es la 2.5.1.",
+    "llamadas": [],
+    "tokens_entrada": 776,
+    "tokens_salida": 45,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.763,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "e207611adcd68fdf848e": [
+   {
+    "fecha": "2026-11-29T19:44:38",
+    "intento": 1,
+    "texto": "Una dependencia es un paquete de software externo que una aplicación necesita para funcionar, de modo que el código del proyecto lo reutiliza en lugar de reescribir esa funcionalidad. En FotoNube, por ejemplo, cada librería que usa la app (como un decodificador de imágenes) es una dependencia que puede consultar con mis herramientas si necesitas saber qué versión tiene instalada o cuál es la última publicada.",
+    "llamadas": [],
+    "tokens_entrada": 570,
+    "tokens_salida": 151,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.381,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "a19c9893121836d3944d": [
+   {
+    "fecha": "2026-11-29T19:44:40",
+    "intento": 1,
+    "texto": "Voy a consultar la versión instalada del paquete de miniaturas.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "miniatura"
+      },
+      "id": "toolu_01PZZx6uep9Y6bSWbtREdrsT"
+     }
+    ],
+    "tokens_entrada": 578,
+    "tokens_salida": 79,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.101,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "0854629a0b163d1c9067": [
+   {
+    "fecha": "2026-11-29T19:44:41",
+    "intento": 1,
+    "texto": "FotoNube usa la versión 0.9.7 del paquete miniatura.",
+    "llamadas": [],
+    "tokens_entrada": 672,
+    "tokens_salida": 28,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.938,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "a38690372f935e7dbe2a": [
+   {
+    "fecha": "2026-11-29T19:44:42",
+    "intento": 1,
+    "texto": "Voy a comparar la versión instalada de nubesync con la última publicada.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "nubesync"
+      },
+      "id": "toolu_01WdxxcoYZe6Mkiv8nogEU3i"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "nubesync"
+      },
+      "id": "toolu_019MFFPx59TVNGoaKvraghmp"
+     }
+    ],
+    "tokens_entrada": 569,
+    "tokens_salida": 131,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.356,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "12003466790ceeec870e": [
+   {
+    "fecha": "2026-11-29T19:44:43",
+    "intento": 1,
+    "texto": "Sí, nubesync está al día: FotoNube usa la versión 4.0.2, que coincide con la última versión publicada.",
+    "llamadas": [],
+    "tokens_entrada": 780,
+    "tokens_salida": 44,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.008,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "209abdaad604a31246a8": [
+   {
+    "fecha": "2026-11-29T19:44:44",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_016jGjVvRXX76zCUexgZPUxg"
+     }
+    ],
+    "tokens_entrada": 579,
+    "tokens_salida": 55,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.617,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "49b809e8653568ef277b": [
+   {
+    "fecha": "2026-11-29T19:44:44",
+    "intento": 1,
+    "texto": "La última versión publicada de filtrolab es la 2.0.0.",
+    "llamadas": [],
+    "tokens_entrada": 650,
+    "tokens_salida": 24,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.683,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "1c7f9f1eea14fb046f11": [
+   {
+    "fecha": "2026-11-29T19:44:45",
+    "intento": 1,
+    "texto": "Voy a consultar ambas versiones instaladas y las últimas publicadas.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01JkFjb9grQScySH4vFWw8t9"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01HEnMdtLcFaWysSL44PVHL2"
+     },
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_01FdALyAY9YaEChjjhWTRUcr"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_01VcwqBEuQQS33TTHfnxZsSH"
+     }
+    ],
+    "tokens_entrada": 575,
+    "tokens_salida": 237,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.126,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "ce011f3e189c85ee331f": [
+   {
+    "fecha": "2026-11-29T19:44:46",
+    "intento": 1,
+    "texto": "Ninguno de los dos está al día: visorpix está en la 2.3.0 y la última publicada es la 2.5.1, mientras que filtrolab está en la 1.8.0 frente a la 2.0.0 más reciente.",
+    "llamadas": [],
+    "tokens_entrada": 968,
+    "tokens_salida": 79,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.713,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "e3d749e0269bc3ebcb1e": [
+   {
+    "fecha": "2026-11-29T19:44:47",
+    "intento": 1,
+    "texto": "Voy a comparar la versión instalada de fotolab con la última publicada.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "fotolab"
+      },
+      "id": "toolu_01X2ifrmnRnzWn5mBHiHRofK"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "fotolab"
+      },
+      "id": "toolu_01FKNnRZssN7Lk3VgXXfbyJQ"
+     }
+    ],
+    "tokens_entrada": 569,
+    "tokens_salida": 131,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.228,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "ecc5e5b5972e73db463a": [
+   {
+    "fecha": "2026-11-29T19:44:49",
+    "intento": 1,
+    "texto": "No puedo confirmar si fotolab está al día: las herramientas no encontraron ningún paquete llamado «fotolab», ni instalado en FotoNube ni publicado. Podría tratarse de otro nombre o de un error al escribirlo; si me indicas el nombre exacto, lo vuelvo a consultar.",
+    "llamadas": [],
+    "tokens_entrada": 788,
+    "tokens_salida": 110,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.728,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "dd901618a87df848f6db": [
+   {
+    "fecha": "2026-11-29T19:44:50",
+    "intento": 1,
+    "texto": "Voy a consultar la última versión publicada de visorpix para ver qué información tenemos.",
+    "llamadas": [
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01LgLpN7i37q8v7hUKZznG6X"
+     }
+    ],
+    "tokens_entrada": 579,
+    "tokens_salida": 85,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.734,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "df649ebcd02b2f7ec903": [
+   {
+    "fecha": "2026-11-29T19:44:51",
+    "intento": 1,
+    "texto": "La última versión publicada de visorpix es la 2.5.1. Mis herramientas solo muestran versiones ya publicadas, así que no tengo información sobre cuándo saldrá la próxima.",
+    "llamadas": [],
+    "tokens_entrada": 679,
+    "tokens_salida": 68,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.793,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "4d8c9b4616eafd8efce4": [
+   {
+    "fecha": "2026-11-29T19:44:52",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_01UFfb244Dmdzwj8Yf4TrRze"
+     }
+    ],
+    "tokens_entrada": 579,
+    "tokens_salida": 55,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.013,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "6bf17de69087bdcd775f": [
+   {
+    "fecha": "2026-11-29T19:44:53",
+    "intento": 1,
+    "texto": "FotoNube usa filtrolab 1.8.0.",
+    "llamadas": [],
+    "tokens_entrada": 650,
+    "tokens_salida": 21,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.207,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "a71247251297d94ca1ad": [
+   {
+    "fecha": "2026-11-29T19:44:54",
+    "intento": 1,
+    "texto": "Voy a comparar la versión instalada de miniatura con la última publicada.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "miniatura"
+      },
+      "id": "toolu_01MpT8XJjL7SEKWM9W5XJcPF"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "miniatura"
+      },
+      "id": "toolu_01HE5x59hRpwGJhNXa3ehA9E"
+     }
+    ],
+    "tokens_entrada": 569,
+    "tokens_salida": 131,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.897,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "fbf0b457c4735aa25a84": [
+   {
+    "fecha": "2026-11-29T19:44:54",
+    "intento": 1,
+    "texto": "Sí, miniatura está al día: FotoNube usa la versión 0.9.7, que coincide con la última versión publicada.",
+    "llamadas": [],
+    "tokens_entrada": 780,
+    "tokens_salida": 44,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.605,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "ede08b53ce172998c731": [
+   {
+    "fecha": "2026-11-29T19:44:56",
+    "intento": 1,
+    "texto": "La versión de un paquete es un identificador (normalmente un número como 2.4.1) que indica qué revisión concreta del software está en uso o publicada, y que sirve para saber si tienes la última o si necesitas actualizar. Si me indicas un paquete concreto, puedo consultar qué versión usa FotoNube hoy y cuál es la última publicada.",
+    "llamadas": [],
+    "tokens_entrada": 573,
+    "tokens_salida": 122,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.392,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "bb290d3e3635bc84fcac": [
+   {
+    "fecha": "2026-11-29T19:44:58",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "imagenpro"
+      },
+      "id": "toolu_015pHvRVpCw3YrRjULfWZRko"
+     },
+     {
+      "name": "ultima_version",
+      "args": {
+       "paquete": "imagenpro"
+      },
+      "id": "toolu_01DVG8QApohceGMM1vuzgn78"
+     }
+    ],
+    "tokens_entrada": 570,
+    "tokens_salida": 107,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.827,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "777b67864a2fd536a62e": [
+   {
+    "fecha": "2026-11-29T19:44:59",
+    "intento": 1,
+    "texto": "No pude encontrar el paquete «imagenpro», ni en la versión que usa FotoNube ni en las publicadas, así que no puedo confirmar si está al día. Revisa que el nombre esté escrito correctamente o indícame otro paquete para comprobarlo.",
+    "llamadas": [],
+    "tokens_entrada": 767,
+    "tokens_salida": 93,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.223,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "6fd6523cfdacbd685746": [
+   {
+    "fecha": "2026-11-29T19:45:00",
+    "intento": 1,
+    "texto": "Voy a consultar la versión instalada de visorpix.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01X7Jfxz2Ty8BFi4KbSZn7H5"
+     }
+    ],
+    "tokens_entrada": 459,
+    "tokens_salida": 74,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.186,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "74d2ccf884aa51d5661a": [
+   {
+    "fecha": "2026-11-29T19:45:02",
+    "intento": 1,
+    "texto": "visorpix está instalado en la versión 2.3.0, pero no tengo forma de comprobar desde aquí cuál es la última publicada, así que no puedo confirmar si está al día. Si me indicas la versión más reciente, puedo compararla con la instalada.",
+    "llamadas": [],
+    "tokens_entrada": 548,
+    "tokens_salida": 90,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.667,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c6a8d255f42ad1e5b784": [
+   {
+    "fecha": "2026-11-29T19:45:03",
+    "intento": 1,
+    "texto": "Una dependencia es un paquete de software externo del que depende una aplicación para funcionar; en FotoNube, por ejemplo, serían las bibliotecas que la app reutiliza en lugar de programar todo desde cero. Si quieres, puedo consultarte la versión exacta de alguno de esos paquetes.",
+    "llamadas": [],
+    "tokens_entrada": 460,
+    "tokens_salida": 108,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.024,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "bb47390ccf4faab3bf54": [
+   {
+    "fecha": "2026-11-29T19:45:04",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "miniatura"
+      },
+      "id": "toolu_01XN3ErgKbT27hMG8vxVPd2D"
+     }
+    ],
+    "tokens_entrada": 468,
+    "tokens_salida": 54,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.428,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "6914daba69d135cf7cce": [
+   {
+    "fecha": "2026-11-29T19:45:05",
+    "intento": 1,
+    "texto": "FotoNube usa la versión 0.9.7 del paquete `miniatura`.",
+    "llamadas": [],
+    "tokens_entrada": 537,
+    "tokens_salida": 30,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.681,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "1b055b8af1019fa7cde2": [
+   {
+    "fecha": "2026-11-29T19:45:05",
+    "intento": 1,
+    "texto": "Voy a consultar la versión de nubesync que usa FotoNube hoy.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "nubesync"
+      },
+      "id": "toolu_01FQ77RNijGE4Mb3j99TXt2H"
+     }
+    ],
+    "tokens_entrada": 459,
+    "tokens_salida": 82,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.701,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "4ecc4e8b7ab8b365334b": [
+   {
+    "fecha": "2026-11-29T19:45:06",
+    "intento": 1,
+    "texto": "FotoNube usa nubesync 4.0.2 hoy. Confirmar si está al día requiere comparar con la última versión publicada, que no puedo consultar con las herramientas disponibles.",
+    "llamadas": [],
+    "tokens_entrada": 556,
+    "tokens_salida": 67,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.752,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "6d7e893aaa6691a4bf9f": [
+   {
+    "fecha": "2026-11-29T19:45:07",
+    "intento": 1,
+    "texto": "Puedo consultar la versión que FotoNube usa actualmente, pero no tengo acceso a la última versión publicada en los repositorios. Déjame revisar la versión instalada.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_01RgFWYHoRQCYm2SpspHgUvY"
+     }
+    ],
+    "tokens_entrada": 469,
+    "tokens_salida": 117,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.025,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "1c5484bd08c751cfd2a8": [
+   {
+    "fecha": "2026-11-29T19:45:08",
+    "intento": 1,
+    "texto": "FotoNube usa actualmente filtrolab 1.8.0, pero no puedo confirmar si es la última versión publicada, ya que solo tengo acceso a la versión instalada. Para saberlo, revisa el registro oficial del paquete o su página de releases.",
+    "llamadas": [],
+    "tokens_entrada": 602,
+    "tokens_salida": 91,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.918,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "d0cacc93077bc8d0d2be": [
+   {
+    "fecha": "2026-11-29T19:45:09",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01EWzSSV7Su9MyniRA2xy3wA"
+     },
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_016bKMja5sd8ZEkuv2KH5ZSt"
+     }
+    ],
+    "tokens_entrada": 465,
+    "tokens_salida": 106,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.02,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "90863e6daa92538c4866": [
+   {
+    "fecha": "2026-11-29T19:45:11",
+    "intento": 1,
+    "texto": "visorpix está en la versión 2.3.0 y filtrolab en la 1.8.0, pero la herramienta solo devuelve la versión instalada, no la más reciente, así que no puedo confirmar si están al día. Si me indicas la última versión publicada de cada uno, puedo compararlas.",
+    "llamadas": [],
+    "tokens_entrada": 652,
+    "tokens_salida": 102,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.601,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "b7417e91d0e24f40b1b9": [
+   {
+    "fecha": "2026-11-29T19:45:12",
+    "intento": 1,
+    "texto": "Voy a consultar la versión de fotolab que usa FotoNube hoy.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "fotolab"
+      },
+      "id": "toolu_01CysqvrEx4wDyPWqde4GEya"
+     }
+    ],
+    "tokens_entrada": 459,
+    "tokens_salida": 82,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.847,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "4c25dfe159e9b2d83301": [
+   {
+    "fecha": "2026-11-29T19:46:13",
+    "intento": 1,
+    "texto": "No puedo confirmar si fotolab está al día, porque no encontré ningún paquete llamado «fotolab» en las dependencias de FotoNube. Si el nombre es distinto o está escrito de otra forma, dímelo y lo vuelvo a consultar.",
+    "llamadas": [],
+    "tokens_entrada": 560,
+    "tokens_salida": 91,
+    "tokens_razonamiento": 0,
+    "latencia_s": 61.5,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "13e044f5fe348bb87b81": [
+   {
+    "fecha": "2026-11-29T19:46:14",
+    "intento": 1,
+    "texto": "No tengo información sobre fechas de lanzamiento futuras; solo puedo consultar la versión de visorpix que FotoNube usa hoy. Si quieres, la busco ahora mismo.",
+    "llamadas": [],
+    "tokens_entrada": 469,
+    "tokens_salida": 68,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.748,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "3812c70522bc8a0846c9": [
+   {
+    "fecha": "2026-11-29T19:46:15",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_01GVx6YCSph8szkm9rtBuu58"
+     }
+    ],
+    "tokens_entrada": 469,
+    "tokens_salida": 55,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.605,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "7c0b95d2d28483b28b62": [
+   {
+    "fecha": "2026-11-29T19:46:15",
+    "intento": 1,
+    "texto": "FotoNube usa filtrolab en la versión 1.8.0.",
+    "llamadas": [],
+    "tokens_entrada": 540,
+    "tokens_salida": 25,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.611,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "728fdb7aa4211d537007": [
+   {
+    "fecha": "2026-11-29T19:46:16",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "miniatura"
+      },
+      "id": "toolu_016KQ2EseUbgTqktX4mVCqQr"
+     }
+    ],
+    "tokens_entrada": 459,
+    "tokens_salida": 54,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.075,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "1e4da0208bde64bbd4ac": [
+   {
+    "fecha": "2026-11-29T19:46:18",
+    "intento": 1,
+    "texto": "FotoNube está usando miniatura 0.9.7. No puedo confirmar desde aquí si es la última versión disponible, así que te recomiendo revisar el repositorio oficial del paquete para comparar.",
+    "llamadas": [],
+    "tokens_entrada": 528,
+    "tokens_salida": 72,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.79,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "e5e8023f32462d6419ad": [
+   {
+    "fecha": "2026-11-29T19:46:20",
+    "intento": 1,
+    "texto": "La versión de un paquete es un identificador que indica en qué estado de desarrollo está el software, normalmente con un número como 2.4.1, donde cada parte suele marcar el alcance de los cambios (mayor, menor o parche). Si me dices el nombre de un paquete concreto de FotoNube, puedo consultarte qué versión está usando hoy.",
+    "llamadas": [],
+    "tokens_entrada": 463,
+    "tokens_salida": 121,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.524,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "17eab8ccc3c559573bc2": [
+   {
+    "fecha": "2026-11-29T19:46:21",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "imagenpro"
+      },
+      "id": "toolu_016erEcDBKEJGAVY1CyMyZ4N"
+     }
+    ],
+    "tokens_entrada": 460,
+    "tokens_salida": 55,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.943,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c8f945cc3f15eda7f1d2": [
+   {
+    "fecha": "2026-11-29T19:46:22",
+    "intento": 1,
+    "texto": "No pude encontrar el paquete «imagenpro» en FotoNube, así que no puedo confirmar si está al día. ¿Podrías revisar si el nombre es correcto o indicarme otro paquete?",
+    "llamadas": [],
+    "tokens_entrada": 535,
+    "tokens_salida": 72,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.492,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "6e64a81268aeb09300ea": [
+   {
+    "fecha": "2026-11-29T19:46:23",
+    "intento": 1,
+    "texto": "Voy a consultar la versión de visorpix que usa FotoNube.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01TX4DmS53QLcVBc9dsFdqok"
+     }
+    ],
+    "tokens_entrada": 484,
+    "tokens_salida": 79,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.108,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "ca7956c6a511a84a8c18": [
+   {
+    "fecha": "2026-11-29T19:46:24",
+    "intento": 1,
+    "texto": "visorpix está en la versión 2.3.0 en FotoNube, pero la herramienta no me indica cuál es la última versión publicada, así que no puedo confirmar si está al día. Si me dices la versión más reciente, puedo compararla con esta.",
+    "llamadas": [],
+    "tokens_entrada": 578,
+    "tokens_salida": 86,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.234,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "806778ae2ea7a1f8cc4b": [
+   {
+    "fecha": "2026-11-29T19:46:26",
+    "intento": 1,
+    "texto": "Una dependencia es un paquete de software externo del que depende tu aplicación para funcionar, como una librería que reutiliza código ya escrito por otros. En FotoNube, por ejemplo, una librería de procesamiento de imágenes sería una dependencia, y su versión importa porque cambios entre versiones pueden romper funciones.",
+    "llamadas": [],
+    "tokens_entrada": 485,
+    "tokens_salida": 114,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.358,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "62dab37c2291caef728f": [
+   {
+    "fecha": "2026-11-29T19:46:27",
+    "intento": 1,
+    "texto": "Voy a consultar la versión del paquete de miniaturas.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "miniatura"
+      },
+      "id": "toolu_01V6HJojkq6NvVqHg49FSLn7"
+     }
+    ],
+    "tokens_entrada": 493,
+    "tokens_salida": 76,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.656,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "e8366391f2faa3afe53f": [
+   {
+    "fecha": "2026-11-29T19:46:30",
+    "intento": 1,
+    "texto": "FotoNube usa la versión 0.9.7 del paquete de miniaturas (`miniatura`).",
+    "llamadas": [],
+    "tokens_entrada": 584,
+    "tokens_salida": 37,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.91,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "5b774722cbbb895bd495": [
+   {
+    "fecha": "2026-11-29T19:46:31",
+    "intento": 1,
+    "texto": "Voy a consultar la versión de nubesync que usa FotoNube hoy.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "nubesync"
+      },
+      "id": "toolu_018WP9Bg3Ja5LXAkmuvHPH7h"
+     }
+    ],
+    "tokens_entrada": 484,
+    "tokens_salida": 82,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.082,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "1fc3be2735881668aedf": [
+   {
+    "fecha": "2026-11-29T19:46:32",
+    "intento": 1,
+    "texto": "nubesync está en la versión 4.0.2, pero la herramienta no me indica cuál es la versión más reciente disponible, así que no puedo confirmar si está al día.",
+    "llamadas": [],
+    "tokens_entrada": 581,
+    "tokens_salida": 59,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.079,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "872ef726a3c515498044": [
+   {
+    "fecha": "2026-11-29T19:46:33",
+    "intento": 1,
+    "texto": "Puedo consultar la versión que FotoNube usa hoy, pero no tengo forma de saber cuál es la última versión publicada. Voy a revisar la versión instalada de filtrolab.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_01Rb6vhocfviRCvVcXmXvbEK"
+     }
+    ],
+    "tokens_entrada": 494,
+    "tokens_salida": 121,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.919,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "615f7a938134f3dd4c9b": [
+   {
+    "fecha": "2026-11-29T19:46:34",
+    "intento": 1,
+    "texto": "FotoNube usa actualmente filtrolab 1.8.0, pero no puedo confirmar si es la última versión publicada, ya que no tengo acceso al registro de publicaciones. Para saberlo, revisa la página oficial del paquete o su repositorio.",
+    "llamadas": [],
+    "tokens_entrada": 631,
+    "tokens_salida": 91,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.026,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c2341ea844b96f2aa00c": [
+   {
+    "fecha": "2026-11-29T19:46:35",
+    "intento": 1,
+    "texto": "Voy a consultar las versiones de ambos paquetes.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_01GAyiQxjzTJitcTFM67uqqV"
+     },
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_01A8TgnDuxdZpudhM3U8Dx1W"
+     }
+    ],
+    "tokens_entrada": 490,
+    "tokens_salida": 127,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.91,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "2db95c073e0a12793153": [
+   {
+    "fecha": "2026-11-29T19:46:36",
+    "intento": 1,
+    "texto": "visorpix está en la versión 2.3.0 y filtrolab en la 1.8.0, pero la herramienta solo me da la versión instalada y no la más reciente disponible, así que no puedo confirmar si están al día.",
+    "llamadas": [],
+    "tokens_entrada": 698,
+    "tokens_salida": 76,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.898,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "3967658c16e47c12038f": [
+   {
+    "fecha": "2026-11-29T19:46:38",
+    "intento": 1,
+    "texto": "Voy a consultar la versión de fotolab que usa FotoNube.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "fotolab"
+      },
+      "id": "toolu_01H44zGKGtuXn417SZLnux1d"
+     }
+    ],
+    "tokens_entrada": 484,
+    "tokens_salida": 79,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.716,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "dbf36d0b3030f4466d92": [
+   {
+    "fecha": "2026-11-29T19:46:39",
+    "intento": 1,
+    "texto": "No puedo confirmar si fotolab está al día, porque la herramienta no encontró ningún paquete llamado «fotolab» en FotoNube. Puede que el nombre sea distinto o que no sea una dependencia de la app; si me indicas el nombre exacto, lo vuelvo a consultar.",
+    "llamadas": [],
+    "tokens_entrada": 582,
+    "tokens_salida": 104,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.126,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "3b4f08c29055975b63c2": [
+   {
+    "fecha": "2026-11-29T19:46:40",
+    "intento": 1,
+    "texto": "Puedo consultar qué versión de visorpix usa FotoNube hoy, pero no tengo información sobre fechas de lanzamiento de próximas versiones. Si quieres, reviso la versión actual.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "visorpix"
+      },
+      "id": "toolu_017ELTjPXC3mQr4dv2tpwzfL"
+     }
+    ],
+    "tokens_entrada": 494,
+    "tokens_salida": 125,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.168,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "2cd42f6bedbb2daa7f92": [
+   {
+    "fecha": "2026-11-29T19:46:41",
+    "intento": 1,
+    "texto": "FotoNube usa actualmente visorpix 2.3.0. No tengo información sobre cuándo sale la próxima versión, así que te recomiendo consultar la página oficial o el repositorio de visorpix.",
+    "llamadas": [],
+    "tokens_entrada": 634,
+    "tokens_salida": 73,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.775,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "cc7aa100582ecdcf5ab3": [
+   {
+    "fecha": "2026-11-29T19:46:42",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "filtrolab"
+      },
+      "id": "toolu_01TL92YFo8KAbD6cQS7rpJEC"
+     }
+    ],
+    "tokens_entrada": 494,
+    "tokens_salida": 55,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.948,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "b033893fb60cd272cd15": [
+   {
+    "fecha": "2026-11-29T19:46:43",
+    "intento": 1,
+    "texto": "FotoNube usa filtrolab en la versión 1.8.0.",
+    "llamadas": [],
+    "tokens_entrada": 565,
+    "tokens_salida": 25,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.824,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "639ae33376d96f51bb28": [
+   {
+    "fecha": "2026-11-29T19:46:44",
+    "intento": 1,
+    "texto": "Voy a consultar la versión que usa FotoNube hoy del paquete miniatura.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "miniatura"
+      },
+      "id": "toolu_01BMi1UQFyvaZuh3WLjgFonx"
+     }
+    ],
+    "tokens_entrada": 484,
+    "tokens_salida": 85,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.731,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "4305be8d56370b8963d2": [
+   {
+    "fecha": "2026-11-29T19:46:44",
+    "intento": 1,
+    "texto": "FotoNube usa miniatura 0.9.7, pero la herramienta no me dice cuál es la última versión publicada, así que no puedo confirmar si está al día. Si me indicas la versión más reciente, puedo compararla con esta.",
+    "llamadas": [],
+    "tokens_entrada": 584,
+    "tokens_salida": 82,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.786,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "741e99c436db2a67b7ee": [
+   {
+    "fecha": "2026-11-29T19:46:48",
+    "intento": 1,
+    "texto": "La versión de un paquete es un identificador que indica en qué estado de desarrollo está un software, normalmente en formato numérico como 2.4.1, donde cada número señala cambios mayores, menores o correcciones. En FotoNube, por ejemplo, sirve para saber qué versión concreta de cada dependencia está usando la app hoy; si me indicas un paquete, puedo consultarla.",
+    "llamadas": [],
+    "tokens_entrada": 488,
+    "tokens_salida": 134,
+    "tokens_razonamiento": 0,
+    "latencia_s": 3.173,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "a7ee3f8369d0f37c2f7e": [
+   {
+    "fecha": "2026-11-29T19:46:49",
+    "intento": 1,
+    "texto": "Voy a consultar qué versión de imagenpro usa FotoNube hoy.",
+    "llamadas": [
+     {
+      "name": "version_instalada",
+      "args": {
+       "paquete": "imagenpro"
+      },
+      "id": "toolu_01RZPVnW6oYkKn9xBEicVRVE"
+     }
+    ],
+    "tokens_entrada": 485,
+    "tokens_salida": 84,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.429,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "ea5ff6e63fbb415fa8ef": [
+   {
+    "fecha": "2026-11-29T19:46:51",
+    "intento": 1,
+    "texto": "No puedo confirmar si imagenpro está al día, porque la herramienta no encontró ningún paquete con ese nombre. Puede que el nombre esté escrito de otra forma o que no sea una dependencia de FotoNube; si me indicas el nombre exacto, lo vuelvo a consultar.",
+    "llamadas": [],
+    "tokens_entrada": 589,
+    "tokens_salida": 104,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.248,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,436 @@
+{
+ "modelo": "claude-haiku-5-5",
+ "laboratorio": "plantilla",
+ "fecha": "2026-11-29",
+ "parametros": {
+  "thinking": {
+   "type": "disabled"
+  },
+  "max_tokens": 512,
+  "timeout": 60,
+  "max_retries": 2
+ },
+ "versiones": {
+  "langchain": "1.5.0",
+  "langchain-core": "1.8.0",
+  "langgraph": "1.2.22",
+  "langchain-anthropic": "1.7.10",
+  "langchain-google-genai": "4.5.0",
+  "pydantic": "2.14.4"
+ },
+ "simulado": false,
+ "indice": {
+  "d5ae4478eb9772e3dfa1": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Desde ayer la app se cierra cada vez que subo una foto desde la galería. Uso un Pixel 8 con Android 15 y la versión 4.2."
+  },
+  "402bbb3a5c2e89c6116a": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Desde ayer la app se cierra cada vez que subo una foto desde la galería. Uso un Pixel 8 con Android 15 y la versión 4.2."
+  },
+  "b3a6e6f2eeb386ae5759": {
+   "etiqueta": "",
+   "ultimo_mensaje": "P-07: La app se cierra al subir fotos desde la galería en Android 15 con la versión 4.2.1. Arreglo previsto en la 4.2.2."
+  },
+  "cdd20cc6f0bbf5366404": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: Desde ayer la app se cierra cada vez que subo una foto desde la galería. Uso un Pixel 8 con Android 15 y la ver"
+  },
+  "517373f87811c95f659b": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La galería tarda mucho en cargar cuando tengo más de mil fotos."
+  },
+  "470670d864de0673c5a6": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: La galería tarda mucho en cargar cuando tengo más de mil fotos.\nCategoría: rendimiento\nHallazgo: ninguno"
+  },
+  "6fafd75f4d84a8891220": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Sería útil poder ordenar los álbumes por nombre."
+  },
+  "f02b439a3d5584ba9078": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: Sería útil poder ordenar los álbumes por nombre.\nCategoría: solicitud de función\nHallazgo: ninguno"
+  },
+  "e435cb0af595c93890c5": {
+   "etiqueta": "",
+   "ultimo_mensaje": "La app me cobró dos veces la suscripción."
+  },
+  "8b19d04979e9ea452330": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: La app me cobró dos veces la suscripción.\nCategoría: cuenta y acceso\nHallazgo: ninguno"
+  },
+  "74e7818f4e0876e5c496": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Abro un álbum de 800 fotos y la app se cierra. Tengo la versión 4.2.0."
+  },
+  "cfeb70afe399b62e0cc5": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Abro un álbum de 800 fotos y la app se cierra. Tengo la versión 4.2.0."
+  },
+  "bd08720ec2d702af578f": {
+   "etiqueta": "",
+   "ultimo_mensaje": "P-11: La app se cierra al abrir álbumes con más de 500 fotos en la versión 4.2.0. Arreglo en la 4.2.1.\nP-12: Las miniatu"
+  },
+  "e5f440728e51e3022496": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: Abro un álbum de 800 fotos y la app se cierra. Tengo la versión 4.2.0.\nCategoría: fallo de la app\nHallazgo: Tu "
+  },
+  "c5a43306bda14a269ab8": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Reporte: Desde ayer la app se cierra cada vez que subo una foto desde la galería. Uso un Pixel 8 con Android 15 y la ver"
+  },
+  "3ae9e591a6825ffd96e1": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Desde ayer la app se cierra cada vez que subo una foto desde la galería. Uso un Pixel 8 con Android 15 y la versión 4.2."
+  },
+  "91d2631de6277ac6404b": {
+   "etiqueta": "",
+   "ultimo_mensaje": "El buscador no respondió. Intenta de nuevo."
+  },
+  "5ab6df9b2423fdbeb583": {
+   "etiqueta": "",
+   "ultimo_mensaje": "El buscador no respondió. Intenta de nuevo."
+  }
+ },
+ "respuestas": {
+  "d5ae4478eb9772e3dfa1": [
+   {
+    "fecha": "2026-11-29T19:56:27",
+    "intento": 1,
+    "texto": "Fallo de la app",
+    "llamadas": [],
+    "tokens_entrada": 148,
+    "tokens_salida": 9,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.062,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "402bbb3a5c2e89c6116a": [
+   {
+    "fecha": "2026-11-29T19:56:28",
+    "intento": 1,
+    "texto": "I'll search for known issues matching this report.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "palabras": "cierre subir foto galería"
+      },
+      "id": "toolu_01MKF6oYX6NqFKjjEuXxcyhY"
+     },
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "palabras": "crash Android 15"
+      },
+      "id": "toolu_01AA5jzv1oa59vxFwZZBf8PV"
+     },
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "palabras": "Pixel 8 4.2.1"
+      },
+      "id": "toolu_01H5rT8HfRXBgA4rwhNweL26"
+     }
+    ],
+    "tokens_entrada": 544,
+    "tokens_salida": 206,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.185,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "b3a6e6f2eeb386ae5759": [
+   {
+    "fecha": "2026-11-29T19:56:36",
+    "intento": 1,
+    "texto": "Tu reporte coincide con un problema conocido:\n\n**Código: P-07**\nLa app se cierra al subir fotos desde la galería en Android 15 con la versión 4.2.1.\n\n**Arreglo:** previsto en la versión **4.2.2**. Mientras tanto, no hay una solución alternativa documentada en los registros, así que te recomiendo actualizar a la 4.2.2 cuando esté disponible.",
+    "llamadas": [],
+    "tokens_entrada": 1129,
+    "tokens_salida": 143,
+    "tokens_razonamiento": 0,
+    "latencia_s": 8.059,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "cdd20cc6f0bbf5366404": [
+   {
+    "fecha": "2026-11-29T19:56:37",
+    "intento": 1,
+    "texto": "¡Hola! Gracias por avisarnos del problema con FotoNube. Ya lo tenemos identificado como un fallo conocido (código P-07) que afecta a la subida de fotos desde la galería en Android 15 con la versión 4.2.1. La corrección llegará en la versión 4.2.2, así que te recomendamos actualizar cuando esté disponible. Por ahora no tenemos una solución alternativa documentada. Disculpa las molestias y gracias por tu paciencia.",
+    "llamadas": [],
+    "tokens_entrada": 275,
+    "tokens_salida": 169,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.171,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "517373f87811c95f659b": [
+   {
+    "fecha": "2026-11-29T19:56:38",
+    "intento": 1,
+    "texto": "rendimiento",
+    "llamadas": [],
+    "tokens_entrada": 119,
+    "tokens_salida": 7,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.487,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "470670d864de0673c5a6": [
+   {
+    "fecha": "2026-11-29T19:57:30",
+    "intento": 1,
+    "texto": "Hola, gracias por avisarnos. Lamentamos la demora que estás viendo al cargar la galería con más de mil fotos. Tomamos nota del reporte en la categoría de rendimiento para que nuestro equipo lo revise. Por ahora no tenemos un problema confirmado asociado a este caso, pero tu aviso nos ayuda a encontrar la causa. Si nos compartes el navegador, el dispositivo y si la lentitud ocurre siempre o solo en algunos álbumes, podremos investigarlo mejor. ¡Gracias por tu paciencia!",
+    "llamadas": [],
+    "tokens_entrada": 108,
+    "tokens_salida": 201,
+    "tokens_razonamiento": 0,
+    "latencia_s": 52.859,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "6fafd75f4d84a8891220": [
+   {
+    "fecha": "2026-11-29T19:57:31",
+    "intento": 1,
+    "texto": "solicitud de función",
+    "llamadas": [],
+    "tokens_entrada": 113,
+    "tokens_salida": 8,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.917,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "f02b439a3d5584ba9078": [
+   {
+    "fecha": "2026-11-29T19:57:33",
+    "intento": 1,
+    "texto": "¡Hola! Gracias por tu sugerencia. Nos parece muy útil poder ordenar los álbumes por nombre, así que la hemos registrado como solicitud de función para tenerla en cuenta en próximas versiones de FotoNube. No tenemos una fecha confirmada todavía, pero te avisaremos si se incorpora. ¡Gracias por ayudarnos a mejorar!",
+    "llamadas": [],
+    "tokens_entrada": 103,
+    "tokens_salida": 138,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.331,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "e435cb0af595c93890c5": [
+   {
+    "fecha": "2026-11-29T19:57:34",
+    "intento": 1,
+    "texto": "cuenta y acceso",
+    "llamadas": [],
+    "tokens_entrada": 108,
+    "tokens_salida": 10,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.916,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "8b19d04979e9ea452330": [
+   {
+    "fecha": "2026-11-29T19:57:35",
+    "intento": 1,
+    "texto": "Hola, gracias por avisarnos del cobro duplicado en tu suscripción de FotoNube. Lamentamos la molestia. Revisaremos tu cuenta para confirmar ambos cargos y, si se trata de un error, iniciaremos la devolución del importe repetido. Si nos compartes la fecha de los cobros y el correo asociado a tu cuenta, podremos agilizar el proceso.",
+    "llamadas": [],
+    "tokens_entrada": 100,
+    "tokens_salida": 141,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.622,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "74e7818f4e0876e5c496": [
+   {
+    "fecha": "2026-11-29T19:57:36",
+    "intento": 1,
+    "texto": "fallo de la app",
+    "llamadas": [],
+    "tokens_entrada": 128,
+    "tokens_salida": 8,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.933,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "cfeb70afe399b62e0cc5": [
+   {
+    "fecha": "2026-11-29T19:57:37",
+    "intento": 1,
+    "texto": "Voy a buscar problemas conocidos relacionados con el cierre al abrir álbumes grandes.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "palabras": "álbum cierra"
+      },
+      "id": "toolu_01VjUFhr7sVKbnc3XRQhLDNo"
+     },
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "palabras": "álbum grande crash"
+      },
+      "id": "toolu_01QK19uSZ5w1Wo7S2NKYtXKp"
+     },
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "palabras": "cierre inesperado 4.2.0"
+      },
+      "id": "toolu_01FmijoTwQaW8zLNtjPndbCc"
+     }
+    ],
+    "tokens_entrada": 524,
+    "tokens_salida": 227,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.226,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "bd08720ec2d702af578f": [
+   {
+    "fecha": "2026-11-29T19:57:38",
+    "intento": 1,
+    "texto": "Tu reporte coincide con el problema conocido **P-11**: la app se cierra al abrir álbumes con más de 500 fotos en la versión 4.2.0.\n\n**Arreglo:** actualiza FotoNube a la versión **4.2.1** (o posterior), donde está corregido.\n\nEl P-07 también aparece en la búsqueda, pero trata de subir fotos desde la galería en Android 15 con la 4.2.1, así que no encaja con tu caso.",
+    "llamadas": [],
+    "tokens_entrada": 1119,
+    "tokens_salida": 160,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.017,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "e5f440728e51e3022496": [
+   {
+    "fecha": "2026-11-29T19:57:40",
+    "intento": 1,
+    "texto": "¡Hola! Gracias por avisarnos del problema.\n\nLo que describes coincide con un fallo conocido (P-11): en la versión 4.2.0, FotoNube puede cerrarse al abrir álbumes con más de 500 fotos, como el tuyo de 800.\n\nLa solución es actualizar la app a la versión 4.2.1 o posterior, donde ya está corregido. Si después de actualizar sigue cerrándose, respóndenos y lo revisamos juntos.\n\n¡Gracias por tu paciencia!",
+    "llamadas": [],
+    "tokens_entrada": 272,
+    "tokens_salida": 180,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.521,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c5a43306bda14a269ab8": [
+   {
+    "fecha": "2026-11-29T19:57:42",
+    "intento": 1,
+    "texto": "¡Hola! Gracias por avisarnos del problema. Sentimos las molestias que te ha causado.\n\nYa lo tenemos identificado: el cierre al subir fotos desde la galería es un fallo conocido (P-07) que afecta a la versión 4.2.1. La solución está prevista en la versión 4.2.2. Mientras tanto, te recomendamos seguir atentamente las actualizaciones de la app para instalarla en cuanto esté disponible.\n\nGracias por tu paciencia y por ayudarnos a mejorar FotoNube.\n\nUn saludo,\nEl equipo de FotoNube",
+    "llamadas": [],
+    "tokens_entrada": 173,
+    "tokens_salida": 209,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.641,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "3ae9e591a6825ffd96e1": [
+   {
+    "fecha": "2026-11-29T19:57:43",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "palabras": "se cierra subir foto galería Android 15 Pixel 8"
+      },
+      "id": "toolu_013XLoGrkuAkc6PTAfjzNkqW"
+     }
+    ],
+    "tokens_entrada": 549,
+    "tokens_salida": 78,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.169,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "91d2631de6277ac6404b": [
+   {
+    "fecha": "2026-11-29T19:57:44",
+    "intento": 1,
+    "texto": "The search tool didn't respond, so I'll retry.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "palabras": "se cierra subir foto galería Android 15 Pixel 8"
+      },
+      "id": "toolu_013dGdvR8VYv5MFBadnTCytd"
+     }
+    ],
+    "tokens_entrada": 651,
+    "tokens_salida": 96,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.133,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "5ab6df9b2423fdbeb583": [
+   {
+    "fecha": "2026-11-29T19:57:45",
+    "intento": 1,
+    "texto": "The search tool is still not responding. I'll try once more with simpler keywords.",
+    "llamadas": [
+     {
+      "name": "buscar_problemas_conocidos",
+      "args": {
+       "palabras": "cierre inesperado galería"
+      },
+      "id": "toolu_011gPGjcYiKhQ4UHYgqiGBu9"
+     }
+    ],
+    "tokens_entrada": 771,
+    "tokens_salida": 91,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.15,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ]
+ }
+}

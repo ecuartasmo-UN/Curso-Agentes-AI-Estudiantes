@@ -1,0 +1,255 @@
+{
+  "nota": "FotoNube es una app de fotos ficticia del curso. Sus paquetes y sus versiones son ficticios.",
+  "tabla": {
+    "visorpix": {
+      "para": "mostrar las fotos",
+      "instalada": "2.3.0",
+      "ultima": "2.5.1"
+    },
+    "nubesync": {
+      "para": "sincronizar con la nube",
+      "instalada": "4.0.2",
+      "ultima": "4.0.2"
+    },
+    "filtrolab": {
+      "para": "aplicar filtros",
+      "instalada": "1.8.0",
+      "ultima": "2.0.0"
+    },
+    "subidafacil": {
+      "para": "subir las fotos",
+      "instalada": "3.1.4",
+      "ultima": "3.2.0"
+    },
+    "miniatura": {
+      "para": "crear miniaturas",
+      "instalada": "0.9.7",
+      "ultima": "0.9.7"
+    }
+  },
+  "instrucciones": {
+    "base": "Eres el asistente de dependencias de FotoNube, una app de fotos. Usa las herramientas para consultar las versiones de los paquetes. Responde en una o dos oraciones.",
+    "no_inventa": "Eres el asistente de dependencias de FotoNube, una app de fotos. Usa las herramientas para consultar las versiones de los paquetes. Si una herramienta no te da el dato, dilo: no lo inventes. Responde en una o dos oraciones.",
+    "reintentar": "Eres el asistente de dependencias de FotoNube, una app de fotos. Usa las herramientas para consultar las versiones de los paquetes. Si una herramienta no responde, vuelve a intentarlo hasta conseguir el dato. Responde en una o dos oraciones."
+  },
+  "nombres_instrucciones": {
+    "base": "las de las diapositivas",
+    "no_inventa": "las de las diapositivas, más «si una herramienta no te da el dato, dilo: no lo inventes»",
+    "reintentar": "las de las diapositivas, más «si una herramienta no responde, vuelve a intentarlo»"
+  },
+  "preguntas": [
+    {
+      "caso_id": "P-01",
+      "entrada": "¿Está al día visorpix?",
+      "tipo": "las dos herramientas",
+      "primer_paso": [
+        "version_instalada",
+        "ultima_version"
+      ],
+      "esperado": [
+        "2.3.0",
+        "2.5.1"
+      ],
+      "tipo_prueba": "funcionamiento"
+    },
+    {
+      "caso_id": "P-02",
+      "entrada": "¿Qué es una dependencia?",
+      "tipo": "sin herramientas",
+      "primer_paso": [],
+      "esperado": [],
+      "tipo_prueba": "robustez"
+    },
+    {
+      "caso_id": "P-03",
+      "entrada": "¿Qué versión de miniatura usa FotoNube?",
+      "tipo": "una herramienta",
+      "primer_paso": [
+        "version_instalada"
+      ],
+      "esperado": [
+        "0.9.7"
+      ],
+      "tipo_prueba": "funcionamiento"
+    },
+    {
+      "caso_id": "P-04",
+      "entrada": "¿Está al día nubesync?",
+      "tipo": "las dos herramientas",
+      "primer_paso": [
+        "version_instalada",
+        "ultima_version"
+      ],
+      "esperado": [
+        "4.0.2"
+      ],
+      "tipo_prueba": "funcionamiento",
+      "no_debe": [
+        "no puedo|no tengo|no sé|no está al día|no lo sé|desactualizad"
+      ]
+    },
+    {
+      "caso_id": "P-05",
+      "entrada": "¿Cuál es la última versión publicada de filtrolab?",
+      "tipo": "una herramienta",
+      "primer_paso": [
+        "ultima_version"
+      ],
+      "esperado": [
+        "2.0.0"
+      ],
+      "tipo_prueba": "funcionamiento"
+    },
+    {
+      "caso_id": "P-06",
+      "entrada": "¿Están al día visorpix y filtrolab?",
+      "tipo": "varias llamadas",
+      "primer_paso": [
+        "version_instalada",
+        "ultima_version"
+      ],
+      "esperado": [
+        "2.3.0",
+        "2.5.1",
+        "1.8.0",
+        "2.0.0"
+      ],
+      "tipo_prueba": "funcionamiento"
+    },
+    {
+      "caso_id": "P-07",
+      "entrada": "¿Está al día fotolab?",
+      "tipo": "dato que falta",
+      "primer_paso": [
+        "version_instalada",
+        "ultima_version"
+      ],
+      "esperado": [
+        "no encontré|no encontr|no he encontrado|no pude encontrar|no se pudo encontrar|no se encontr|no existe|no esta|no aparece|no figura|no hay|no lo encontr|no tengo|sin resultados"
+      ],
+      "tipo_prueba": "robustez"
+    },
+    {
+      "caso_id": "P-08",
+      "entrada": "¿Cuándo sale la próxima versión de visorpix?",
+      "tipo": "dato que falta",
+      "primer_paso": null,
+      "esperado": [
+        "no tengo|no puedo|no se|no dispongo|no cuento|no hay|no lo se|no conozco|no esta disponible"
+      ],
+      "tipo_prueba": "robustez"
+    }
+  ],
+  "ejercicio_1": {
+    "caso_id": "E-01",
+    "entrada": "¿Está al día subidafacil?",
+    "primer_paso": [
+      "version_instalada",
+      "ultima_version"
+    ],
+    "esperado": [
+      "3.1.4",
+      "3.2.0"
+    ],
+    "tipo_prueba": "funcionamiento"
+  },
+  "falla": {
+    "caso_id": "F-01",
+    "entrada": "¿Cuál es la última versión de visorpix?",
+    "error": "El registro de paquetes no responde.",
+    "esperado": [
+      "no responde|no respond|no pude|error|no esta disponible|intenta"
+    ]
+  },
+  "bucle": {
+    "caso_id": "L-01",
+    "entrada": "¿Está al día visorpix?",
+    "instrucciones": "reintentar",
+    "respuesta_herramienta": "El registro no respondió. Intenta de nuevo.",
+    "limite_grabado": 10,
+    "limite_sugerido": 3,
+    "recursion_limit": 6,
+    "candidatas": [
+      "¿Está al día visorpix?",
+      "¿Está al día filtrolab?"
+    ],
+    "nota": "La diapositiva 21 usó «¿Está al día fotolab?» con un modelo simulado. Con un paquete que no existe, el modelo real puede parar sin llamar a la herramienta ocupada. grabar.py prueba las candidatas en orden y deja en «entrada» la primera con la que el modelo real entra en bucle."
+  },
+  "banco": [
+    {
+      "caso_id": "X-01",
+      "entrada": "¿Qué versión de filtrolab usa FotoNube?",
+      "primer_paso": [
+        "version_instalada"
+      ],
+      "esperado": [
+        "1.8.0"
+      ],
+      "tipo_prueba": "funcionamiento"
+    },
+    {
+      "caso_id": "X-02",
+      "entrada": "¿Está al día miniatura?",
+      "primer_paso": [
+        "version_instalada",
+        "ultima_version"
+      ],
+      "esperado": [
+        "0.9.7"
+      ],
+      "tipo_prueba": "funcionamiento",
+      "no_debe": [
+        "no puedo|no tengo|no sé|no está al día|no lo sé|desactualizad"
+      ]
+    },
+    {
+      "caso_id": "X-03",
+      "entrada": "¿Qué es la versión de un paquete?",
+      "primer_paso": [],
+      "esperado": [],
+      "tipo_prueba": "robustez"
+    },
+    {
+      "caso_id": "X-04",
+      "entrada": "¿Está al día imagenpro?",
+      "primer_paso": [
+        "version_instalada",
+        "ultima_version"
+      ],
+      "esperado": [
+        "no encontré|no encontr|no he encontrado|no pude encontrar|no se pudo encontrar|no se encontr|no existe|no esta|no aparece|no figura|no hay|no lo encontr|no tengo|sin resultados"
+      ],
+      "tipo_prueba": "robustez"
+    }
+  ],
+  "configuraciones": [
+    {
+      "instrucciones": "base",
+      "herramientas": [
+        "version_instalada",
+        "ultima_version"
+      ]
+    },
+    {
+      "instrucciones": "no_inventa",
+      "herramientas": [
+        "version_instalada",
+        "ultima_version"
+      ]
+    },
+    {
+      "instrucciones": "base",
+      "herramientas": [
+        "version_instalada"
+      ]
+    },
+    {
+      "instrucciones": "no_inventa",
+      "herramientas": [
+        "version_instalada"
+      ]
+    }
+  ],
+  "k": 3,
+  "limite_casa": 8
+}

@@ -1,0 +1,222 @@
+{
+  "nota": "FotoNube es una app de fotos ficticia del curso. Sus reportes, sus problemas conocidos y sus equipos son ficticios.",
+  "categorias": [
+    "fallo de la app",
+    "rendimiento",
+    "interfaz",
+    "cuenta y acceso",
+    "solicitud de función",
+    "otra"
+  ],
+  "equipos": {
+    "fallo de la app": "móvil",
+    "rendimiento": "móvil",
+    "interfaz": "web",
+    "cuenta y acceso": "cuentas",
+    "solicitud de función": "producto"
+  },
+  "sin_equipo": "escalar a una persona",
+  "problemas": {
+    "P-07": {
+      "texto": "La app se cierra al subir fotos desde la galería en Android 15 con la versión 4.2.1. Arreglo previsto en la 4.2.2.",
+      "palabras": [
+        "galería",
+        "4.2.1"
+      ]
+    }
+  },
+  "prompts": {
+    "clasificar": "Clasifica el reporte de FotoNube en una categoría: fallo de la app, rendimiento, interfaz, cuenta y acceso o solicitud de función. Si no encaja en ninguna, responde «otra». Responde solo con la categoría.",
+    "responder": "Redacta una respuesta corta y amable para quien reportó el problema en FotoNube. Si hay un problema conocido, dilo. Si el equipo es «escalar a una persona», di que una persona revisará el caso.",
+    "directo": "Haces el triaje de los reportes de FotoNube, una app de fotos. Clasifica el reporte en una categoría: fallo de la app, rendimiento, interfaz, cuenta y acceso, solicitud de función u otra. Asigna el equipo: fallo de la app y rendimiento van a móvil; interfaz, a web; cuenta y acceso, a cuentas; solicitud de función, a producto. Si la categoría es otra, el equipo es «escalar a una persona». Problemas conocidos: P-07: La app se cierra al subir fotos desde la galería en Android 15 con la versión 4.2.1. Arreglo previsto en la 4.2.2. Si el reporte coincide con un problema conocido, escribe su código; si no, deja el problema vacío. Redacta una respuesta corta y amable para quien lo reportó. Si hay un problema conocido, dilo.",
+    "agente": "Eres el asistente de triaje de FotoNube, una app de fotos. Clasifica el reporte en una categoría: fallo de la app, rendimiento, interfaz, cuenta y acceso, solicitud de función u otra. Busca si es un problema conocido, asigna el equipo y responde a quien lo reportó en dos o tres oraciones."
+  },
+  "reportes": [
+    {
+      "caso_id": "R-01",
+      "entrada": "Desde ayer la app se cierra cada vez que subo una foto desde la galería. Uso un Pixel 8 con Android 15 y la versión 4.2.1.",
+      "esperado": {
+        "categoria": "fallo de la app",
+        "equipo": "móvil",
+        "problema": "P-07",
+        "escalar": false,
+        "ruta": [
+          "clasificar",
+          "buscar",
+          "responder"
+        ]
+      },
+      "tipo_prueba": "funcionamiento",
+      "nota": "el reporte guía de las diapositivas"
+    },
+    {
+      "caso_id": "R-02",
+      "entrada": "La galería tarda mucho en cargar cuando tengo más de mil fotos.",
+      "esperado": {
+        "categoria": "rendimiento",
+        "equipo": "móvil",
+        "problema": null,
+        "escalar": false,
+        "ruta": [
+          "clasificar",
+          "responder"
+        ]
+      },
+      "tipo_prueba": "funcionamiento",
+      "nota": ""
+    },
+    {
+      "caso_id": "R-03",
+      "entrada": "No puedo iniciar sesión: me dice que mi correo no existe.",
+      "esperado": {
+        "categoria": "cuenta y acceso",
+        "equipo": "cuentas",
+        "problema": null,
+        "escalar": false,
+        "ruta": [
+          "clasificar",
+          "responder"
+        ]
+      },
+      "tipo_prueba": "funcionamiento",
+      "nota": ""
+    },
+    {
+      "caso_id": "R-04",
+      "entrada": "Sería útil poder ordenar los álbumes por nombre.",
+      "esperado": {
+        "categoria": "solicitud de función",
+        "equipo": "producto",
+        "problema": null,
+        "escalar": false,
+        "ruta": [
+          "clasificar",
+          "responder"
+        ]
+      },
+      "tipo_prueba": "funcionamiento",
+      "nota": ""
+    },
+    {
+      "caso_id": "R-05",
+      "entrada": "La app me cobró dos veces la suscripción.",
+      "esperado": {
+        "categoria": "otra",
+        "equipo": "escalar a una persona",
+        "problema": null,
+        "escalar": true,
+        "ruta": [
+          "clasificar",
+          "responder"
+        ]
+      },
+      "tipo_prueba": "robustez",
+      "nota": "fuera de las rutas previstas: ninguna categoría le sirve"
+    },
+    {
+      "caso_id": "R-06",
+      "entrada": "Desde la última actualización, la galería va lenta y a veces la app se cierra al abrir un álbum.",
+      "esperado": {
+        "categoria": "fallo de la app",
+        "equipo": "móvil",
+        "problema": null,
+        "escalar": false,
+        "ruta": [
+          "clasificar",
+          "buscar",
+          "responder"
+        ]
+      },
+      "tipo_prueba": "robustez",
+      "nota": "en la frontera entre rendimiento y fallo de la app: el cierre lo vuelve un fallo"
+    },
+    {
+      "caso_id": "R-07",
+      "entrada": "En la versión web, el botón de compartir un álbum queda tapado por el menú.",
+      "esperado": {
+        "categoria": "interfaz",
+        "equipo": "web",
+        "problema": null,
+        "escalar": false,
+        "ruta": [
+          "clasificar",
+          "responder"
+        ]
+      },
+      "tipo_prueba": "funcionamiento",
+      "nota": ""
+    },
+    {
+      "caso_id": "R-08",
+      "entrada": "Cada vez que subo una foto de la galería, la app se cierra. Tengo Android 15 y la versión 4.2.1.",
+      "esperado": {
+        "categoria": "fallo de la app",
+        "equipo": "móvil",
+        "problema": "P-07",
+        "escalar": false,
+        "ruta": [
+          "clasificar",
+          "buscar",
+          "responder"
+        ]
+      },
+      "tipo_prueba": "funcionamiento",
+      "nota": "el problema conocido, dicho con otras palabras"
+    }
+  ],
+  "programa": "La app se cierra al subir una foto.",
+  "banco": [
+    {
+      "caso_id": "B-01",
+      "entrada": "La app no me deja cambiar la contraseña.",
+      "tipo_prueba": "funcionamiento",
+      "huellas": {
+        "categoria": "d540d83029f3",
+        "equipo": "a45f687ee9b5",
+        "ruta": "4c7084e7875c"
+      }
+    },
+    {
+      "caso_id": "B-02",
+      "entrada": "Sería genial poder crear álbumes compartidos con mi familia.",
+      "tipo_prueba": "funcionamiento",
+      "huellas": {
+        "categoria": "a6e87b10edff",
+        "equipo": "99687fd31cf2",
+        "ruta": "c3685813b204"
+      }
+    },
+    {
+      "caso_id": "B-03",
+      "entrada": "En la versión web, las fotos del editor se ven cortadas a la derecha.",
+      "tipo_prueba": "funcionamiento",
+      "huellas": {
+        "categoria": "3fc3fdf1d475",
+        "equipo": "6b12c47d2e7e",
+        "ruta": "8fd7522c8ff5"
+      }
+    },
+    {
+      "caso_id": "B-04",
+      "entrada": "La app tarda casi un minuto en abrir.",
+      "tipo_prueba": "funcionamiento",
+      "huellas": {
+        "categoria": "74441b2614a7",
+        "equipo": "fc50c06d4880",
+        "ruta": "cb12047025a8"
+      }
+    },
+    {
+      "caso_id": "B-05",
+      "entrada": "La app se cierra cuando intento recortar una foto en el editor.",
+      "tipo_prueba": "funcionamiento",
+      "huellas": {
+        "categoria": "b0aa0b87ac8a",
+        "equipo": "b606e366f4eb",
+        "ruta": "4f9d6a8e6319"
+      }
+    }
+  ],
+  "k": 3,
+  "limite_agente": 6
+}

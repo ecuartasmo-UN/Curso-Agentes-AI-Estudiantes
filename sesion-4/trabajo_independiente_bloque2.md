@@ -24,7 +24,7 @@ Después del bloque 4.2 tienes tres trabajos: el Laboratorio 4B, la capa 3 compl
 **Enunciado.** Partan de la anatomía y de las trazas esperadas de la parte 1.
 - **Decidan** qué partes del proyecto son flujo y cuáles agente, con su razón. Usen el árbol de decisión y los tres criterios del bloque 4.2.
 - **Dibujen el grafo** final, a mano o con Mermaid. Marquen las aristas condicionales.
-- **Construyan su esqueleto** en LangGraph con la plantilla del curso para la capa 3, que se publica con los laboratorios. Las herramientas pueden ser simuladas: se construyen en la capa 4.
+- **Construyan su esqueleto** en LangGraph con la [plantilla del curso para la capa 3](labs/plantilla_capa3.zip), que se publica con los laboratorios. Las herramientas pueden ser simuladas: se construyen en la capa 4.
 - **Corran las pruebas** de la capa:
   - cada nodo, con entradas fijas;
   - la ruta esperada en sus casos;

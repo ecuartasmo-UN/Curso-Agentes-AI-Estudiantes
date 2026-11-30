@@ -1,0 +1,53 @@
+{
+  "nota": "El ejemplo es el triaje de FotoNube, una app de fotos ficticia. Cambia estos datos por los de tu proyecto: sintéticos o anonimizados, sin datos personales.",
+  "categorias": [
+    "fallo de la app",
+    "rendimiento",
+    "interfaz",
+    "cuenta y acceso",
+    "solicitud de función",
+    "otra"
+  ],
+  "equipos": {
+    "fallo de la app": "móvil",
+    "rendimiento": "móvil",
+    "interfaz": "web",
+    "cuenta y acceso": "cuentas",
+    "solicitud de función": "producto"
+  },
+  "problemas": [
+    {
+      "codigo": "P-07",
+      "texto": "La app se cierra al subir fotos desde la galería en Android 15 con la versión 4.2.1. Arreglo previsto en la 4.2.2.",
+      "palabras": [
+        "galería",
+        "android 15",
+        "4.2.1",
+        "subir"
+      ]
+    },
+    {
+      "codigo": "P-11",
+      "texto": "La app se cierra al abrir álbumes con más de 500 fotos en la versión 4.2.0. Arreglo en la 4.2.1.",
+      "palabras": [
+        "álbum",
+        "cierra",
+        "4.2.0"
+      ]
+    },
+    {
+      "codigo": "P-12",
+      "texto": "Las miniaturas no cargan en iOS 19 con la versión 4.1.8. Arreglo en la 4.2.0.",
+      "palabras": [
+        "miniaturas",
+        "ios 19"
+      ]
+    }
+  ],
+  "prompts": {
+    "clasificar": "Clasifica el reporte de FotoNube en una categoría: fallo de la app, rendimiento, interfaz, cuenta y acceso o solicitud de función. Si no encaja en ninguna, responde «otra». Responde solo con la categoría.",
+    "investigar": "Investigas fallos de FotoNube, una app de fotos. Usa la herramienta para buscar si el reporte coincide con un problema conocido. Prueba con dos o tres palabras clave. Responde con el código del problema y su arreglo, o con «ninguno».",
+    "investigar_reintentar": "Investigas fallos de FotoNube, una app de fotos. Usa la herramienta para buscar si el reporte coincide con un problema conocido. Si el buscador no responde, vuelve a intentarlo. Responde con el código del problema y su arreglo, o con «ninguno».",
+    "responder": "Redacta una respuesta corta y amable para quien reportó el problema en FotoNube. Si hay un problema conocido, dilo."
+  }
+}

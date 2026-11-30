@@ -11,7 +11,7 @@ Aquí están las presentaciones, los documentos y los laboratorios de cada sesi�
 | [`sesion-1/`](sesion-1/) | Apertura del curso y del proyecto | Dos charlas, las diapositivas del trabajo en grupos, la ficha inicial, la guía del proyecto y el trabajo independiente |
 | [`sesion-2/`](sesion-2/) | Introducción a los modelos de lenguaje | Las presentaciones de los bloques 2.1 y 2.2, la ficha del agente, el trabajo independiente de cada bloque y los laboratorios 2A y 2B |
 | [`sesion-3/`](sesion-3/) | Prompting y uso de APIs | Las presentaciones de los bloques 3.1 y 3.2, la ficha, el trabajo independiente y los laboratorios 3A y 3B |
-| [`sesion-4/`](sesion-4/) | De los LLMs a los agentes | Las presentaciones de los bloques 4.1 y 4.2, la ficha, el trabajo independiente y los programas. Los laboratorios 4A y 4B se publican con sus notebooks |
+| [`sesion-4/`](sesion-4/) | De los LLMs a los agentes | Las presentaciones de los bloques 4.1 y 4.2, la ficha, el trabajo independiente, los programas, los laboratorios 4A y 4B y la plantilla de la capa 3 |
 
 ## Cómo ver las presentaciones
 
@@ -75,7 +75,13 @@ Cada laboratorio es una carpeta con un notebook de Jupyter. Su `LEEME.md` explic
 - [Trabajo independiente del bloque 4.1](sesion-4/trabajo_independiente_bloque1.md): el Laboratorio 4A, la capa 3 parte 1 y la lectura del bloque 4.2.
 - [Trabajo independiente del bloque 4.2](sesion-4/trabajo_independiente_bloque2.md): el Laboratorio 4B, la capa 3 completa y la lectura del bloque 5.1.
 
-Los laboratorios 4A y 4B y la plantilla del curso para la capa 3 se publican con sus notebooks.
+## Laboratorios de la sesión 4
+
+Cada laboratorio es una carpeta con un notebook de Jupyter. Su `LEEME.md` explica cómo abrirlo en VS Code y qué se entrega.
+
+- [Laboratorio 4A: la traza de un agente](sesion-4/labs/lab_4A_la_traza_de_un_agente/): el asistente de dependencias de FotoNube, creado con `create_agent`, y su traza paso a paso.
+- [Laboratorio 4B: ¿LLM, flujo o agente?](sesion-4/labs/lab_4B_llm_flujo_o_agente/): el triaje de los reportes de FotoNube de tres formas, comparadas en la tabla común.
+- [Plantilla del curso para la capa 3](sesion-4/labs/plantilla_capa3/): el esqueleto de un grafo en LangGraph, con el triaje del 4B como ejemplo y sus pruebas. No se califica: se califica la capa 3 que construyes con ella.
 
 Para trabajar un laboratorio en tu computador, descarga el repositorio completo (**Code** → **Download ZIP**) y abre la carpeta del laboratorio en VS Code.
 
