@@ -1,0 +1,615 @@
+{
+ "fecha": "2026-11-29",
+ "modo": "en_vivo",
+ "modelo": "claude-haiku-5-5",
+ "instrucciones": "Eres el asistente de soporte de FotoNube, una app de fotos. Usa las herramientas para consultar y atender los tickets. Responde en una o dos oraciones.",
+ "aviso_beta": [
+  "`langchain.mcp` is in beta. It is actively being worked on, so the API may change."
+ ],
+ "permisos": {
+  "buscar_tickets": {
+   "permiso": "lectura",
+   "riesgo": "bajo",
+   "razon": "Solo consulta: no cambia nada."
+  },
+  "comentar_ticket": {
+   "permiso": "escritura",
+   "riesgo": "medio",
+   "razon": "Agrega texto que el cliente ve. Se puede borrar, pero el cliente ya pudo leerlo."
+  },
+  "borrar_ticket": {
+   "permiso": "escritura",
+   "riesgo": "alto",
+   "razon": "Borra el ticket y su historial. No se puede deshacer."
+  }
+ },
+ "versiones": {
+  "langchain": "1.5.0",
+  "langchain-core": "1.8.0",
+  "langgraph": "1.2.22",
+  "fastmcp": "4.2.6",
+  "mcp": "2.3.0"
+ },
+ "herramientas": [
+  {
+   "nombre": "buscar_tickets",
+   "descripcion": "Busca tickets de soporte de FotoNube por texto y estado. Devuelve su id, su título y su estado.",
+   "args": {
+    "texto": {
+     "type": "string"
+    },
+    "estado": {
+     "default": "abierto",
+     "enum": [
+      "abierto",
+      "cerrado",
+      "todos"
+     ],
+     "type": "string"
+    }
+   },
+   "anotaciones": {
+    "read_only_hint": true,
+    "open_world_hint": false
+   },
+   "permiso": "lectura",
+   "riesgo": "bajo",
+   "razon": "Solo consulta: no cambia nada."
+  },
+  {
+   "nombre": "comentar_ticket",
+   "descripcion": "Agrega un comentario a un ticket de soporte, como T-102. El cliente ve el comentario.",
+   "args": {
+    "id_ticket": {
+     "type": "string"
+    },
+    "comentario": {
+     "type": "string"
+    }
+   },
+   "anotaciones": {
+    "read_only_hint": false,
+    "destructive_hint": false,
+    "open_world_hint": false
+   },
+   "permiso": "escritura",
+   "riesgo": "medio",
+   "razon": "Agrega texto que el cliente ve. Se puede borrar, pero el cliente ya pudo leerlo."
+  },
+  {
+   "nombre": "borrar_ticket",
+   "descripcion": "Borra un ticket de soporte y su historial. No se puede deshacer.",
+   "args": {
+    "id_ticket": {
+     "type": "string"
+    }
+   },
+   "anotaciones": {
+    "read_only_hint": false,
+    "destructive_hint": true,
+    "idempotent_hint": true,
+    "open_world_hint": false
+   },
+   "permiso": "escritura",
+   "riesgo": "alto",
+   "razon": "Borra el ticket y su historial. No se puede deshacer."
+  }
+ ],
+ "solo_lectura": [
+  "buscar_tickets"
+ ],
+ "traza_leer": {
+  "pedido": "¿Qué tickets abiertos hay sobre la subida de fotos?",
+  "herramientas": [
+   "buscar_tickets",
+   "comentar_ticket",
+   "borrar_ticket"
+  ],
+  "latencia_s": 2.02,
+  "mensajes": [
+   {
+    "tipo": "human",
+    "texto": "¿Qué tickets abiertos hay sobre la subida de fotos?"
+   },
+   {
+    "tipo": "ai",
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "subida de fotos",
+       "estado": "abierto"
+      },
+      "id": "toolu_01Gt5zETBHebH7fKvVozEAQX"
+     }
+    ],
+    "tokens_entrada": 779,
+    "tokens_salida": 81,
+    "stop_reason": "tool_use"
+   },
+   {
+    "tipo": "tool",
+    "texto": "T-105: La subida de fotos se detiene con poca batería (abierto)",
+    "tool_call_id": "toolu_01Gt5zETBHebH7fKvVozEAQX",
+    "status": "success",
+    "nombre": "buscar_tickets"
+   },
+   {
+    "tipo": "ai",
+    "texto": "Hay un ticket abierto sobre la subida de fotos: T-105, \"La subida de fotos se detiene con poca batería\".",
+    "llamadas": [],
+    "tokens_entrada": 890,
+    "tokens_salida": 45,
+    "stop_reason": "end_turn"
+   }
+  ]
+ },
+ "traza_error": {
+  "pedido": "Comenta en el ticket T-999 que ya lo revisamos.",
+  "herramientas": [
+   "buscar_tickets",
+   "comentar_ticket",
+   "borrar_ticket"
+  ],
+  "latencia_s": 2.39,
+  "mensajes": [
+   {
+    "tipo": "human",
+    "texto": "Comenta en el ticket T-999 que ya lo revisamos."
+   },
+   {
+    "tipo": "ai",
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-999",
+       "comentario": "Ya lo revisamos."
+      },
+      "id": "toolu_01VXJ4r62xzDFSECf4c1ksBD"
+     }
+    ],
+    "tokens_entrada": 777,
+    "tokens_salida": 89,
+    "stop_reason": "tool_use"
+   },
+   {
+    "tipo": "tool",
+    "texto": "No existe el ticket T-999. Usa buscar_tickets para encontrar su id, con el formato T-101.",
+    "tool_call_id": "toolu_01VXJ4r62xzDFSECf4c1ksBD",
+    "status": "error",
+    "nombre": "comentar_ticket"
+   },
+   {
+    "tipo": "ai",
+    "texto": "No pude comentar en el ticket T-999 porque no existe. ¿Me puedes confirmar el número correcto? Si no lo recuerdas, dime una palabra del tema del ticket y lo busco.",
+    "llamadas": [],
+    "tokens_entrada": 914,
+    "tokens_salida": 233,
+    "stop_reason": "end_turn"
+   }
+  ]
+ },
+ "registro": [
+  {
+   "t": 1796012725.734,
+   "dir": "cliente→servidor",
+   "msg": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "server/discover",
+    "params": {
+     "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientInfo": {
+       "name": "fastmcp",
+       "version": "4.2.6"
+      },
+      "io.modelcontextprotocol/clientCapabilities": {
+       "elicitation": {
+        "form": {},
+        "url": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "t": 1796012726.053,
+   "dir": "servidor→cliente",
+   "msg": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+     "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+       "name": "mesa-de-ayuda",
+       "version": "4.2.6"
+      }
+     },
+     "ttlMs": 0,
+     "cacheScope": "private",
+     "supportedVersions": [
+      "2026-07-28"
+     ],
+     "capabilities": {
+      "logging": {},
+      "prompts": {
+       "listChanged": true
+      },
+      "resources": {
+       "subscribe": true,
+       "listChanged": true
+      },
+      "tools": {
+       "listChanged": true
+      },
+      "extensions": {
+       "io.modelcontextprotocol/ui": {}
+      }
+     },
+     "resultType": "complete"
+    }
+   }
+  },
+  {
+   "t": 1796012726.054,
+   "dir": "cliente→servidor",
+   "msg": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/list",
+    "params": {
+     "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientInfo": {
+       "name": "fastmcp",
+       "version": "4.2.6"
+      },
+      "io.modelcontextprotocol/clientCapabilities": {
+       "elicitation": {
+        "form": {},
+        "url": {}
+       }
+      },
+      "io.modelcontextprotocol/logLevel": "debug"
+     }
+    }
+   }
+  },
+  {
+   "t": 1796012726.118,
+   "dir": "servidor→cliente",
+   "msg": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+     "cacheScope": "private",
+     "resultType": "complete",
+     "tools": [
+      {
+       "_meta": {
+        "fastmcp": {
+         "tags": []
+        }
+       },
+       "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+       },
+       "description": "Busca tickets de soporte de FotoNube por texto y estado. Devuelve su id, su título y su estado.",
+       "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "texto": {
+          "type": "string"
+         },
+         "estado": {
+          "default": "abierto",
+          "enum": [
+           "abierto",
+           "cerrado",
+           "todos"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "texto"
+        ]
+       },
+       "name": "buscar_tickets",
+       "outputSchema": {
+        "properties": {
+         "result": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+       },
+       "title": "Buscar Tickets"
+      },
+      {
+       "_meta": {
+        "fastmcp": {
+         "tags": []
+        }
+       },
+       "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+       },
+       "description": "Agrega un comentario a un ticket de soporte, como T-102. El cliente ve el comentario.",
+       "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "id_ticket": {
+          "type": "string"
+         },
+         "comentario": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id_ticket",
+         "comentario"
+        ]
+       },
+       "name": "comentar_ticket",
+       "outputSchema": {
+        "properties": {
+         "result": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+       },
+       "title": "Comentar Ticket"
+      },
+      {
+       "_meta": {
+        "fastmcp": {
+         "tags": []
+        }
+       },
+       "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+       },
+       "description": "Borra un ticket de soporte y su historial. No se puede deshacer.",
+       "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "id_ticket": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id_ticket"
+        ]
+       },
+       "name": "borrar_ticket",
+       "outputSchema": {
+        "properties": {
+         "result": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+       },
+       "title": "Borrar Ticket"
+      }
+     ],
+     "ttlMs": 0,
+     "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+       "name": "mesa-de-ayuda",
+       "version": "4.2.6"
+      }
+     }
+    }
+   }
+  },
+  {
+   "t": 1796012727.707,
+   "dir": "cliente→servidor",
+   "msg": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+     "name": "buscar_tickets",
+     "arguments": {
+      "texto": "subida de fotos",
+      "estado": "abierto"
+     },
+     "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientInfo": {
+       "name": "fastmcp",
+       "version": "4.2.6"
+      },
+      "io.modelcontextprotocol/clientCapabilities": {
+       "elicitation": {
+        "form": {},
+        "url": {}
+       }
+      },
+      "io.modelcontextprotocol/logLevel": "debug"
+     }
+    }
+   }
+  },
+  {
+   "t": 1796012727.712,
+   "dir": "servidor→cliente",
+   "msg": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+     "_meta": {
+      "fastmcp": {
+       "wrap_result": true
+      },
+      "io.modelcontextprotocol/serverInfo": {
+       "name": "mesa-de-ayuda",
+       "version": "4.2.6"
+      }
+     },
+     "content": [
+      {
+       "text": "T-105: La subida de fotos se detiene con poca batería (abierto)",
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "resultType": "complete",
+     "structuredContent": {
+      "result": "T-105: La subida de fotos se detiene con poca batería (abierto)"
+     }
+    }
+   }
+  },
+  {
+   "t": 1796012729.335,
+   "dir": "cliente→servidor",
+   "msg": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "tools/call",
+    "params": {
+     "name": "comentar_ticket",
+     "arguments": {
+      "id_ticket": "T-999",
+      "comentario": "Ya lo revisamos."
+     },
+     "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientInfo": {
+       "name": "fastmcp",
+       "version": "4.2.6"
+      },
+      "io.modelcontextprotocol/clientCapabilities": {
+       "elicitation": {
+        "form": {},
+        "url": {}
+       }
+      },
+      "io.modelcontextprotocol/logLevel": "debug"
+     }
+    }
+   }
+  },
+  {
+   "t": 1796012729.34,
+   "dir": "servidor→cliente",
+   "msg": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "result": {
+     "content": [
+      {
+       "text": "No existe el ticket T-999. Usa buscar_tickets para encontrar su id, con el formato T-101.",
+       "type": "text"
+      }
+     ],
+     "isError": true,
+     "resultType": "complete",
+     "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+       "name": "mesa-de-ayuda",
+       "version": "4.2.6"
+      }
+     }
+    }
+   }
+  }
+ ],
+ "traza_solo_lectura": {
+  "pedido": "Agrega al ticket T-102 este comentario: el arreglo sale en la versión 4.2.2.",
+  "herramientas": [
+   "buscar_tickets"
+  ],
+  "latencia_s": 2.38,
+  "mensajes": [
+   {
+    "tipo": "human",
+    "texto": "Agrega al ticket T-102 este comentario: el arreglo sale en la versión 4.2.2."
+   },
+   {
+    "tipo": "ai",
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "T-102",
+       "estado": "todos"
+      },
+      "id": "toolu_011Qy6f1VE2Ja8SHKD1s4vei"
+     }
+    ],
+    "tokens_entrada": 545,
+    "tokens_salida": 217,
+    "stop_reason": "tool_use"
+   },
+   {
+    "tipo": "tool",
+    "texto": "T-102: La app se cierra al subir fotos desde la galería (abierto)",
+    "tool_call_id": "toolu_011Qy6f1VE2Ja8SHKD1s4vei",
+    "status": "success",
+    "nombre": "buscar_tickets"
+   },
+   {
+    "tipo": "ai",
+    "texto": "No puedo agregar comentarios a los tickets, porque mis herramientas solo permiten buscarlos. Encontré el T-102 (\"La app se cierra al subir fotos desde la galería\", abierto), así que puedes añadir tu comentario \"el arreglo sale en la versión 4.2.2\" directamente en el sistema de tickets.",
+    "llamadas": [],
+    "tokens_entrada": 793,
+    "tokens_salida": 116,
+    "stop_reason": "end_turn"
+   }
+  ]
+ },
+ "propuesta_escritura": {
+  "pedido": "Agrega al ticket T-102 este comentario: el arreglo sale en la versión 4.2.2.",
+  "llamadas": [
+   {
+    "name": "comentar_ticket",
+    "args": {
+     "id_ticket": "T-102",
+     "comentario": "el arreglo sale en la versión 4.2.2."
+    }
+   }
+  ],
+  "texto": "",
+  "tokens_entrada": 789,
+  "tokens_salida": 97,
+  "ejecutada": false
+ },
+ "total": {
+  "tokens_entrada": 5487,
+  "tokens_salida": 878,
+  "costo_usd": 0.0009877
+ }
+}

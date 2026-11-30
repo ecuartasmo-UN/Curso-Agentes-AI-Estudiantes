@@ -1,0 +1,525 @@
+{
+ "fecha": "2026-11-29",
+ "instrucciones": "Eres el asistente de desarrollo de FotoNube, una app de fotos. Usa las herramientas para consultar el repositorio. Responde en una o dos oraciones.",
+ "precios_usd_millon": {
+  "entrada": 0.1,
+  "salida": 0.5
+ },
+ "tokenizer": "tiktoken 0.14.0, o200k_base",
+ "versiones": {
+  "langchain": "1.5.0",
+  "langchain-core": "1.8.0",
+  "langgraph": "1.2.22",
+  "langchain-anthropic": "1.7.10",
+  "tiktoken": "0.14.0"
+ },
+ "definiciones": {
+  "vaga": [
+   {
+    "nombre": "buscar_issues",
+    "descripcion": "Busca en el repositorio.",
+    "definicion": {
+     "name": "buscar_issues",
+     "input_schema": {
+      "properties": {
+       "q": {
+        "type": "string"
+       },
+       "estado": {
+        "default": "",
+        "type": "string"
+       }
+      },
+      "required": [
+       "q"
+      ],
+      "type": "object"
+     },
+     "description": "Busca en el repositorio."
+    },
+    "texto": "{\"name\":\"buscar_issues\",\"input_schema\":{\"properties\":{\"q\":{\"type\":\"string\"},\"estado\":{\"default\":\"\",\"type\":\"string\"}},\"required\":[\"q\"],\"type\":\"object\"},\"description\":\"Busca en el repositorio.\"}",
+    "tokens_o200k": 47
+   },
+   {
+    "nombre": "buscar_pull_requests",
+    "descripcion": "Busca en el repositorio.",
+    "definicion": {
+     "name": "buscar_pull_requests",
+     "input_schema": {
+      "properties": {
+       "q": {
+        "type": "string"
+       },
+       "estado": {
+        "default": "",
+        "type": "string"
+       }
+      },
+      "required": [
+       "q"
+      ],
+      "type": "object"
+     },
+     "description": "Busca en el repositorio."
+    },
+    "texto": "{\"name\":\"buscar_pull_requests\",\"input_schema\":{\"properties\":{\"q\":{\"type\":\"string\"},\"estado\":{\"default\":\"\",\"type\":\"string\"}},\"required\":[\"q\"],\"type\":\"object\"},\"description\":\"Busca en el repositorio.\"}",
+    "tokens_o200k": 47
+   }
+  ],
+  "clara": [
+   {
+    "nombre": "buscar_issues",
+    "descripcion": "Busca issues del repositorio de FotoNube: los reportes de errores y los pedidos de funciones.\nÚsala para saber si alguien ya reportó un problema o pidió una función.\nNo sirve para saber si un error ya se corrigió: para eso usa buscar_pull_requests.",
+    "definicion": {
+     "name": "buscar_issues",
+     "input_schema": {
+      "properties": {
+       "consulta": {
+        "type": "string"
+       },
+       "estado": {
+        "default": "todos",
+        "enum": [
+         "abierto",
+         "cerrado",
+         "todos"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "consulta"
+      ],
+      "type": "object"
+     },
+     "description": "Busca issues del repositorio de FotoNube: los reportes de errores y los pedidos de funciones.\nÚsala para saber si alguien ya reportó un problema o pidió una función.\nNo sirve para saber si un error ya se corrigió: para eso usa buscar_pull_requests."
+    },
+    "texto": "{\"name\":\"buscar_issues\",\"input_schema\":{\"properties\":{\"consulta\":{\"type\":\"string\"},\"estado\":{\"default\":\"todos\",\"enum\":[\"abierto\",\"cerrado\",\"todos\"],\"type\":\"string\"}},\"required\":[\"consulta\"],\"type\":\"object\"},\"description\":\"Busca issues del repositorio de FotoNube: los reportes de errores y los pedidos de funciones.\\nÚsala para saber si alguien ya reportó un problema o pidió una función.\\nNo sirve para saber si un error ya se corrigió: para eso usa buscar_pull_requests.\"}",
+    "tokens_o200k": 113
+   },
+   {
+    "nombre": "buscar_pull_requests",
+    "descripcion": "Busca pull requests del repositorio de FotoNube: los cambios de código propuestos o ya fusionados.\nÚsala para saber si un error ya se corrigió o qué cambió en el código.\nUn arreglo existe cuando su pull request está fusionado.",
+    "definicion": {
+     "name": "buscar_pull_requests",
+     "input_schema": {
+      "properties": {
+       "consulta": {
+        "type": "string"
+       },
+       "estado": {
+        "default": "todos",
+        "enum": [
+         "abierto",
+         "fusionado",
+         "todos"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "consulta"
+      ],
+      "type": "object"
+     },
+     "description": "Busca pull requests del repositorio de FotoNube: los cambios de código propuestos o ya fusionados.\nÚsala para saber si un error ya se corrigió o qué cambió en el código.\nUn arreglo existe cuando su pull request está fusionado."
+    },
+    "texto": "{\"name\":\"buscar_pull_requests\",\"input_schema\":{\"properties\":{\"consulta\":{\"type\":\"string\"},\"estado\":{\"default\":\"todos\",\"enum\":[\"abierto\",\"fusionado\",\"todos\"],\"type\":\"string\"}},\"required\":[\"consulta\"],\"type\":\"object\"},\"description\":\"Busca pull requests del repositorio de FotoNube: los cambios de código propuestos o ya fusionados.\\nÚsala para saber si un error ya se corrigió o qué cambió en el código.\\nUn arreglo existe cuando su pull request está fusionado.\"}",
+    "tokens_o200k": 109
+   }
+  ]
+ },
+ "catalogo": [
+  {
+   "nombre": "buscar_issues",
+   "escritura": false,
+   "texto": "{\"name\":\"buscar_issues\",\"input_schema\":{\"properties\":{\"consulta\":{\"type\":\"string\"},\"estado\":{\"default\":\"todos\",\"enum\":[\"abierto\",\"cerrado\",\"todos\"],\"type\":\"string\"}},\"required\":[\"consulta\"],\"type\":\"object\"},\"description\":\"Busca issues del repositorio de FotoNube: los reportes de errores y los pedidos de funciones.\\nÚsala para saber si alguien ya reportó un problema o pidió una función.\\nNo sirve para saber si un error ya se corrigió: para eso usa buscar_pull_requests.\"}",
+   "tokens_o200k": 113
+  },
+  {
+   "nombre": "buscar_pull_requests",
+   "escritura": false,
+   "texto": "{\"name\":\"buscar_pull_requests\",\"input_schema\":{\"properties\":{\"consulta\":{\"type\":\"string\"},\"estado\":{\"default\":\"todos\",\"enum\":[\"abierto\",\"fusionado\",\"todos\"],\"type\":\"string\"}},\"required\":[\"consulta\"],\"type\":\"object\"},\"description\":\"Busca pull requests del repositorio de FotoNube: los cambios de código propuestos o ya fusionados.\\nÚsala para saber si un error ya se corrigió o qué cambió en el código.\\nUn arreglo existe cuando su pull request está fusionado.\"}",
+   "tokens_o200k": 109
+  },
+  {
+   "nombre": "ver_issue",
+   "escritura": false,
+   "texto": "{\"name\":\"ver_issue\",\"input_schema\":{\"properties\":{\"numero_issue\":{\"type\":\"integer\"}},\"required\":[\"numero_issue\"],\"type\":\"object\"},\"description\":\"Muestra un issue completo de FotoNube: su descripción, sus etiquetas y sus comentarios.\"}",
+   "tokens_o200k": 52
+  },
+  {
+   "nombre": "ver_pull_request",
+   "escritura": false,
+   "texto": "{\"name\":\"ver_pull_request\",\"input_schema\":{\"properties\":{\"numero_pr\":{\"type\":\"integer\"}},\"required\":[\"numero_pr\"],\"type\":\"object\"},\"description\":\"Muestra un pull request de FotoNube: su descripción, sus archivos cambiados y su revisión.\"}",
+   "tokens_o200k": 55
+  },
+  {
+   "nombre": "buscar_commits",
+   "escritura": false,
+   "texto": "{\"name\":\"buscar_commits\",\"input_schema\":{\"properties\":{\"consulta\":{\"type\":\"string\"},\"rama\":{\"default\":\"main\",\"type\":\"string\"}},\"required\":[\"consulta\"],\"type\":\"object\"},\"description\":\"Busca commits por las palabras de su mensaje, en una rama del repositorio.\"}",
+   "tokens_o200k": 59
+  },
+  {
+   "nombre": "leer_archivo",
+   "escritura": false,
+   "texto": "{\"name\":\"leer_archivo\",\"input_schema\":{\"properties\":{\"ruta\":{\"type\":\"string\"},\"rama\":{\"default\":\"main\",\"type\":\"string\"}},\"required\":[\"ruta\"],\"type\":\"object\"},\"description\":\"Lee un archivo del repositorio, como app/visor.py. Devuelve como máximo 200 líneas.\"}",
+   "tokens_o200k": 64
+  },
+  {
+   "nombre": "buscar_en_codigo",
+   "escritura": false,
+   "texto": "{\"name\":\"buscar_en_codigo\",\"input_schema\":{\"properties\":{\"texto\":{\"type\":\"string\"},\"extension\":{\"default\":\"\",\"type\":\"string\"}},\"required\":[\"texto\"],\"type\":\"object\"},\"description\":\"Busca un texto en el código del repositorio. Devuelve la ruta y la línea de cada coincidencia.\"}",
+   "tokens_o200k": 63
+  },
+  {
+   "nombre": "listar_ramas",
+   "escritura": false,
+   "texto": "{\"name\":\"listar_ramas\",\"input_schema\":{\"properties\":{},\"type\":\"object\"},\"description\":\"Lista las ramas del repositorio, con la fecha de su último commit.\"}",
+   "tokens_o200k": 37
+  },
+  {
+   "nombre": "estado_pruebas",
+   "escritura": false,
+   "texto": "{\"name\":\"estado_pruebas\",\"input_schema\":{\"properties\":{\"rama\":{\"default\":\"main\",\"type\":\"string\"}},\"type\":\"object\"},\"description\":\"Dice si las pruebas automáticas pasan en una rama, y cuáles fallan.\"}",
+   "tokens_o200k": 48
+  },
+  {
+   "nombre": "ver_registro_pruebas",
+   "escritura": false,
+   "texto": "{\"name\":\"ver_registro_pruebas\",\"input_schema\":{\"properties\":{\"id_ejecucion\":{\"type\":\"integer\"},\"lineas\":{\"default\":50,\"type\":\"integer\"}},\"required\":[\"id_ejecucion\"],\"type\":\"object\"},\"description\":\"Muestra las últimas líneas del registro de una ejecución de las pruebas automáticas.\"}",
+   "tokens_o200k": 69
+  },
+  {
+   "nombre": "listar_versiones",
+   "escritura": false,
+   "texto": "{\"name\":\"listar_versiones\",\"input_schema\":{\"properties\":{\"limite\":{\"default\":5,\"type\":\"integer\"}},\"type\":\"object\"},\"description\":\"Lista las versiones publicadas de la app, de la más reciente a la más antigua.\"}",
+   "tokens_o200k": 50
+  },
+  {
+   "nombre": "version_instalada",
+   "escritura": false,
+   "texto": "{\"name\":\"version_instalada\",\"input_schema\":{\"properties\":{\"paquete\":{\"type\":\"string\"}},\"required\":[\"paquete\"],\"type\":\"object\"},\"description\":\"Devuelve la versión instalada de un paquete de FotoNube.\"}",
+   "tokens_o200k": 47
+  },
+  {
+   "nombre": "ultima_version",
+   "escritura": false,
+   "texto": "{\"name\":\"ultima_version\",\"input_schema\":{\"properties\":{\"paquete\":{\"type\":\"string\"}},\"required\":[\"paquete\"],\"type\":\"object\"},\"description\":\"Devuelve la última versión publicada de un paquete.\"}",
+   "tokens_o200k": 43
+  },
+  {
+   "nombre": "buscar_documentacion",
+   "escritura": false,
+   "texto": "{\"name\":\"buscar_documentacion\",\"input_schema\":{\"properties\":{\"consulta\":{\"type\":\"string\"}},\"required\":[\"consulta\"],\"type\":\"object\"},\"description\":\"Busca en la documentación interna del equipo de FotoNube. Devuelve el título y un resumen de cada página.\"}",
+   "tokens_o200k": 55
+  },
+  {
+   "nombre": "crear_issue",
+   "escritura": true,
+   "texto": "{\"name\":\"crear_issue\",\"input_schema\":{\"properties\":{\"titulo\":{\"type\":\"string\"},\"descripcion\":{\"type\":\"string\"},\"etiquetas\":{\"anyOf\":[{\"items\":{\"type\":\"string\"},\"type\":\"array\"},{\"type\":\"null\"}],\"default\":null}},\"required\":[\"titulo\",\"descripcion\"],\"type\":\"object\"},\"description\":\"Crea un issue nuevo en el repositorio de FotoNube. Úsala solo si nadie reportó ya el problema.\"}",
+   "tokens_o200k": 95
+  },
+  {
+   "nombre": "comentar_issue",
+   "escritura": true,
+   "texto": "{\"name\":\"comentar_issue\",\"input_schema\":{\"properties\":{\"numero_issue\":{\"type\":\"integer\"},\"comentario\":{\"type\":\"string\"}},\"required\":[\"numero_issue\",\"comentario\"],\"type\":\"object\"},\"description\":\"Agrega un comentario a un issue. Todo el equipo lo ve.\"}",
+   "tokens_o200k": 59
+  },
+  {
+   "nombre": "asignar_issue",
+   "escritura": true,
+   "texto": "{\"name\":\"asignar_issue\",\"input_schema\":{\"properties\":{\"numero_issue\":{\"type\":\"integer\"},\"persona\":{\"type\":\"string\"}},\"required\":[\"numero_issue\",\"persona\"],\"type\":\"object\"},\"description\":\"Asigna un issue a una persona del equipo, por su usuario.\"}",
+   "tokens_o200k": 58
+  },
+  {
+   "nombre": "etiquetar_issue",
+   "escritura": true,
+   "texto": "{\"name\":\"etiquetar_issue\",\"input_schema\":{\"properties\":{\"numero_issue\":{\"type\":\"integer\"},\"etiquetas\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"numero_issue\",\"etiquetas\"],\"type\":\"object\"},\"description\":\"Agrega etiquetas a un issue, como «error» o «móvil».\"}",
+   "tokens_o200k": 72
+  },
+  {
+   "nombre": "cerrar_issue",
+   "escritura": true,
+   "texto": "{\"name\":\"cerrar_issue\",\"input_schema\":{\"properties\":{\"numero_issue\":{\"type\":\"integer\"},\"motivo\":{\"enum\":[\"resuelto\",\"duplicado\",\"no_se_reproduce\"],\"type\":\"string\"}},\"required\":[\"numero_issue\",\"motivo\"],\"type\":\"object\"},\"description\":\"Cierra un issue con su motivo. Se puede reabrir.\"}",
+   "tokens_o200k": 73
+  },
+  {
+   "nombre": "fusionar_pull_request",
+   "escritura": true,
+   "texto": "{\"name\":\"fusionar_pull_request\",\"input_schema\":{\"properties\":{\"numero_pr\":{\"type\":\"integer\"},\"metodo\":{\"default\":\"squash\",\"enum\":[\"merge\",\"squash\",\"rebase\"],\"type\":\"string\"}},\"required\":[\"numero_pr\"],\"type\":\"object\"},\"description\":\"Fusiona un pull request aprobado en la rama principal. No se puede deshacer sin otro pull request.\"}",
+   "tokens_o200k": 82
+  }
+ ],
+ "cuentas": {
+  "2": {
+   "tokens_o200k": 222,
+   "costo_por_llamada_usd": 2.22e-05,
+   "costo_mil_llamadas_usd": 0.0222
+  },
+  "5": {
+   "tokens_o200k": 388,
+   "costo_por_llamada_usd": 3.88e-05,
+   "costo_mil_llamadas_usd": 0.0388
+  },
+  "20": {
+   "tokens_o200k": 1303,
+   "costo_por_llamada_usd": 0.0001303,
+   "costo_mil_llamadas_usd": 0.1303
+  }
+ },
+ "resultados": {
+  "buscar_pull_requests(visor de fotos, fusionado)": "#238 El visor de fotos carga las imágenes grandes por partes (fusionado, 2026-11-05)\n#236 Zoom con dos dedos en el visor de fotos (fusionado, 2026-10-28)",
+  "buscar_pull_requests(visor de fotos, merged)": "No encontré resultados sobre «visor de fotos» con estado «merged».",
+  "buscar_issues(modo oscuro, todos)": "#235 Pedido: modo oscuro en toda la app (abierto)"
+ },
+ "fallas_simuladas": [
+  {
+   "id": "error",
+   "titulo": "Un error",
+   "pedido": "¿Hay issues abiertos sobre la sincronización con la nube?",
+   "latencia_s": 0.0,
+   "mensajes": [
+    {
+     "tipo": "human",
+     "texto": "¿Hay issues abiertos sobre la sincronización con la nube?"
+    },
+    {
+     "tipo": "ai",
+     "texto": "",
+     "llamadas": [
+      {
+       "name": "buscar_issues",
+       "args": {
+        "consulta": "sincronización nube",
+        "estado": "abierto"
+       },
+       "id": "sim-1"
+      }
+     ],
+     "tokens_entrada": 0,
+     "tokens_salida": 0,
+     "stop_reason": null
+    },
+    {
+     "tipo": "tool",
+     "texto": "buscar_issues falló (ConnectionError). Informa el error al usuario. No inventes un resultado.",
+     "tool_call_id": "sim-1",
+     "status": "error",
+     "nombre": "buscar_issues"
+    },
+    {
+     "tipo": "ai",
+     "texto": "No pude consultar los issues: el servidor del repositorio no respondió. Intenta de nuevo en unos minutos.",
+     "llamadas": [],
+     "tokens_entrada": 0,
+     "tokens_salida": 0,
+     "stop_reason": null
+    }
+   ],
+   "modo": "simulado"
+  },
+  {
+   "id": "demora",
+   "titulo": "Una demora",
+   "pedido": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+   "latencia_s": 3.02,
+   "mensajes": [
+    {
+     "tipo": "human",
+     "texto": "¿Qué cambios ya fusionados tocaron el visor de fotos?"
+    },
+    {
+     "tipo": "ai",
+     "texto": "",
+     "llamadas": [
+      {
+       "name": "buscar_pull_requests",
+       "args": {
+        "consulta": "visor de fotos",
+        "estado": "fusionado"
+       },
+       "id": "sim-2"
+      }
+     ],
+     "tokens_entrada": 0,
+     "tokens_salida": 0,
+     "stop_reason": null
+    },
+    {
+     "tipo": "tool",
+     "texto": "buscar_pull_requests no respondió a tiempo (TimeoutError). Informa la demora al usuario. No inventes un resultado.",
+     "tool_call_id": "sim-2",
+     "status": "error",
+     "nombre": "buscar_pull_requests"
+    },
+    {
+     "tipo": "ai",
+     "texto": "La búsqueda de pull requests no respondió a tiempo. No puedo confirmar qué cambios tocaron el visor.",
+     "llamadas": [],
+     "tokens_entrada": 0,
+     "tokens_salida": 0,
+     "stop_reason": null
+    }
+   ],
+   "modo": "simulado"
+  },
+  {
+   "id": "enorme",
+   "titulo": "Un resultado enorme",
+   "pedido": "Muéstrame los issues cerrados.",
+   "latencia_s": 0.01,
+   "mensajes": [
+    {
+     "tipo": "human",
+     "texto": "Muéstrame los issues cerrados."
+    },
+    {
+     "tipo": "ai",
+     "texto": "",
+     "llamadas": [
+      {
+       "name": "buscar_issues",
+       "args": {
+        "consulta": "",
+        "estado": "cerrado"
+       },
+       "id": "sim-3"
+      }
+     ],
+     "tokens_entrada": 0,
+     "tokens_salida": 0,
+     "stop_reason": null
+    },
+    {
+     "tipo": "tool",
+     "texto": "#1001 Issue cerrado número 1 (cerrado)\n#1002 Issue cerrado número 2 (cerrado)\n#1003 Issue cerrado número 3 (cerrado)\n#1004 Issue cerrado número 4 (cerrado)\n#1005 Issue cerrado número 5 (cerrado)\nMostrando 5 de 1240. Usa una consulta más precisa o filtra por estado.",
+     "tool_call_id": "sim-3",
+     "status": "success",
+     "nombre": "buscar_issues"
+    },
+    {
+     "tipo": "ai",
+     "texto": "Hay 1 240 issues cerrados; aquí van los cinco primeros. ¿Buscas uno en particular?",
+     "llamadas": [],
+     "tokens_entrada": 0,
+     "tokens_salida": 0,
+     "stop_reason": null
+    }
+   ],
+   "modo": "simulado"
+  }
+ ],
+ "decorador": {
+  "nombre": "buscar_pull_requests",
+  "descripcion": "Busca pull requests del repositorio de FotoNube: los cambios de código propuestos o ya fusionados.\nÚsala para saber si un error ya se corrigió o qué cambió en el código.\nUn arreglo existe cuando su pull request está fusionado.",
+  "args": {
+   "consulta": {
+    "title": "Consulta",
+    "type": "string"
+   },
+   "estado": {
+    "default": "todos",
+    "enum": [
+     "abierto",
+     "fusionado",
+     "todos"
+    ],
+    "title": "Estado",
+    "type": "string"
+   }
+  },
+  "definicion": {
+   "name": "buscar_pull_requests",
+   "input_schema": {
+    "properties": {
+     "consulta": {
+      "type": "string"
+     },
+     "estado": {
+      "default": "todos",
+      "enum": [
+       "abierto",
+       "fusionado",
+       "todos"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "consulta"
+    ],
+    "type": "object"
+   },
+   "description": "Busca pull requests del repositorio de FotoNube: los cambios de código propuestos o ya fusionados.\nÚsala para saber si un error ya se corrigió o qué cambió en el código.\nUn arreglo existe cuando su pull request está fusionado."
+  },
+  "texto": "{\"name\":\"buscar_pull_requests\",\"input_schema\":{\"properties\":{\"consulta\":{\"type\":\"string\"},\"estado\":{\"default\":\"todos\",\"enum\":[\"abierto\",\"fusionado\",\"todos\"],\"type\":\"string\"}},\"required\":[\"consulta\"],\"type\":\"object\"},\"description\":\"Busca pull requests del repositorio de FotoNube: los cambios de código propuestos o ya fusionados.\\nÚsala para saber si un error ya se corrigió o qué cambió en el código.\\nUn arreglo existe cuando su pull request está fusionado.\"}",
+  "tokens_o200k": 109,
+  "tokens_o200k_descripcion": 53,
+  "tokens_o200k_esquema": 41
+ },
+ "issues": [
+  {
+   "numero": 231,
+   "titulo": "La app se cierra al subir fotos desde la galería en Android 15",
+   "estado": "cerrado"
+  },
+  {
+   "numero": 229,
+   "titulo": "Las miniaturas salen borrosas en pantallas de alta resolución",
+   "estado": "abierto"
+  },
+  {
+   "numero": 233,
+   "titulo": "La sincronización con la nube se detiene con poca batería",
+   "estado": "abierto"
+  },
+  {
+   "numero": 235,
+   "titulo": "Pedido: modo oscuro en toda la app",
+   "estado": "abierto"
+  },
+  {
+   "numero": 240,
+   "titulo": "Notificaciones duplicadas al compartir un álbum",
+   "estado": "abierto"
+  },
+  {
+   "numero": 226,
+   "titulo": "El visor de fotos no gira las imágenes verticales",
+   "estado": "cerrado"
+  }
+ ],
+ "pull_requests": [
+  {
+   "numero": 241,
+   "titulo": "Corrige el cierre al subir fotos desde la galería en Android 15",
+   "estado": "fusionado",
+   "fecha": "2026-11-12"
+  },
+  {
+   "numero": 238,
+   "titulo": "El visor de fotos carga las imágenes grandes por partes",
+   "estado": "fusionado",
+   "fecha": "2026-11-05"
+  },
+  {
+   "numero": 236,
+   "titulo": "Zoom con dos dedos en el visor de fotos",
+   "estado": "fusionado",
+   "fecha": "2026-10-28"
+  },
+  {
+   "numero": 244,
+   "titulo": "Modo oscuro en los ajustes",
+   "estado": "abierto",
+   "fecha": "2026-11-20"
+  },
+  {
+   "numero": 247,
+   "titulo": "Evita las notificaciones duplicadas al compartir un álbum",
+   "estado": "abierto",
+   "fecha": "2026-11-24"
+  }
+ ]
+}

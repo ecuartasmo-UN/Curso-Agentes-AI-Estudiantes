@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 5 · Bloque 1: cómo un modelo usa herramientas</title>
+<script src="assets/js/tema.js"></script>
+<link rel="stylesheet" href="assets/vendor/reveal.js-6.0.2/reset.css">
+<link rel="stylesheet" href="assets/vendor/reveal.js-6.0.2/reveal.css">
+<link rel="stylesheet" href="assets/css/tema-agentes.css">
+<link rel="stylesheet" href="assets/css/sesion5.css">
+</head>
+<body>
+<a class="boton-indice" href="index.html" data-con-tema data-enlace-indice aria-label="Volver al índice de la sesión">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>Índice</a>
+<div class="reveal" data-total-min="60">
+<div class="slides">
+
+<!-- 1. Portada -->
+<section data-min="0.5">
+  <div class="columnas c-60-40" style="height:100%; align-items:center">
+    <div class="portada">
+      <span class="antetitulo">Sesión 5 · Bloque 1</span>
+      <h1>Cómo un modelo usa herramientas</h1>
+      <p class="subtitulo">El modelo propone una llamada y tu código la ejecuta. Qué es una herramienta, cómo se describe y qué pasa cuando falla.</p>
+      <div class="meta"><span class="etiqueta">60 minutos</span><span class="etiqueta violeta">Club de lectura al final</span><span class="etiqueta exito">Después: Laboratorio 5A</span></div>
+    </div>
+    <div class="volteo-rejilla portada-herramientas" style="grid-template-columns:1fr" aria-label="Tres tarjetas de herramientas que se voltean para mostrar su esquema">
+      <div class="volteo" style="--i:0"><div class="giro">
+        <div class="frente"><span class="n">Herramienta</span>buscar_issues<small>los reportes de errores y los pedidos</small></div>
+        <div class="dorso"><b>buscar_issues · su esquema</b><pre>{"consulta": "string",
+ "estado": "abierto | cerrado | todos"}</pre></div>
+      </div></div>
+      <div class="volteo" style="--i:1"><div class="giro">
+        <div class="frente"><span class="n">Herramienta</span>buscar_pull_requests<small>los cambios de código</small></div>
+        <div class="dorso"><b>buscar_pull_requests · su esquema</b><pre>{"consulta": "string",
+ "estado": "abierto | fusionado | todos"}</pre></div>
+      </div></div>
+      <div class="volteo" style="--i:2"><div class="giro">
+        <div class="frente"><span class="n">Herramienta</span>ver_issue<small>un issue completo</small></div>
+        <div class="dorso"><b>ver_issue · su esquema</b><pre>{"numero_issue": "integer"}</pre></div>
+      </div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: hoy abrimos la caja de las herramientas. En la sesión 4 el modelo las pedía; hoy vemos cómo.</p>
+    <p>Las tarjetas se voltean: cada herramienta tiene un nombre por fuera y un esquema por dentro. Son del asistente de desarrollo de FotoNube.</p>
+    <p>FotoNube es la app de fotos ficticia del curso. Su repositorio también es ficticio.</p>
+    <p>Minuto acumulado: 0.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 2. Del nodo tools a la pregunta -->
+<section data-min="1" class="diapo-programa">
+  <span class="antetitulo">Apertura · Desde la sesión 4</span>
+  <h2>¿Cómo elige el modelo una herramienta?</h2>
+  <div class="programa" data-programa="abrir-tools"></div>
+  <aside class="notes">
+    <p>Qué decir: en el Laboratorio 4A, el modelo pidió herramientas por su nombre y con sus argumentos. Esas herramientas ya venían escritas.</p>
+    <p>Clic 1: el nodo tools se abre. Adentro hay un camino: propuesta, permiso, herramienta y resultado.</p>
+    <p>La pregunta del bloque: ¿cómo elige el modelo, y con qué argumentos?</p>
+    <p>Minuto acumulado: 1.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 3. El mapa de la sesión -->
+<section data-min="0.5" class="diapo-programa">
+  <span class="antetitulo">Apertura · El mapa de la sesión</span>
+  <h2>El mapa: el camino de una llamada</h2>
+  <div class="programa" data-programa="mapa-51"></div>
+  <aside class="notes">
+    <p>Qué decir: este es el mapa de la sesión. Es el nodo tools de la sesión 4, por dentro.</p>
+    <p>Clic 1: hoy iluminamos la propuesta del modelo, la herramienta local escrita con @tool y su resultado. El bloque 5.2 ilumina la conexión por MCP y la puerta de los permisos.</p>
+    <p>El mapa vuelve en pequeño al inicio de cada parte.</p>
+    <p>Minuto acumulado: 2 de 60.</p>
+  </aside>
+</section>
+
+<!-- 4. El modelo propone, el código ejecuta -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Function calling</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="modelo,propuesta"></div></div>
+  <h2>El modelo propone, el código ejecuta</h2>
+  <div class="columnas-3">
+    <div class="tarjeta acento fragment surgir"><h3 style="color:var(--acento)">El modelo propone</h3><p class="mediano">Devuelve el nombre de una herramienta y sus argumentos. Nada más.</p></div>
+    <div class="tarjeta acento-2 fragment surgir"><h3 style="color:var(--acento-2)">Tu programa ejecuta</h3><p class="mediano">Corre la función con esos argumentos, si se lo permite.</p></div>
+    <div class="tarjeta exito fragment surgir"><h3 style="color:var(--exito)">El resultado vuelve</h3><p class="mediano">Llega al modelo como un mensaje de herramienta, y el modelo sigue.</p></div>
+  </div>
+  <p class="mediano texto-suave fragment surgir" style="margin-top:24px">A esto se le llama function calling, o uso de herramientas (tool use). El modelo nunca ejecuta nada.</p>
+  <aside class="notes">
+    <p>Qué decir: la idea central de hoy. El modelo no toca ningún sistema: escribe una propuesta.</p>
+    <p>Clic 1: el modelo propone una llamada. Clic 2: el programa la ejecuta. Clic 3: el resultado vuelve al modelo.</p>
+    <p>Clic 4: por eso el control está en tu código. Ahí se decide qué se permite.</p>
+    <p>Fuente: documentación de Anthropic, «How tool use works»: la llamada la corre tu aplicación, salvo las herramientas del servidor.</p>
+    <p>Minuto acumulado: 3.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 5. Una llamada a una herramienta -->
+<section data-min="4" class="diapo-programa">
+  <span class="antetitulo">Parte 1 · Function calling · Programa</span>
+  <h2>Una llamada a una herramienta</h2>
+  <div class="programa" data-programa="llamada-herramienta"></div>
+  <aside class="notes">
+    <p>Qué decir: una llamada real a Claude Haiku 5.5, del 29 de noviembre de 2026. El pedido es «¿Qué cambios ya fusionados tocaron el visor de fotos?».</p>
+    <p>Clic 1: el programa envía los mensajes y la lista de herramientas, con su nombre, su descripción y su esquema.</p>
+    <p>Clic 2: el modelo responde con una llamada. La respuesta termina con stop_reason «tool_use».</p>
+    <p>Clic 3: el programa ejecuta la función. Clic 4: el resultado vuelve como mensaje de herramienta, con el identificador de la llamada.</p>
+    <p>Clic 5: el modelo escribe la respuesta final y termina con «end_turn».</p>
+    <p>Mira las barras: las definiciones de las herramientas, en violeta, viajan en las dos llamadas. Los 286 tokens en ámbar son el sistema que agrega la API de Claude por usar herramientas.</p>
+    <p>Los tokens salen del conteo de Anthropic y de la respuesta real. Ver ejemplos/herramientas_s5.py.</p>
+    <p>Minuto acumulado: 7.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 6. Los argumentos son una salida estructurada -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Function calling</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="propuesta"></div></div>
+  <h2>Los argumentos son una salida estructurada</h2>
+  <p class="mediano">Cumplen el esquema de la herramienta, como el JSON del bloque 3.1. ¿Qué garantiza cada proveedor?</p>
+  <table class="tabla-datos" style="margin-top:12px; font-size:19px">
+    <thead><tr><th></th><th>Sin modo estricto</th><th>Con modo estricto</th></tr></thead>
+    <tbody>
+      <tr class="fragment surgir"><td><b>Anthropic</b></td><td>El modelo intenta seguir el esquema</td><td><code>strict: true</code> lo garantiza: restringe los tokens que puede generar. Sirve en Claude Haiku 5.5</td></tr>
+      <tr class="fragment surgir"><td><b>Google</b></td><td>Modo <code>AUTO</code>: no lo promete</td><td>Modos <code>ANY</code> y <code>VALIDATED</code>: aseguran el esquema</td></tr>
+    </tbody>
+  </table>
+  <p class="chico texto-suave fragment surgir" style="margin-top:14px">Hay excepciones: un rechazo, una respuesta cortada por el máximo de tokens o las mayúsculas de un valor permitido.</p>
+  <p class="credito">Anthropic: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use">Strict tool use</a> y <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">Structured outputs</a>. Google: <a href="https://aistudio.google.com/docs/function-calling?generate-content=true">Function calling</a>. Consulta: 29 de noviembre de 2026.</p>
+  <aside class="notes">
+    <p>Qué decir: los argumentos de una llamada son una salida estructurada. Ya la vimos en el bloque 3.1.</p>
+    <p>Clic 1: Anthropic ofrece el modo estricto. Con strict: true, el modelo solo puede generar argumentos que cumplen el esquema. La técnica se llama muestreo restringido por gramática.</p>
+    <p>Es una función estable y está disponible en Claude Haiku 5.5. La probamos con el ejemplo de hoy y funcionó.</p>
+    <p>Clic 2: en Gemini, los modos ANY y VALIDATED aseguran el esquema. AUTO, el modo por defecto, no lo promete.</p>
+    <p>Clic 3: la documentación de Anthropic lista excepciones: un rechazo, un corte por max_tokens y las mayúsculas de un valor enum.</p>
+    <p>Minuto acumulado: 9 de 60.</p>
+  </aside>
+</section>
+
+<!-- 7. En LangChain: tool_calls -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Function calling · Código</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="propuesta"></div></div>
+  <h2>En LangChain, la llamada llega en <code>tool_calls</code></h2>
+  <pre class="codigo-figura chico-codigo">modelo = ChatAnthropic(model=<span class="s">"claude-haiku-5-5"</span>).bind_tools([buscar_issues, buscar_pull_requests])
+respuesta = modelo.invoke([instrucciones, pedido])
+respuesta.<span class="marca">tool_calls</span>
+<span class="c"># [{'name': 'buscar_pull_requests', 'args': {'consulta': 'visor de fotos', 'estado': 'fusionado'},</span>
+<span class="c">#   'id': 'toolu_01GMjAmVTJ1Hy2ywyVqZHqou', 'type': 'tool_call'}]</span>
+respuesta.response_metadata[<span class="s">"stop_reason"</span>]   <span class="c"># 'tool_use'</span></pre>
+  <div class="columnas-3" style="margin-top:16px">
+    <p class="mediano fragment surgir"><b>name</b>: la herramienta que eligió.</p>
+    <p class="mediano fragment surgir"><b>args</b>: los argumentos, ya como diccionario.</p>
+    <p class="mediano fragment surgir"><b>id</b>: el identificador que llevará su resultado.</p>
+  </div>
+  <p style="margin-top:10px"><span class="marca-real en-diapositiva" style="margin-left:0">Real · Claude Haiku 5.5 · 2026-11-29</span></p>
+  <p class="credito">Probado con langchain 1.5.0 y langchain-anthropic 1.7.10. <a href="https://docs.langchain.com/oss/python/langchain/messages">LangChain, mensajes</a>. <span class="logo-esquina" style="vertical-align:middle; height:30px; padding:3px 8px"><img src="assets/img/logo_langchain.svg" alt="Logotipo de LangChain" style="height:20px"></span></p>
+  <aside class="notes">
+    <p>Qué decir: así se ve la propuesta en un notebook. Es la respuesta real del programa anterior.</p>
+    <p>Clic 1: name es la herramienta. Clic 2: args son los argumentos. Clic 3: id une la llamada con su resultado.</p>
+    <p>El resultado vuelve como ToolMessage, con el mismo tool_call_id. LangChain dice que debe coincidir con el id de la llamada.</p>
+    <p>No hace falta escribir este código: el Laboratorio 5A lo trae.</p>
+    <p>Minuto acumulado: 10.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 8. Varias o ninguna -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Function calling</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="propuesta"></div></div>
+  <h2>Varias llamadas a la vez, o ninguna</h2>
+  <div class="columnas">
+    <div class="tarjeta acento">
+      <h3>«Busca todo lo que haya sobre el modo oscuro.»</h3>
+      <ul class="dd-llamadas" style="margin-top:8px"><li><code>buscar_issues(consulta="modo oscuro")</code></li><li><code>buscar_pull_requests(consulta="modo oscuro")</code></li></ul>
+      <p class="chico texto-suave" style="margin-top:8px">Dos llamadas en una sola respuesta.</p>
+    </div>
+    <div class="tarjeta exito">
+      <h3>«¿Qué es un pull request?»</h3>
+      <p class="mediano" style="margin-top:8px">Ninguna llamada: responde de una vez. Termina con stop_reason «end_turn».</p>
+    </div>
+  </div>
+  <p class="mediano fragment surgir" style="margin-top:16px"><code>tool_choice</code> obliga o prohíbe: <code>auto</code>, <code>any</code>, una herramienta por su nombre o <code>none</code>. Claude Haiku 5.5 acepta las cuatro.</p>
+  <p style="margin-top:6px"><span class="marca-real en-diapositiva" style="margin-left:0">Real · Claude Haiku 5.5 · 2026-11-29</span></p>
+  <p class="credito">Anthropic: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools">Define tools</a> y <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use">Parallel tool use</a>. Consulta: 29 de noviembre de 2026.</p>
+  <aside class="notes">
+    <p>Qué decir: el modelo puede pedir varias herramientas a la vez, o ninguna. Las dos respuestas son reales.</p>
+    <p>Las llamadas en paralelo vienen activas por defecto. En LangChain se apagan con parallel_tool_calls=False; con eso, Haiku pidió una sola.</p>
+    <p>Clic 1: tool_choice decide si el modelo debe usar una herramienta. auto es el valor por defecto, any obliga a usar alguna y none las prohíbe.</p>
+    <p>Con any o con una herramienta forzada, Haiku 5.5 no razona antes de la llamada. Lo dice la documentación de Anthropic.</p>
+    <p>Minuto acumulado: 11.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 9. Las herramientas del proveedor -->
+<section data-min="0.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Function calling</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="herramienta"></div></div>
+  <h2>Las herramientas del proveedor las ejecuta el proveedor</h2>
+  <div class="columnas">
+    <div class="tarjeta"><h3>Anthropic</h3><p class="mediano">La búsqueda web, la lectura de páginas (web fetch) y la ejecución de código corren en su infraestructura.</p></div>
+    <div class="tarjeta"><h3>Google</h3><p class="mediano">La búsqueda con Google Search, el contexto de una URL y la ejecución de código corren del lado del servidor.</p></div>
+  </div>
+  <p class="mediano texto-acento" style="margin-top:18px">Las herramientas de esta sesión las ejecuta tu programa.</p>
+  <p class="credito">Anthropic: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference">Tool reference</a>. Google: <a href="https://aistudio.google.com/docs/tool-combination?generate-content=true">Tool combination</a>. Consulta: 29 de noviembre de 2026.</p>
+  <aside class="notes">
+    <p>Qué decir: hay herramientas que no ejecuta tu programa. Las ejecuta el proveedor del modelo.</p>
+    <p>En Anthropic, la búsqueda web cuesta USD 10 por cada mil búsquedas, más los tokens. Web fetch no tiene costo adicional.</p>
+    <p>En Google, la tabla oficial las marca como «Server-side». Las funciones propias son «Client-side».</p>
+    <p>Hoy trabajamos con las otras: las que define y ejecuta tu programa.</p>
+    <p>Minuto acumulado: 12 de 60.</p>
+  </aside>
+</section>
+
+<!-- 10. Las piezas de una herramienta -->
+<section data-min="2.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · Definir una herramienta</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="herramienta"></div></div>
+  <h2>Las piezas de una herramienta</h2>
+  <table class="tabla-datos tabla-herramientas" style="font-size:18px">
+    <thead><tr><th>Pieza</th><th>Regla</th><th>En el ejemplo</th></tr></thead>
+    <tbody>
+      <tr class="fragment surgir"><td><b>Nombre</b></td><td>Dice qué hace, sin ambigüedad</td><td><code>buscar_pull_requests</code></td></tr>
+      <tr class="fragment surgir"><td><b>Descripción</b></td><td>Dice cuándo usarla y cuándo no</td><td>«Úsala para saber si un error ya se corrigió»</td></tr>
+      <tr class="fragment surgir"><td><b>Parámetros</b></td><td>Su tipo, si son obligatorios y sus valores permitidos</td><td><code>estado</code>: «abierto», «fusionado» o «todos»</td></tr>
+      <tr class="fragment surgir"><td><b>Respuesta</b></td><td>Solo lo que el modelo necesita, con filtros si puede ser larga</td><td>Como máximo cinco resultados</td></tr>
+      <tr class="fragment surgir"><td><b>Error</b></td><td>Dice qué falló y qué hacer</td><td>«estado debe ser «abierto», «fusionado» o «todos»»</td></tr>
+    </tbody>
+  </table>
+  <p class="chico texto-suave fragment surgir" style="margin-top:12px">La prueba clave del bloque 3.1 sirve aquí: ¿lo entendería un colega nuevo?</p>
+  <aside class="notes">
+    <p>Qué decir: una herramienta tiene cinco piezas. Cada una tiene una regla corta.</p>
+    <p>Clic 1: el nombre. Clic 2: la descripción, que dice cuándo usarla y cuándo no.</p>
+    <p>Clic 3: los parámetros, con su tipo y sus valores permitidos. Es un esquema, como en el bloque 3.1.</p>
+    <p>Clic 4: la respuesta. Si puede ser larga, lleva filtros y un límite. Clic 5: el error, que dice qué hacer.</p>
+    <p>Clic 6: la prueba clave del bloque 3.1 aplica igual a una herramienta.</p>
+    <p>Minuto acumulado: 14.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 11. Lo que recomienda la lectura -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · Definir una herramienta · Lectura</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="herramienta"></div></div>
+  <h2>La lectura del bloque, en dos frases</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <figure class="captura"><img src="assets/img/captura_anthropic_herramientas.jpg" alt="Página de Anthropic con el artículo Writing effective tools for agents, del 11 de septiembre de 2025, y su lista de principios"></figure>
+    <div style="display:grid; gap:14px">
+      <blockquote class="cita">«Piensa en cómo le describirías tu herramienta a una persona nueva en tu equipo.»<footer>Sección «Prompt-engineering your tool descriptions». Traducción del curso.</footer></blockquote>
+      <blockquote class="cita violeta fragment surgir">«En Claude Code, limitamos las respuestas de las herramientas a 25 000 tokens por defecto.»<footer>Sección «Optimizing tool responses for token efficiency». Traducción del curso.</footer></blockquote>
+    </div>
+  </div>
+  <p class="credito">Anthropic (2025, 11 de septiembre), <a href="https://www.anthropic.com/engineering/writing-tools-for-agents"><em>Writing effective tools for AI agents</em></a>. Captura del 29 de noviembre de 2026. Derechos reservados de Anthropic.</p>
+  <aside class="notes">
+    <p>Qué decir: la lectura del club es de Anthropic. Hoy citamos dos frases; aplicarlas a tu proyecto es tarea del club.</p>
+    <p>Original 1: «think of how you would describe your tool to a new hire on your team».</p>
+    <p>Clic 1: la segunda frase es un ejemplo de respuesta acotada, en la sección sobre la eficiencia de los tokens.</p>
+    <p>No respondas las preguntas del club. Las veremos al final de la hora.</p>
+    <p>Minuto acumulado: 16 de 60.</p>
+  </aside>
+</section>
+
+<!-- 12. Del decorador al esquema -->
+<section data-min="4" class="diapo-programa">
+  <span class="antetitulo">Parte 2 · Definir una herramienta · Programa</span>
+  <h2>Del decorador al esquema</h2>
+  <div class="programa" data-programa="decorador-esquema"></div>
+  <aside class="notes">
+    <p>Qué decir: así nace una herramienta en LangChain. Es la de buscar pull requests del ejemplo.</p>
+    <p>Clic 1: @tool convierte la función en herramienta; su nombre es el de la función.</p>
+    <p>Clic 2: el docstring, el texto entre comillas triples, se vuelve la descripción. Clic 3: los type hints se vuelven el esquema. Literal fija los valores permitidos.</p>
+    <p>Clic 4: este es el JSON real que genera langchain 1.5.0 y recibe el modelo. Va recortado a seis líneas.</p>
+    <p>Clic 5: esa definición cuesta 109 tokens con o200k_base y 201 con el conteo de Anthropic. Cada API cuenta con su propio tokenizer.</p>
+    <p>Minuto acumulado: 20 de 60.</p>
+  </aside>
+</section>
+
+<!-- 13. Lo que cuesta cada herramienta -->
+<section>
+  <section data-min="2" class="diapo-programa">
+    <span class="antetitulo">Parte 2 · Definir una herramienta · Gráfico</span>
+    <h2>Lo que cuesta cada herramienta, en cada llamada</h2>
+    <div class="programa angosto" data-programa="costo-herramientas"></div>
+    <p class="nota-metodo recuadro" style="margin-top:10px"><b>Método.</b> Conteo exacto de Anthropic para Claude Haiku 5.5, sin cobro. Solo las herramientas, sin instrucciones ni mensajes. Precio de entrada: USD 0.10 por millón de tokens. <span class="marca-ilustrativo en-diapositiva">Catálogo ilustrativo</span></p>
+    <aside class="notes">
+      <p>Qué decir: las definiciones se pagan en cada llamada al modelo. Un agente hace varias llamadas por tarea.</p>
+      <p>Clic 1: dos herramientas suman 695 tokens. Clic 2: cinco suman 1 026. Clic 3: veinte suman 2 784.</p>
+      <p>Los 286 tokens fijos son el sistema que agrega la API de Claude por usar herramientas, con tool_choice auto. Con any, son 406. Lo publica Anthropic en su página de precios.</p>
+      <p>Por mil llamadas, son USD 0.07, 0.10 y 0.28. Con o200k_base, las mismas definiciones suman 222, 388 y 1 303 tokens.</p>
+      <p>Las 18 herramientas de más son un catálogo ilustrativo de un asistente de desarrollo. Ver ejemplos/herramientas_s5.py.</p>
+      <p>Minuto acumulado: 22 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0" data-opcional class="diapo-programa">
+    <span class="antetitulo">Demostración en vivo · Opcional</span>
+    <h2>Agrega herramientas y mira los tokens</h2>
+    <div class="programa angosto" data-programa="demo-herramientas"></div>
+    <aside class="notes">
+      <p>Diapositiva opcional, sin tiempo de clase. Úsala si sobra tiempo.</p>
+      <p>Qué hacer: haz clic en las herramientas para agregarlas o quitarlas. Se ven los tokens de cada llamada y el costo por mil llamadas.</p>
+      <p>Funciona sin internet. Cuenta con gpt-tokenizer y o200k_base, y suma los conteos medidos de Anthropic.</p>
+    </aside>
+  </section>
+</section>
+
+<!-- 14. Frontera -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · Definir una herramienta</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="herramienta"></div></div>
+  <h2>En los laboratorios no escribes la función</h2>
+  <div class="columnas c-40-60" style="align-items:center">
+    <ul class="casillas mediano">
+      <li class="fragment marcar"><span class="casilla"></span><span><b>La lees:</b> su nombre, su descripción y sus parámetros.</span></li>
+      <li class="fragment marcar"><span class="casilla"></span><span><b>La configuras:</b> cambias la descripción o un parámetro.</span></li>
+      <li class="fragment marcar"><span class="casilla"></span><span><b>La pruebas:</b> con casos y con sus fallas.</span></li>
+    </ul>
+    <figure class="captura recortada" style="height:430px"><img src="assets/img/captura_langchain_tools.jpg" alt="Página Tools de la documentación de LangChain: el decorador @tool usa el docstring de la función como descripción"></figure>
+  </div>
+  <p class="credito">Captura de la documentación de LangChain, <a href="https://docs.langchain.com/oss/python/langchain/tools">Tools</a>, el 29 de noviembre de 2026. Licencia MIT.</p>
+  <aside class="notes">
+    <p>Qué decir: la frontera del curso. No enseñamos a programar.</p>
+    <p>Clic 1 a 3: en los laboratorios lees, configuras y pruebas. En el proyecto puedes usar vibe coding, siempre con pruebas.</p>
+    <p>La documentación de LangChain lo dice así: por defecto, el docstring de la función se vuelve la descripción de la herramienta.</p>
+    <p>Minuto acumulado: 23 de 60.</p>
+  </aside>
+</section>
+
+<!-- 15. Dos herramientas parecidas -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · La descripción decide</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="modelo,propuesta"></div></div>
+  <h2>Dos herramientas parecidas</h2>
+  <div class="columnas">
+    <div class="tarjeta acento"><h3><code>buscar_issues</code></h3><p class="mediano">Los reportes de errores y los pedidos de funciones.</p><p class="chico texto-suave" style="margin-top:8px">«¿Alguien reportó que las miniaturas salen borrosas?»</p></div>
+    <div class="tarjeta acento-2"><h3><code>buscar_pull_requests</code></h3><p class="mediano">Los cambios de código, propuestos o ya fusionados.</p><p class="chico texto-suave" style="margin-top:8px">«¿Ya se corrigió el cierre al subir fotos?»</p></div>
+  </div>
+  <p class="mediano fragment surgir" style="margin-top:20px">El modelo no ve el código. Elige solo por el nombre, la descripción y los parámetros.</p>
+  <p class="chico texto-suave" style="margin-top:8px">El asistente de desarrollo de FotoNube y su repositorio son ficticios.</p>
+  <aside class="notes">
+    <p>Qué decir: el ejemplo de la sesión y del Laboratorio 5A. Un asistente de desarrollo de FotoNube, con dos herramientas parecidas.</p>
+    <p>Un issue es un reporte o un pedido. Un pull request es un cambio de código que se propone y luego se fusiona.</p>
+    <p>Clic 1: el modelo elige solo con lo que lee de cada herramienta. Por eso la descripción decide.</p>
+    <p>Minuto acumulado: 24.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 16. Dos descripciones, dos decisiones -->
+<section data-min="4" class="diapo-programa">
+  <span class="antetitulo">Parte 3 · La descripción decide · Animación</span>
+  <h2>Dos descripciones, dos decisiones</h2>
+  <div class="programa" data-programa="dos-descripciones"></div>
+  <aside class="notes">
+    <p>Qué decir: el mismo pedido, cinco veces con cada versión de las herramientas. Todas las respuestas salen de Claude Haiku 5.5.</p>
+    <p>Clic 1: el pedido no dice «pull request». Clic 2: las dos herramientas con la misma descripción vaga y un parámetro «q».</p>
+    <p>Clic 3: el modelo eligió bien la herramienta, pero pidió estado="merged". El repositorio solo conoce «abierto», «fusionado» y «todos». Además repitió la búsqueda en dos o tres llamadas.</p>
+    <p>Clic 4: las descripciones claras dicen cuándo usar cada una, y estado lista sus valores. Clic 5: una sola llamada, con estado="fusionado", en los cinco intentos.</p>
+    <p>Un matiz honesto: con un pedido ambiguo, como «¿Ya se corrigió el cierre al subir fotos?», Haiku llamó las dos herramientas con ambas versiones.</p>
+    <p>Minuto acumulado: 28.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 17. El nombre de los parámetros -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · La descripción decide</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="propuesta"></div></div>
+  <h2>El nombre de los parámetros también cuenta</h2>
+  <blockquote class="cita">«En lugar de un parámetro llamado <code>user</code>, prueba uno llamado <code>user_id</code>.»<footer>Anthropic (2025), sección «Prompt-engineering your tool descriptions». Traducción del curso.</footer></blockquote>
+  <div class="columnas" style="margin-top:16px">
+    <div class="tarjeta alerta fragment surgir"><h3>Vaga</h3><p class="codigo-chico" style="display:inline-block">q: str, estado: str</p><p class="mediano" style="margin-top:8px">Pidió <code>estado="merged"</code>, en inglés.</p></div>
+    <div class="tarjeta exito fragment surgir"><h3>Clara</h3><p class="codigo-chico" style="display:inline-block">consulta: str, estado: Literal[...]</p><p class="mediano" style="margin-top:8px">Pidió <code>estado="fusionado"</code>.</p></div>
+  </div>
+  <p class="chico texto-suave" style="margin-top:12px">En el bloque 5.2 verás <code>id_ticket</code> en lugar de <code>id</code>. <span class="marca-real en-diapositiva">Real · Claude Haiku 5.5 · 2026-11-29</span></p>
+  <aside class="notes">
+    <p>Qué decir: el nombre de un parámetro también es una instrucción para el modelo.</p>
+    <p>La lectura lo dice así: «instead of a parameter named user, try a parameter named user_id».</p>
+    <p>Clic 1 y 2: en el ejemplo, «q» y un estado de texto libre llevaron al modelo a inventar «merged». Con «consulta» y los valores listados, pidió «fusionado».</p>
+    <p>Ojo: aquí cambiaron a la vez el nombre, el tipo y la descripción. El Laboratorio 5A los separa.</p>
+    <p>Minuto acumulado: 30 de 60.</p>
+  </aside>
+</section>
+
+<!-- 18. Más herramientas no siempre ayudan -->
+<section data-min="2" class="diapo-programa">
+  <span class="antetitulo">Parte 3 · La descripción decide · Evidencia</span>
+  <h2>Más herramientas no siempre ayudan</h2>
+  <div class="programa angosto" data-programa="mas-herramientas"></div>
+  <p class="nota-metodo recuadro" style="margin-top:12px"><b>Método.</b> Evaluaciones internas de Anthropic con servidores MCP, publicadas sin su metodología. La búsqueda carga cada definición solo cuando hace falta.</p>
+  <p class="mediano" style="margin-top:10px">En LangChain, <code>LLMToolSelectorMiddleware</code> elige las herramientas con un modelo antes de llamar al principal.</p>
+  <p class="credito">Anthropic (2025, 24 de noviembre), <a href="https://www.anthropic.com/engineering/advanced-tool-use">Introducing advanced tool use</a>. Gráfico del curso con sus cifras. <a href="https://docs.langchain.com/oss/python/langchain/middleware/built-in">Middleware de LangChain</a>.</p>
+  <aside class="notes">
+    <p>Qué decir: la lectura del club lo resume en una frase: «More tools don't always lead to better outcomes».</p>
+    <p>Anthropic midió cuántas veces el modelo elige bien entre muchas herramientas. Con todas cargadas, Opus 4 acertó el 49 %; cargándolas solo cuando hacían falta, el 74 %.</p>
+    <p>Además, 58 herramientas de cinco servidores ocupan unos 55 000 tokens antes de empezar.</p>
+    <p>Otra evidencia: LangChain (2025, 10 de febrero) concluyó que más contexto y más herramientas empeoran a un agente. LongFuncEval, de IBM, midió caídas del 7 % al 85 % al sumar herramientas.</p>
+    <p>LLMToolSelectorMiddleware elige un subconjunto con un modelo. ProviderToolSearchMiddleware usa la búsqueda del proveedor, como la de Anthropic.</p>
+    <p>Minuto acumulado: 32 de 60.</p>
+  </aside>
+</section>
+
+<!-- 19. Lo que mide el Laboratorio 5A -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · La descripción decide</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="propuesta"></div></div>
+  <h2>Lo que configura y mide el Laboratorio 5A</h2>
+  <div class="columnas">
+    <div class="cifra-grande"><b>% de elecciones correctas</b><span>La herramienta esperada, o ninguna cuando el pedido no la necesita.</span></div>
+    <div class="cifra-grande"><b>% de argumentos correctos</b><span>Cada argumento con el tipo y el valor esperados.</span></div>
+  </div>
+  <p class="mediano" style="margin-top:18px">Configuras la descripción y los nombres de los parámetros. También ves los pasos y el costo.</p>
+  <aside class="notes">
+    <p>Qué decir: lo que acabamos de ver es lo que practica el Laboratorio 5A, con más pedidos y más intentos.</p>
+    <p>La elección es correcta si el modelo pide la herramienta esperada, o ninguna cuando no hace falta.</p>
+    <p>Los argumentos son correctos si tienen el tipo y el valor esperados. Fuente: Anexo B, Laboratorio 5A.</p>
+    <p>No muestres resultados del laboratorio: se hace después del club.</p>
+    <p>Minuto acumulado: 33 de 60.</p>
+  </aside>
+</section>
+
+<!-- 20. Toolformer -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · Un antecedente: Toolformer</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="modelo,propuesta"></div></div>
+  <h2>Un modelo que aprendió cuándo llamar una herramienta</h2>
+  <div class="columnas c-40-60" style="align-items:center">
+    <div style="display:grid; gap:12px">
+      <p class="mediano">Schick et al. (2023) partieron de GPT-J, un modelo de 6.7B parámetros.</p>
+      <p class="mediano">Le dieron cinco herramientas: preguntas, Wikipedia, calculadora, calendario y traducción.</p>
+      <p class="mediano fragment surgir">Con pocos ejemplos, el modelo aprendió solo cuándo llamarlas y con qué argumentos.</p>
+    </div>
+    <figure class="figura figura-papel" style="max-width:470px; margin:0 auto">
+      <img src="assets/img/toolformer_figura1.svg" alt="Figura 1 de Toolformer: cuatro textos en los que el modelo inserta llamadas a herramientas, como QA, Calculator, MT y WikiSearch, con sus resultados" style="aspect-ratio: 432 / 452">
+    </figure>
+  </div>
+  <p class="credito">Figura 1 de Schick et al. (2023), <em>Toolformer: Language Models Can Teach Themselves to Use Tools</em>. NeurIPS 36. <a href="https://arxiv.org/abs/2302.04761">arxiv.org/abs/2302.04761</a>. Derechos reservados de los autores.</p>
+  <aside class="notes">
+    <p>Qué decir: el antecedente académico. Toolformer es de 2023, de Meta.</p>
+    <p>La figura muestra textos con llamadas insertadas: una pregunta, una calculadora, una traducción y una búsqueda en Wikipedia.</p>
+    <p>Clic 1: el modelo generó sus propios ejemplos y conservó solo las llamadas que le ayudaban a predecir el texto siguiente.</p>
+    <p>Fuente: arXiv 2302.04761 y NeurIPS 36, pp. 68539-68551. La licencia de arXiv no es abierta: la usamos con crédito, como material de clase.</p>
+    <p>Minuto acumulado: 35 de 60.</p>
+  </aside>
+</section>
+
+<!-- 21. Lo que midió Toolformer -->
+<section data-min="2" class="diapo-programa">
+  <span class="antetitulo">Parte 4 · Un antecedente: Toolformer · Gráfico</span>
+  <h2>Lo que midió Toolformer</h2>
+  <div class="programa" data-programa="resultados-toolformer"></div>
+  <p class="nota-metodo recuadro" style="margin-top:10px"><b>Método.</b> Criterios permisivos: la respuesta debía aparecer en las primeras palabras. Una llamada por entrada, como máximo. GPT-3 es el davinci original, sin ajuste a instrucciones.</p>
+  <p class="credito">Fuente: Schick et al. (2023), tablas 3, 4 y 5 de arXiv 2302.04761. Gráfico del curso.</p>
+  <aside class="notes">
+    <p>Qué decir: con herramientas, el modelo pequeño superó a GPT-3, que es 25 veces más grande, en hechos y en matemáticas.</p>
+    <p>En matemáticas, la calculadora más que duplicó los aciertos: 40.4 frente a 14.0 de GPT-3 en ASDiv.</p>
+    <p>Sé honesto con las preguntas abiertas: ahí GPT-3 siguió por encima. En TriviaQA, 65.9 frente a 48.8.</p>
+    <p>Hoy el uso de herramientas viene entrenado en los modelos y se pide por API, como en la parte 1.</p>
+    <p>Minuto acumulado: 37 de 60.</p>
+  </aside>
+</section>
+
+<!-- 22. Tres formas de fallar -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · Cuando la herramienta falla</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="herramienta,resultado"></div></div>
+  <h2>Tres formas de fallar</h2>
+  <div class="columnas-3">
+    <div class="tarjeta alerta fragment surgir"><h3>Un error</h3><p class="mediano">La herramienta lanza una excepción: el servicio no responde.</p></div>
+    <div class="tarjeta fragment surgir" style="border-color:color-mix(in srgb, var(--aviso) 55%, transparent)"><h3>Una demora</h3><p class="mediano">Se agota el tiempo de espera.</p></div>
+    <div class="tarjeta acento-2 fragment surgir"><h3>Datos inesperados</h3><p class="mediano">Un resultado vacío, o enorme.</p></div>
+  </div>
+  <p class="chico texto-suave" style="margin-top:18px">Son pruebas de robustez del catálogo del curso, Anexo J.5.</p>
+  <aside class="notes">
+    <p>Qué decir: una herramienta puede fallar de tres formas.</p>
+    <p>Clic 1: un error, como un servicio que no responde. Clic 2: una demora, cuando se agota el tiempo de espera.</p>
+    <p>Clic 3: datos inesperados, vacíos o enormes. Cómo se prueban estos casos lo hace el Laboratorio 5A.</p>
+    <p>Minuto acumulado: 38 de 60.</p>
+  </aside>
+</section>
+
+<!-- 23. Tres fallas -->
+<section data-min="3.5" class="diapo-programa">
+  <span class="antetitulo">Parte 5 · Cuando la herramienta falla · Animación</span>
+  <h2>Tres fallas, tres trazas</h2>
+  <div class="programa" data-programa="tres-fallas"></div>
+  <aside class="notes">
+    <p>Qué decir: tres trazas reales de Claude Haiku 5.5, con herramientas que fallan a propósito.</p>
+    <p>Clic 1: un error. ToolErrorMiddleware convierte la excepción en un mensaje de herramienta con estado «error». El modelo lo informa.</p>
+    <p>Clic 2: una demora. La herramienta espera un segundo y se rinde con TimeoutError. El modelo reintentó una vez y luego lo informó.</p>
+    <p>Clic 3: un resultado enorme. La herramienta devuelve 5 de 1 240 issues y dice cómo filtrar.</p>
+    <p>Sin ToolErrorMiddleware, la excepción detiene al agente, como vimos en el bloque 4.1.</p>
+    <p>Minuto acumulado: 41.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 24. La regla -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · Cuando la herramienta falla</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="resultado"></div></div>
+  <h2>La regla: el agente informa el error, nunca inventa</h2>
+  <p class="mediano">Un buen mensaje de error dice qué hacer. Por ejemplo, qué valores acepta un parámetro:</p>
+  <ol class="tz-lista" style="margin-top:12px">
+    <li class="tz-mensaje rol-modelo"><span class="tz-rol">Modelo</span><span class="tz-llamada">pide <code>buscar_pull_requests(q="visor de fotos", estado="merged")</code></span></li>
+    <li class="tz-mensaje rol-herramienta rol-limite fragment surgir"><span class="tz-rol">Herramienta<em class="tz-error">error</em></span><span class="tz-texto">estado debe ser «abierto», «fusionado» o «todos». Recibí «merged».</span></li>
+    <li class="tz-mensaje rol-modelo fragment surgir"><span class="tz-rol">Modelo</span><span class="tz-llamada">corrige: <code>buscar_pull_requests(q="visor de fotos", estado="fusionado")</code></span></li>
+  </ol>
+  <p style="margin-top:10px"><span class="marca-real en-diapositiva" style="margin-left:0">Real · Claude Haiku 5.5 · 2026-11-29</span></p>
+  <aside class="notes">
+    <p>Qué decir: la regla de esta parte. Ante un error, el agente lo informa o reintenta. Nunca inventa un resultado.</p>
+    <p>Clic 1: un error útil dice qué valores espera. Usamos la herramienta vaga, pero con un mensaje de error claro.</p>
+    <p>Clic 2: el modelo leyó el error y corrigió el argumento en la llamada siguiente. Es una corrida real.</p>
+    <p>La especificación de MCP dice lo mismo: los errores de ejecución traen información para que el modelo se corrija.</p>
+    <p>Minuto acumulado: 43 de 60.</p>
+  </aside>
+</section>
+
+<!-- 25. Las seis capas -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 6 · La capa 4, parte 1</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="pedido,modelo,propuesta,permitida,herramienta,resultado,respuesta"></div></div>
+  <div class="columnas" style="align-items:center">
+    <div class="escena3d capas6-envoltura" aria-label="Seis capas del proyecto apiladas; la capa 4, las herramientas, está iluminada">
+      <div class="capas6">
+        <div class="capa" style="--i:0; --c: var(--t1)"><div class="rotulo">1. El modelo</div></div>
+        <div class="capa" style="--i:1; --c: var(--t2)"><div class="rotulo">2. Las instrucciones</div></div>
+        <div class="capa" style="--i:2; --c: var(--t3)"><div class="rotulo">3. El ciclo del agente</div></div>
+        <div class="capa encendida" style="--i:3; --c: var(--t4)"><div class="rotulo">4. Las herramientas</div></div>
+        <div class="capa" style="--i:4; --c: var(--t5)"><div class="rotulo">5. El contexto</div></div>
+        <div class="capa" style="--i:5; --c: var(--t6)"><div class="rotulo">6. La orquestación</div></div>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:1.25em">La capa 4: las herramientas</h2>
+      <ul class="mediano">
+        <li class="fragment surgir">Hoy, la parte 1: la tabla de herramientas, su código y sus casos.</li>
+        <li class="fragment surgir">En el bloque 5.2, la parte 2: el permiso, el riesgo, las fallas y la entrega.</li>
+        <li class="fragment surgir">Se entrega al inicio del bloque 6.1.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la capa 4 del proyecto son las herramientas de tu agente.</p>
+    <p>Clic 1: hoy empiezas la parte 1. Clic 2: el bloque 5.2 trae la parte 2. Clic 3: la capa completa se entrega al inicio del bloque 6.1.</p>
+    <p>Fuente: Anexo C.3, las seis capas.</p>
+    <p>Minuto acumulado: 44.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 26. La sección 4 de la ficha -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 6 · La capa 4, parte 1</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="pedido,modelo,propuesta,permitida,herramienta,resultado,respuesta"></div></div>
+  <h2>La sección 4 de la ficha del agente</h2>
+  <ol class="pasos-ficha">
+    <li class="fragment surgir"><b>La tabla de herramientas:</b> el nombre, la descripción, los parámetros, el permiso y el nivel de riesgo</li>
+    <li class="fragment surgir"><b>Las pruebas de elección y de argumentos</b></li>
+    <li class="fragment surgir"><b>Las fallas simuladas</b></li>
+  </ol>
+  <p class="mediano texto-suave fragment surgir" style="margin-top:18px">Hoy empiezas la tabla y los casos. El permiso, el riesgo y las fallas llegan en el bloque 5.2.</p>
+  <aside class="notes">
+    <p>Qué decir: la sección 4 de la ficha del agente tiene tres partes (Anexo C.4).</p>
+    <p>Clic 1 a 3: la tabla de herramientas, las pruebas de elección y de argumentos, y las fallas simuladas.</p>
+    <p>Clic 4: hoy adelantas la tabla, sin el permiso ni el riesgo, y los casos.</p>
+    <p>La ficha de la sesión trae una línea de guía para cada campo.</p>
+    <p>Minuto acumulado: 46 de 60.</p>
+  </aside>
+</section>
+
+<!-- 27. La consigna de la parte 1 -->
+<section data-min="3">
+  <span class="antetitulo">Parte 6 · La capa 4, parte 1 · En grupo</span>
+  <h2>La consigna de la parte 1</h2>
+  <ul class="casillas mediano">
+    <li class="fragment marcar"><span class="casilla"></span><span><b>La tabla de herramientas</b> de tu agente: el nombre, la descripción, los parámetros con su tipo, qué devuelve y cómo falla.</span></li>
+    <li class="fragment marcar"><span class="casilla"></span><span><b>Su código con <code>@tool</code></b>, con datos simulados o sintéticos, conectado al esqueleto de la capa 3. Se permite el vibe coding, siempre con pruebas.</span></li>
+    <li class="fragment marcar"><span class="casilla"></span><span><b>Para cada caso de la capa 1:</b> la herramienta esperada y sus argumentos.</span></li>
+    <li class="fragment marcar"><span class="casilla"></span><span><b>Un pedido que no necesita ninguna herramienta.</b></span></li>
+  </ul>
+  <p class="chico texto-suave" style="margin-top:12px">Todo se lleva al bloque 5.2. La capa completa se entrega al inicio del bloque 6.1.</p>
+  <aside class="notes">
+    <p>Qué decir: esta es la consigna de la parte 1. Se hace en grupo, después del laboratorio.</p>
+    <p>Clic 1: la tabla. El permiso y el nivel de riesgo se agregan en la parte 2.</p>
+    <p>Clic 2: el código, con datos simulados o sintéticos. Las herramientas se conectan al esqueleto de la capa 3.</p>
+    <p>Clic 3: los casos de elección y de argumentos. Clic 4: un pedido que no necesita herramientas.</p>
+    <p>No se califica por separado.</p>
+    <p>Minuto acumulado: 49 de 60.</p>
+  </aside>
+</section>
+
+<!-- 28. Una fila de la tabla, de ejemplo -->
+<section data-min="1.5">
+  <span class="antetitulo">Parte 6 · La capa 4, parte 1 · Ejemplo</span>
+  <h2>Una fila de la tabla de herramientas</h2>
+  <table class="tabla-datos tabla-herramientas">
+    <thead><tr><th>Campo</th><th><code>buscar_pull_requests</code></th></tr></thead>
+    <tbody>
+      <tr><td>Descripción</td><td>Busca pull requests de FotoNube. Úsala para saber si un error ya se corrigió.</td></tr>
+      <tr><td>Parámetros</td><td><code>consulta</code>: texto, obligatorio. <code>estado</code>: «abierto», «fusionado» o «todos»; por defecto, «todos».</td></tr>
+      <tr><td>Qué devuelve</td><td>Hasta cinco pull requests, con su número, su título, su estado y su fecha.</td></tr>
+      <tr><td>Cómo falla</td><td>Sin resultados, lo dice. Si el repositorio no responde, devuelve un error que el agente informa.</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:12px"><span class="marca-ilustrativo">Ejemplo ilustrativo</span> <span class="chico texto-suave" style="margin-left:8px">El permiso y el riesgo se completan en el bloque 5.2.</span></p>
+  <aside class="notes">
+    <p>Qué decir: así se llena una fila de la tabla, con la herramienta del ejemplo.</p>
+    <p>Cada campo responde una pregunta: qué hace, qué recibe, qué devuelve y cómo falla.</p>
+    <p>Es una fila del ejemplo de FotoNube, no de un proyecto del curso.</p>
+    <p>Minuto acumulado: 50.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 29. Los casos de elección y de argumentos -->
+<section data-min="1.5">
+  <span class="antetitulo">Parte 6 · La capa 4, parte 1 · Ejemplo</span>
+  <h2>Los casos de elección y de argumentos</h2>
+  <table class="tabla-datos tabla-casos" style="font-size:18px">
+    <thead><tr><th>Pedido</th><th>Herramienta esperada</th><th>Argumentos esperados</th></tr></thead>
+    <tbody>
+      <tr><td>¿Qué cambios ya fusionados tocaron el visor de fotos?</td><td><code>buscar_pull_requests</code></td><td>consulta con «visor», estado «fusionado»</td></tr>
+      <tr><td>¿Hay issues abiertos sobre la sincronización con la nube?</td><td><code>buscar_issues</code></td><td>consulta con «sincronización», estado «abierto»</td></tr>
+      <tr><td>¿Alguien reportó que las miniaturas salen borrosas?</td><td><code>buscar_issues</code></td><td>consulta con «miniaturas», estado «todos»</td></tr>
+      <tr><td>¿Qué es un pull request?</td><td>ninguna</td><td>responde sin llamar herramientas</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:12px"><span class="marca-ilustrativo">Ejemplo ilustrativo</span></p>
+  <aside class="notes">
+    <p>Qué decir: para cada caso, la herramienta y los argumentos que esperas. Así se prueba la capa.</p>
+    <p>El argumento libre se revisa por una palabra clave. El estado se revisa exacto.</p>
+    <p>El último caso no necesita herramientas. Es una prueba de robustez.</p>
+    <p>Minuto acumulado: 52 de 60.</p>
+  </aside>
+</section>
+
+<!-- 30. Síntesis -->
+<section data-min="1.5" class="diapo-programa">
+  <span class="antetitulo">Cierre</span>
+  <h2>El bloque 5.1 en tres ideas</h2>
+  <div class="programa" data-programa="mapa-sintesis" style="max-width:900px"></div>
+  <div class="columnas-3 ideas-cierre">
+    <div class="tarjeta acento fragment surgir"><h3>El modelo propone</h3><p class="chico">Un nombre y unos argumentos. Tu código ejecuta.</p></div>
+    <div class="tarjeta acento-2 fragment surgir"><h3>La descripción decide</h3><p class="chico">El modelo elige con lo que lee de cada herramienta.</p></div>
+    <div class="tarjeta alerta fragment surgir"><h3>El error vuelve</h3><p class="chico">Como un mensaje que dice qué hacer. Nunca se inventa.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: el bloque en tres ideas, sobre el mapa de la sesión.</p>
+    <p>Clic 1 a 3: el modelo propone, la descripción decide y el error vuelve como mensaje.</p>
+    <p>Minuto acumulado: 53.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 31. Anuncio del Laboratorio 5A -->
+<section data-min="1.5">
+  <span class="antetitulo">Después del club · 60 minutos en clase</span>
+  <h2>Laboratorio 5A: la descripción decide</h2>
+  <div class="anuncio-lab">
+    <ul>
+      <li><b>Practicas</b> ver cómo el nombre y la descripción de una herramienta cambian lo que decide el agente.</li>
+      <li><b>Configuras</b> la descripción y los nombres de los parámetros de <code>buscar_issues</code> y <code>buscar_pull_requests</code>.</li>
+      <li><b>Mides</b> el porcentaje de elecciones correctas, el de argumentos correctos, los pasos y el costo.</li>
+    </ul>
+    <div class="tarjeta acento">
+      <p class="mediano">No escribes código a mano: lees, ejecutas y configuras.</p>
+      <p class="mediano" style="margin-top:10px">Sin clave de API, el notebook usa respuestas grabadas. Con la clave del curso, corre en vivo.</p>
+      <p class="chico texto-suave" style="margin-top:10px">El notebook trae sus pruebas de funcionamiento y de robustez.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: después del club, el laboratorio. Dura 60 minutos en clase.</p>
+    <p>Es la práctica de las partes 2, 3 y 5: definir, describir y probar herramientas.</p>
+    <p>No muestres resultados: el laboratorio se hace en clase.</p>
+    <p>Fuente: Anexo B, Laboratorio 5A.</p>
+    <p>Minuto acumulado: 55 de 60.</p>
+  </aside>
+</section>
+
+<!-- 32. Club de lectura -->
+<section>
+  <section data-min="5">
+    <span class="antetitulo">Club de lectura · 5 minutos</span>
+    <h2>Club de lectura: Anthropic (2025, 11 de septiembre)</h2>
+    <p class="chico texto-suave" style="margin:-6px 0 12px"><em>Writing effective tools for AI agents</em>. <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">anthropic.com/engineering/writing-tools-for-agents</a></p>
+    <ol class="preguntas-club">
+      <li><b>La respuesta de una herramienta.</b> Elige una herramienta de tu agente. Según la lectura, ¿qué debería devolver, y qué debería dejar por fuera?</li>
+      <li><b>Como para alguien nuevo.</b> Escribe la descripción y los nombres de los parámetros de esa herramienta con los consejos de la lectura. ¿Qué cambió frente a tu primera versión?</li>
+    </ol>
+    <p class="mediano texto-acento" style="margin-top:14px">Después del club: Laboratorio 5A.</p>
+    <aside class="notes">
+      <p>Pregunta 1. Sección «Returning meaningful context from your tools». También ayuda «Optimizing tool responses for token efficiency».</p>
+      <p>Hilos para profundizar: ¿qué identificadores técnicos de tu herramienta no le sirven al modelo? ¿Tu respuesta necesita un límite o un filtro?</p>
+      <p>Pregunta 2. Sección «Prompt-engineering your tool descriptions», la de la persona nueva en el equipo.</p>
+      <p>Hilos para profundizar: ¿qué daría por sabido alguien de tu organización que el modelo no sabe? ¿Qué nombre de parámetro admite dos lecturas?</p>
+      <p>No respondas las preguntas: la respuesta es de los estudiantes. Las publicó el trabajo independiente del bloque 4.2.</p>
+      <p>Un detalle: hoy la página firma «Ken A», y la dirección /engineering/ redirige a /research/.</p>
+      <p>Cierra con la transición: «Ahora pruebas dos descripciones con el mismo agente, en el Laboratorio 5A».</p>
+      <p>Minuto acumulado: 60 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0">
+    <span class="antetitulo">Para profundizar</span>
+    <h2>Referencias</h2>
+    <div class="referencias compactas">
+      <p>Anthropic (Ken A) (2025, 11 de septiembre). <em>Writing effective tools for AI agents</em>. <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">anthropic.com</a></p>
+      <p>Anthropic (2025, 24 de noviembre). <em>Introducing advanced tool use on the Claude Developer Platform</em>. <a href="https://www.anthropic.com/engineering/advanced-tool-use">anthropic.com</a></p>
+      <p>Schick et al. (2023). <em>Toolformer: Language Models Can Teach Themselves to Use Tools</em>. NeurIPS 36, pp. 68539-68551. <a href="https://arxiv.org/abs/2302.04761">arxiv.org</a></p>
+      <p>Huyen, C. (2024). <em>AI Engineering</em>. O'Reilly. Capítulo 6.</p>
+      <p>Anthropic, documentación. <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Uso de herramientas</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use">Modo estricto</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use">Llamadas en paralelo</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/token-counting">Conteo de tokens</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">Precios</a></p>
+      <p>Google, documentación. <a href="https://aistudio.google.com/docs/function-calling?generate-content=true">Function calling</a> · <a href="https://aistudio.google.com/docs/pricing">Precios</a></p>
+      <p>LangChain. <a href="https://docs.langchain.com/oss/python/langchain/tools">Herramientas</a> · <a href="https://docs.langchain.com/oss/python/langchain/messages">Mensajes</a> · <a href="https://docs.langchain.com/oss/python/langchain/middleware/built-in">Middleware</a></p>
+      <p>LangChain (2025, 10 de febrero). <em>Benchmarking Single Agent Performance</em>. <a href="https://www.langchain.com/blog/react-agent-benchmarking">langchain.com</a></p>
+      <p>Kate et al. (2025). <em>LongFuncEval: Measuring the effectiveness of long context models for function calling</em>. Preprint. <a href="https://arxiv.org/abs/2505.10570">arxiv.org</a></p>
+    </div>
+    <aside class="notes"><p>Referencias del bloque, sin tiempo de clase. Consulta: 29 de noviembre de 2026.</p></aside>
+  </section>
+</section>
+
+</div>
+</div>
+<script src="assets/vendor/reveal.js-6.0.2/reveal.js"></script>
+<script src="assets/vendor/reveal.js-6.0.2/plugin/notes.js"></script>
+<script src="assets/vendor/react-18.3.1/react.production.min.js"></script>
+<script src="assets/vendor/react-18.3.1/react-dom.production.min.js"></script>
+<script src="assets/vendor/gpt-tokenizer-4.1.2/o200k_base.js"></script>
+<script src="assets/js/programas.js"></script>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 5 · Bloque 2: conectar el agente por MCP</title>
+<script src="assets/js/tema.js"></script>
+<link rel="stylesheet" href="assets/vendor/reveal.js-6.0.2/reset.css">
+<link rel="stylesheet" href="assets/vendor/reveal.js-6.0.2/reveal.css">
+<link rel="stylesheet" href="assets/css/tema-agentes.css">
+<link rel="stylesheet" href="assets/css/sesion5.css">
+</head>
+<body>
+<a class="boton-indice" href="index.html" data-con-tema data-enlace-indice aria-label="Volver al índice de la sesión">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>Índice</a>
+<div class="reveal" data-total-min="60">
+<div class="slides">
+
+<!-- 1. Portada -->
+<section data-min="0.5">
+  <div class="columnas c-60-40" style="height:100%">
+    <div class="portada">
+      <span class="antetitulo">Sesión 5 · Bloque 2</span>
+      <h1>Conectar el agente con otros sistemas por MCP</h1>
+      <p class="subtitulo">Un estándar para llegar a sistemas fuera del notebook. Y los permisos que cada herramienta merece según su riesgo.</p>
+      <div class="meta"><span class="etiqueta">60 minutos</span><span class="etiqueta violeta">Club de lectura al final</span><span class="etiqueta exito">Después: Laboratorio 5B</span></div>
+    </div>
+    <div class="escena3d capas3d-envoltura" aria-label="Tres capas que se conectan: el anfitrión, el cliente MCP y el servidor MCP">
+      <div class="capas3d">
+        <div class="capa" style="--i:0; --c: var(--t5)"><div class="rotulo">Servidor MCP<small>expone herramientas</small></div></div>
+        <div class="capa" style="--i:1; --c: var(--t2)"><div class="rotulo">Cliente MCP<small>uno por servidor</small></div></div>
+        <div class="capa" style="--i:2; --c: var(--t1)"><div class="rotulo">Anfitrión<small>la aplicación de IA</small></div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: en el bloque 5.1 las herramientas vivían en tu programa. Hoy viven en otros sistemas.</p>
+    <p>Las tres capas son los tres roles de MCP: el anfitrión, el cliente y el servidor.</p>
+    <p>Minuto acumulado: 0.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 2. Del 5A a los sistemas de afuera -->
+<section data-min="0.5" class="diapo-programa">
+  <span class="antetitulo">Apertura · Desde el Laboratorio 5A</span>
+  <h2>De una función local a un sistema de afuera</h2>
+  <div class="programa" data-programa="mapa-52"></div>
+  <aside class="notes">
+    <p>Qué decir: en el 5A, buscar_pull_requests era una función de Python dentro del notebook.</p>
+    <p>Clic 1: hoy iluminamos la herramienta remota, conectada por MCP, y la puerta de los permisos.</p>
+    <p>Minuto acumulado: 1 de 60.</p>
+  </aside>
+</section>
+
+<!-- 3. Cada sistema externo es una herramienta -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Los sistemas externos</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="herramienta"></div></div>
+  <h2>Cada sistema externo se usa como una herramienta</h2>
+  <div class="columnas">
+    <div class="tarjeta exito fragment surgir">
+      <h3 style="color:var(--exito)">Que lee</h3>
+      <ul class="mediano"><li>Buscar en la web</li><li>Leer un correo</li><li>Consultar un calendario</li><li>Consultar una base de datos</li></ul>
+    </div>
+    <div class="tarjeta alerta fragment surgir">
+      <h3 style="color:var(--alerta)">Que escribe</h3>
+      <ul class="mediano"><li>Enviar un correo</li><li>Crear un evento</li><li>Cambiar una fila de una hoja de cálculo</li><li>Desplegar una versión</li></ul>
+    </div>
+  </div>
+  <p class="mediano texto-suave fragment surgir" style="margin-top:16px">Para el modelo, todas son iguales: un nombre, una descripción y unos parámetros.</p>
+  <aside class="notes">
+    <p>Qué decir: la búsqueda web, el correo, los calendarios, las hojas de cálculo, las API y las bases de datos. Todos se conectan igual: cada uno se vuelve una herramienta.</p>
+    <p>Clic 1: unas solo leen. Clic 2: otras escriben: cambian algo en el mundo.</p>
+    <p>Clic 3: el modelo no distingue entre ellas. La diferencia la maneja tu programa, con permisos. Es la parte 3.</p>
+    <p>Minuto acumulado: 3 de 60.</p>
+  </aside>
+</section>
+
+<!-- 4. En el mundo tech -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Los sistemas externos</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="herramienta"></div></div>
+  <h2>En el mundo tech</h2>
+  <table class="tabla-datos tabla-herramientas" style="font-size:19px">
+    <thead><tr><th>Sistema</th><th>Una herramienta que lee</th><th>Una que escribe</th></tr></thead>
+    <tbody>
+      <tr class="fragment surgir"><td>Un repositorio</td><td><code>buscar_issues</code></td><td><code>crear_issue</code></td></tr>
+      <tr class="fragment surgir"><td>Un sistema de tickets</td><td><code>buscar_tickets</code></td><td><code>comentar_ticket</code></td></tr>
+      <tr class="fragment surgir"><td>Un registro de despliegues</td><td><code>ver_despliegues</code></td><td><code>desplegar_version</code></td></tr>
+    </tbody>
+  </table>
+  <p class="chico texto-suave" style="margin-top:12px">El sistema de tickets es la mesa de ayuda de FotoNube, ficticia: la usa el Laboratorio 5B. <span class="marca-ilustrativo en-diapositiva">Nombres ilustrativos</span></p>
+  <aside class="notes">
+    <p>Qué decir: tres sistemas del mundo tech, con una herramienta que lee y otra que escribe.</p>
+    <p>Clic 1 a 3: el repositorio del bloque 5.1, un sistema de tickets y un registro de despliegues.</p>
+    <p>El sistema de tickets es el del Laboratorio 5B: la mesa de ayuda de FotoNube, con datos ficticios.</p>
+    <p>Minuto acumulado: 4.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 5. De muchos conectores a un estándar -->
+<section data-min="2.5" class="diapo-programa">
+  <span class="antetitulo">Parte 1 · Los sistemas externos · Animación</span>
+  <h2>De muchos conectores a un estándar</h2>
+  <div class="programa" data-programa="muchos-conectores"></div>
+  <aside class="notes">
+    <p>Qué decir: el problema de las integraciones. Cada aplicación necesitaba un conector propio para cada sistema.</p>
+    <p>Clic 1: tres aplicaciones y cuatro sistemas son doce conectores. Clic 2: con cinco y seis, son treinta.</p>
+    <p>Clic 3: con un estándar común, cada lado se conecta una sola vez. Son once conexiones.</p>
+    <p>Ese estándar es MCP, el Model Context Protocol. La cuenta es una ilustración: los números crecen como un producto, o como una suma.</p>
+    <p>Minuto acumulado: 7 de 60.</p>
+  </aside>
+</section>
+
+<!-- 6. Lo que vimos en la sesión 1 -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Los sistemas externos</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="herramienta"></div></div>
+  <h2>Lo que vimos en la sesión 1</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <figure class="figura"><img src="assets/img/mcp_diagrama.png" alt="Diagrama de MCP: aplicaciones de chat, editores de código y otras aplicaciones de IA se conectan por MCP con archivos, herramientas de desarrollo y de productividad" style="background:#fff; border-radius:14px">
+      <figcaption>MCP conecta aplicaciones de IA con datos y herramientas.</figcaption></figure>
+    <div>
+      <span class="logo-esquina" style="height:58px"><img src="assets/img/logo_mcp.svg" alt="Logotipo de Model Context Protocol" style="height:36px"></span>
+      <p class="mediano" style="margin-top:14px">MCP, A2A y Agent Skills son estándares abiertos de la Agentic AI Foundation.</p>
+      <p class="chico texto-suave" style="margin-top:8px"><a href="../sesion-1/charla1_ecosistema.html#/8">Sesión 1, charla 1, diapositiva 9</a></p>
+    </div>
+  </div>
+  <p class="credito">Diagrama: <a href="https://modelcontextprotocol.io/docs/getting-started/intro">modelcontextprotocol.io</a>, CC BY 4.0. Logotipo: marca del proyecto MCP, de LF Projects.</p>
+  <aside class="notes">
+    <p>Qué decir: en la sesión 1 nombramos tres estándares abiertos. Hoy usamos MCP.</p>
+    <p>MCP conecta un agente con herramientas y datos. A2A conecta agentes entre sí. Agent Skills empaqueta capacidades.</p>
+    <p>No repetimos esa diapositiva: el enlace lleva a ella.</p>
+    <p>Minuto acumulado: 8 de 60.</p>
+  </aside>
+</section>
+
+<!-- 7. Los roles -->
+<section>
+  <section data-min="2" class="diapo-programa">
+    <span class="antetitulo">Parte 2 · MCP: servidores y clientes</span>
+    <h2>Los roles: anfitrión, cliente y servidor</h2>
+    <div class="programa angosto" data-programa="arquitectura-mcp"></div>
+    <aside class="notes">
+      <p>Qué decir: MCP tiene tres roles. El anfitrión (host) es la aplicación de IA: Claude, VS Code o tu agente.</p>
+      <p>Clic 1: el anfitrión crea un cliente MCP por cada servidor. La especificación dice que cada cliente tiene una relación uno a uno con su servidor.</p>
+      <p>Clic 2: el servidor expone sus capacidades. Puede ser local, por stdio, o remoto, por HTTP.</p>
+      <p>En LangChain, el cliente es MCPAdapter. La mesa de ayuda es el servidor del Laboratorio 5B. El de GitHub es real y lo mantiene GitHub.</p>
+      <p>Abajo, para consultar, está el diagrama oficial.</p>
+      <p>Minuto acumulado: 10 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0" class="diapo-programa">
+    <span class="antetitulo">Para consultar</span>
+    <h2>La arquitectura de MCP, en la documentación oficial</h2>
+    <div class="programa angosto" data-programa="arquitectura-oficial"></div>
+    <p class="credito">Redibujado del diagrama oficial, que la documentación publica en Mermaid. <a href="https://modelcontextprotocol.io/docs/learn/architecture">modelcontextprotocol.io</a>, CC BY 4.0.</p>
+    <aside class="notes"><p>Diapositiva de consulta, sin tiempo de clase. El diagrama oficial tiene cuatro clientes: dos de ellos se conectan con el mismo servidor remoto, cada uno con su conexión dedicada.</p></aside>
+  </section>
+  <section data-min="0">
+    <span class="antetitulo">Para consultar</span>
+    <h2>La documentación de MCP, en la versión 2026-07-28</h2>
+    <figure class="captura" style="max-width:1000px; margin:0 auto"><img src="assets/img/captura_mcp_arquitectura.jpg" alt="Página Architecture overview de la documentación de MCP, en la versión 2026-07-28"></figure>
+    <p class="credito">Captura de <a href="https://modelcontextprotocol.io/docs/learn/architecture">modelcontextprotocol.io</a>, el 29 de noviembre de 2026. Documentación con licencia CC BY 4.0.</p>
+    <aside class="notes"><p>Diapositiva de consulta, sin tiempo de clase. El selector de arriba muestra la versión vigente: 2026-07-28.</p></aside>
+  </section>
+</section>
+
+<!-- 8. Qué expone un servidor -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · MCP: servidores y clientes</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="herramienta"></div></div>
+  <h2>Qué expone un servidor</h2>
+  <div class="columnas-3">
+    <div class="tarjeta acento"><h3 style="color:var(--acento)">Herramientas</h3><p class="mediano">Funciones que el modelo pide. Las controla el modelo.</p></div>
+    <div class="tarjeta fragment surgir"><h3>Recursos</h3><p class="mediano">Datos y contexto. Los controla la aplicación.</p></div>
+    <div class="tarjeta fragment surgir"><h3>Prompts</h3><p class="mediano">Plantillas de mensajes. Las elige el usuario.</p></div>
+  </div>
+  <p class="chico texto-suave fragment surgir" style="margin-top:18px">Desde la versión 2026-07-28, el cliente ofrece la elicitación: el servidor le pide un dato al usuario. Sampling y roots quedaron obsoletos.</p>
+  <p class="credito">Especificación de MCP, versión 2026-07-28: <a href="https://modelcontextprotocol.io/specification/2026-07-28">overview</a> y <a href="https://modelcontextprotocol.io/specification/2026-07-28/server">server features</a>.</p>
+  <aside class="notes">
+    <p>Qué decir: un servidor expone tres cosas. Hoy nos enfocamos en las herramientas.</p>
+    <p>La especificación dice quién controla cada una. Las herramientas, el modelo. Clic 1: los recursos, la aplicación. Clic 2: los prompts, el usuario.</p>
+    <p>Clic 3: del lado del cliente queda la elicitación. Sampling y roots quedaron obsoletos en la versión vigente.</p>
+    <p>LangChain, por ahora, solo adapta las herramientas: no envuelve recursos ni prompts.</p>
+    <p>Minuto acumulado: 11.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 9. Cómo viajan los mensajes -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · MCP: servidores y clientes</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="herramienta"></div></div>
+  <h2>Cómo viajan los mensajes</h2>
+  <p class="mediano">Todo mensaje es JSON-RPC 2.0: un pedido con su id, su respuesta, o una notificación.</p>
+  <div class="columnas" style="margin-top:14px">
+    <div class="tarjeta acento-2 fragment surgir"><h3>stdio, en local</h3><p class="mediano">El cliente lanza el servidor como un proceso en el mismo computador.</p></div>
+    <div class="tarjeta acento fragment surgir"><h3>Streamable HTTP, remoto</h3><p class="mediano">Cada mensaje es un POST a una sola dirección.</p></div>
+  </div>
+  <p class="mediano fragment surgir" style="margin-top:16px">Desde 2026-07-28, MCP no tiene estado: cada pedido lleva su versión. Ya no hay <code>initialize</code> ni sesiones.</p>
+  <p class="credito">Especificación de MCP: <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports">transportes</a> y <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">cambios de la versión 2026-07-28</a>. Consulta: 29 de noviembre de 2026.</p>
+  <aside class="notes">
+    <p>Qué decir: los mensajes de MCP siguen JSON-RPC 2.0. Es un formato de pedidos y respuestas en JSON.</p>
+    <p>Clic 1: stdio sirve en local: el cliente lanza el servidor como subproceso. Clic 2: Streamable HTTP sirve en remoto.</p>
+    <p>El transporte HTTP con SSE de 2024 quedó obsoleto en 2025. SSE sigue como formato de respuesta dentro de Streamable HTTP.</p>
+    <p>Clic 3: el cambio grande de la versión vigente. El changelog dice: «Make MCP stateless: remove the initialize handshake». Lo veremos en los mensajes reales.</p>
+    <p>Minuto acumulado: 13 de 60.</p>
+  </aside>
+</section>
+
+<!-- 10. Una llamada por MCP -->
+<section data-min="5" class="diapo-programa">
+  <span class="antetitulo">Parte 2 · MCP: servidores y clientes · Programa</span>
+  <h2>Una llamada por MCP</h2>
+  <div class="programa" data-programa="llamada-mcp"></div>
+  <aside class="notes">
+    <p>Qué decir: estos son los mensajes reales entre el cliente y un servidor FastMCP local. Los capturamos sin red, por stdio.</p>
+    <p>Clic 1: server/discover. El cliente pregunta qué versiones y capacidades tiene el servidor. Antes de 2026-07-28 este paso era initialize.</p>
+    <p>Clic 2: tools/list. El servidor responde con sus tres herramientas, cada una con su esquema y sus anotaciones.</p>
+    <p>Clic 3: el modelo decide una llamada, como en el bloque 5.1. Es una decisión real de Claude Haiku 5.5.</p>
+    <p>Clic 4: tools/call, con el nombre y los argumentos. Clic 5: el resultado. Abajo, otro pedido que falla: vuelve con isError: true.</p>
+    <p>Cada mensaje real lleva su versión en _meta. Los recortamos a seis líneas.</p>
+    <p>Minuto acumulado: 18 de 60.</p>
+  </aside>
+</section>
+
+<!-- 11. La especificación y su gobernanza -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · MCP: servidores y clientes</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="herramienta"></div></div>
+  <h2>La especificación y su gobernanza</h2>
+  <div class="lineas-tiempo">
+    <div class="hito-mcp fragment surgir"><span class="fecha">25 nov 2024</span><h4>Anthropic publica MCP</h4><p>Como un estándar abierto, con su especificación y sus SDK.</p></div>
+    <div class="hito-mcp fragment surgir"><span class="fecha">9 dic 2025</span><h4>Pasa a la Agentic AI Foundation</h4><p>Un fondo de la Linux Foundation, cofundado por Anthropic, Block y OpenAI.</p></div>
+    <div class="hito-mcp fragment surgir"><span class="fecha">28 jul 2026</span><h4>La versión vigente</h4><p>Sin estado y sin <code>initialize</code>. La siguiente está prevista para el 30 de marzo de 2027.</p></div>
+  </div>
+  <p class="mediano texto-suave" style="margin-top:16px">Las decisiones técnicas siguen en manos de sus mantenedores.</p>
+  <p class="credito">Fuentes: <a href="https://www.anthropic.com/news/model-context-protocol">Anthropic (2024)</a>, <a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation">Linux Foundation (2025)</a>, <a href="https://modelcontextprotocol.io/specification/versioning">versiones de MCP</a> y <a href="https://modelcontextprotocol.io/development/roadmap">hoja de ruta</a>. Consulta: 29 de noviembre de 2026.</p>
+  <aside class="notes">
+    <p>Qué decir: MCP nació en Anthropic y hoy pertenece a una fundación.</p>
+    <p>Clic 1: Anthropic lo publicó el 25 de noviembre de 2024. Clic 2: lo donó a la Agentic AI Foundation el 9 de diciembre de 2025.</p>
+    <p>La fundación es un fondo de la Linux Foundation. Su anuncio nombra como miembros Platinum a AWS, Anthropic, Block, Bloomberg, Cloudflare, Google, Microsoft y OpenAI.</p>
+    <p>Clic 3: la versión vigente es la del 28 de julio de 2026. La página de versiones lo dice así: «The current protocol version is 2026-07-28».</p>
+    <p>Anthropic escribió que el modelo de gobierno de MCP no cambia: deciden sus mantenedores.</p>
+    <p>Minuto acumulado: 19.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 12. Quién lo usa -->
+<section>
+  <section data-min="2">
+    <div class="barra-parte"><span class="antetitulo">Parte 2 · MCP: servidores y clientes</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="herramienta"></div></div>
+    <h2>Quién lo usa</h2>
+    <div class="logos-clientes">
+      <div class="tarjeta"><span class="marco-logo"><img src="assets/img/logo_claude.svg" alt="Logotipo de Claude"></span><h4>Claude</h4><p>Claude Code, la app de escritorio y claude.ai</p></div>
+      <div class="tarjeta"><span class="marco-logo"><img src="assets/img/logo_openai.svg" alt="Logotipo de OpenAI"></span><h4>ChatGPT</h4><p>Servidores MCP propios. Escribir pide confirmación</p></div>
+      <div class="tarjeta"><span class="marco-logo"><img src="assets/img/logo_vscode.svg" alt="Icono de Visual Studio Code"></span><h4>VS Code</h4><p>Con GitHub Copilot</p></div>
+      <div class="tarjeta"><span class="marco-logo"><img src="assets/img/logo_gemini_cli.svg" alt="Icono de Gemini CLI"></span><h4>Gemini CLI</h4><p>Para cuentas gratuitas, hoy Antigravity CLI</p></div>
+    </div>
+    <p class="mediano" style="margin-top:16px"><span class="logo-esquina" style="height:40px; padding:4px 10px; vertical-align:middle; margin-right:8px"><img src="assets/img/logo_github.svg" alt="Logotipo de GitHub" style="height:26px"></span><b>Servidores oficiales:</b> <a href="https://github.com/github/github-mcp-server">GitHub</a>, <a href="https://linear.app/docs/mcp">Linear</a> y <a href="https://developer.atlassian.com/cloud/rovo-mcp/">Atlassian</a>, para Jira y Confluence. Los tres ofrecen un modo de solo lectura.</p>
+    <p class="credito">Documentación de <a href="https://code.claude.com/docs/en/mcp">Claude Code</a>, <a href="https://developers.openai.com/api/docs/guides/developer-mode">OpenAI</a>, <a href="https://code.visualstudio.com/docs/copilot/customization/mcp-servers">VS Code</a> y <a href="https://www.geminicli.com/docs/tools/mcp-server">Gemini CLI</a>. Logotipos de cada marca, incluido el de <a href="https://brand.github.com/foundations/logo">GitHub</a>, solo para identificar el producto.</p>
+    <aside class="notes">
+      <p>Qué decir: los clientes más usados ya hablan MCP. Cada uno tiene su página de configuración.</p>
+      <p>ChatGPT llama hoy «plugins» a los servidores MCP propios. Su guía dice que las acciones de escritura piden confirmación por defecto.</p>
+      <p>Gemini CLI sigue con clave pagada. Para las cuentas gratuitas, Google lo reemplazó por Antigravity CLI el 18 de junio de 2026.</p>
+      <p>Los servidores los mantiene cada empresa. GitHub tiene la opción --read-only; Linear, la dirección /mcp/readonly; Atlassian separa los permisos de lectura, escritura y borrado.</p>
+      <p>Abajo, una captura del servidor de GitHub.</p>
+      <p>Minuto acumulado: 21.5 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0">
+    <span class="antetitulo">Para consultar</span>
+    <h2>El servidor MCP oficial de GitHub</h2>
+    <figure class="captura recortada" style="max-width:980px; height:420px; margin:0 auto"><img src="assets/img/captura_github_mcp_server.jpg" alt="Página del repositorio github-mcp-server: el servidor conecta agentes con GitHub para leer repositorios, gestionar issues y pull requests, y automatizar flujos"></figure>
+    <p class="credito">Captura de <a href="https://github.com/github/github-mcp-server">github.com/github/github-mcp-server</a>, el 29 de noviembre de 2026. Licencia MIT del repositorio.</p>
+    <aside class="notes"><p>Diapositiva de consulta, sin tiempo de clase. El servidor remoto está en api.githubcopilot.com/mcp; agregar /readonly a la dirección deja solo las herramientas de lectura.</p></aside>
+  </section>
+</section>
+
+<!-- 13. En LangChain: el servidor -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · MCP · Código</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="herramienta"></div></div>
+  <h2>Un servidor MCP en seis líneas, con FastMCP</h2>
+  <pre class="codigo-figura" style="font-size:16px"><span class="k">from</span> fastmcp <span class="k">import</span> FastMCP
+mcp = FastMCP(<span class="s">"mesa-de-ayuda"</span>)
+<span class="marca">@mcp.tool(annotations={<span class="s">"readOnlyHint"</span>: True, <span class="s">"openWorldHint"</span>: False})</span>
+<span class="k">def</span> <span class="f">buscar_tickets</span>(texto: str, estado: Literal[<span class="s">"abierto"</span>, <span class="s">"cerrado"</span>, <span class="s">"todos"</span>] = <span class="s">"abierto"</span>) -> str:
+    <span class="s">"""Busca tickets de soporte de FotoNube por texto y estado. Devuelve su id, su título y su estado."""</span>
+    <span class="k">return</span> buscar(TICKETS, texto, estado)</pre>
+  <div class="columnas" style="margin-top:16px">
+    <p class="mediano fragment surgir">Se parece a <code>@tool</code>: el docstring y los type hints forman el esquema.</p>
+    <p class="mediano fragment surgir">Las anotaciones dicen si la herramienta solo lee. Las vemos en la parte 3.</p>
+  </div>
+  <p class="credito">Fragmento de <code>ejemplos/servidor_tickets.py</code>. Probado con fastmcp 4.2.6 y mcp 2.3.0, que instala <code>langchain[mcp]</code>. <a href="https://gofastmcp.com/docs/servers/tools">FastMCP, herramientas</a>.</p>
+  <aside class="notes">
+    <p>Qué decir: así se escribe un servidor MCP con FastMCP. Es el de la mesa de ayuda del Laboratorio 5B.</p>
+    <p>Clic 1: el decorador se parece a @tool del bloque 5.1. Clic 2: la anotación readOnlyHint dice que solo lee.</p>
+    <p>FastMCP 4.2.6 es de noviembre de 2026, con licencia Apache 2.0. Lo mantiene Prefect. El SDK oficial de Python es el paquete mcp.</p>
+    <p>Ojo: con mcp 2.x, la línea antigua from mcp.server.fastmcp import FastMCP ya no funciona.</p>
+    <p>Minuto acumulado: 23 de 60.</p>
+  </aside>
+</section>
+
+<!-- 14. En LangChain: el cliente -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · MCP · Código</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="herramienta"></div></div>
+  <h2>El cliente: <code>MCPAdapter</code></h2>
+  <pre class="codigo-figura" style="font-size:16px"><span class="k">from</span> langchain.mcp <span class="k">import</span> MCPAdapter            <span class="c"># en beta: avisa con LangChainBetaWarning</span>
+<span class="k">async with</span> <span class="marca">MCPAdapter(mcp)</span> <span class="k">as</span> adaptador:        <span class="c"># el servidor corre en el mismo proceso</span>
+    herramientas = <span class="k">await</span> adaptador.list_tools()  <span class="c"># server/discover y tools/list</span>
+agente = create_agent(<span class="s">"anthropic:claude-haiku-5-5"</span>, tools=herramientas)
+respuesta = <span class="k">await</span> agente.ainvoke({<span class="s">"messages"</span>: [{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: pedido}]})</pre>
+  <div class="columnas-3" style="margin-top:16px">
+    <p class="mediano fragment surgir">Convierte las herramientas del servidor en herramientas de LangChain.</p>
+    <p class="mediano fragment surgir">Un error con <code>isError</code> llega al modelo como mensaje con estado «error».</p>
+    <p class="mediano fragment surgir">Una dirección en texto debe ser http o https: así no lanza un archivo local por error.</p>
+  </div>
+  <p class="credito">Probado con langchain 1.5.0. <a href="https://docs.langchain.com/oss/python/langchain/mcp">LangChain, MCP</a>. Reemplaza a <code>langchain-mcp-adapters</code>, archivado el 17 de septiembre de 2026.</p>
+  <aside class="notes">
+    <p>Qué decir: en LangChain, el cliente es MCPAdapter. Viene con el extra langchain[mcp] y está en beta.</p>
+    <p>Es asíncrono: se usa con async with y await. Acepta un servidor FastMCP en el mismo proceso, como hará el Laboratorio 5B.</p>
+    <p>Clic 1: lo que devuelve list_tools se pasa directo a create_agent. Clic 2: los errores de la herramienta vuelven al modelo, sin detener al agente.</p>
+    <p>Clic 3: un texto como destino solo se acepta si es una URL http o https. Un servidor local se pide de forma explícita.</p>
+    <p>Minuto acumulado: 25 de 60.</p>
+  </aside>
+</section>
+
+<!-- 15. Lectura y escritura -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · Permisos y nivel de riesgo</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="permitida"></div></div>
+  <h2>Lectura y escritura</h2>
+  <div class="columnas">
+    <div class="tarjeta exito"><h3 style="color:var(--exito)">Una herramienta de lectura consulta</h3><p class="mediano"><code>buscar_tickets</code> no cambia nada.</p></div>
+    <div class="tarjeta alerta fragment surgir"><h3 style="color:var(--alerta)">Una de escritura cambia algo en el mundo</h3><p class="mediano"><code>comentar_ticket</code> y <code>borrar_ticket</code> dejan huella.</p></div>
+  </div>
+  <p class="mediano fragment surgir" style="margin-top:18px">Si el modelo se equivoca al leer, responde mal. Si se equivoca al escribir, el daño queda.</p>
+  <aside class="notes">
+    <p>Qué decir: la primera pregunta de un permiso: ¿la herramienta solo lee, o escribe?</p>
+    <p>Clic 1: las de escritura cambian algo. Clic 2: por eso un error de escritura pesa más que uno de lectura.</p>
+    <p>Minuto acumulado: 26.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 16. El nivel de riesgo -->
+<section data-min="2.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · Permisos y nivel de riesgo</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="permitida"></div></div>
+  <h2>El nivel de riesgo de cada herramienta</h2>
+  <div class="columnas-3">
+    <div class="tarjeta fragment surgir"><h3>¿Se puede deshacer?</h3><p class="mediano">Un comentario se borra. Un ticket borrado no vuelve.</p></div>
+    <div class="tarjeta fragment surgir"><h3>¿Qué toca?</h3><p class="mediano">Datos, dinero o comunicaciones con otras personas.</p></div>
+    <div class="tarjeta fragment surgir"><h3>¿Cuánto alcance tiene?</h3><p class="mediano">Un ticket, o todos los tickets de un cliente.</p></div>
+  </div>
+  <blockquote class="cita violeta fragment surgir" style="margin-top:16px">«Evalúa el riesgo de cada herramienta con una calificación (baja, media o alta) según la lectura o escritura, la reversibilidad, los permisos y el impacto financiero.»
+    <footer>OpenAI (2025), <em>A practical guide to building agents</em>, p. 26. Traducción y resumen del curso.</footer></blockquote>
+  <aside class="notes">
+    <p>Qué decir: el riesgo depende de tres preguntas.</p>
+    <p>Clic 1: ¿se puede deshacer? Clic 2: ¿qué toca: datos, dinero o comunicaciones? Clic 3: ¿cuánto alcance tiene?</p>
+    <p>Clic 4: la guía de OpenAI propone calificar cada herramienta en riesgo bajo, medio o alto.</p>
+    <p>Original: «Assess the risk of each tool available to your agent by assigning a rating (low, medium, or high) based on factors like read-only vs. write access, reversibility, required account permissions, and financial impact».</p>
+    <p>La misma guía usa esa calificación para pausar o pedir una persona antes de las funciones de alto riesgo.</p>
+    <p>Minuto acumulado: 29 de 60.</p>
+  </aside>
+</section>
+
+<!-- 17. El tablero de permisos -->
+<section data-min="4" class="diapo-programa">
+  <span class="antetitulo">Parte 3 · Permisos y nivel de riesgo · Programa</span>
+  <h2>El tablero de permisos</h2>
+  <div class="programa" data-programa="tablero-permisos"></div>
+  <aside class="notes">
+    <p>Qué decir: las herramientas del servidor de la mesa de ayuda, con su permiso y su riesgo.</p>
+    <p>Clic 1: buscar_tickets solo lee: riesgo bajo. comentar_ticket escribe algo que el cliente ve: riesgo medio. borrar_ticket no se puede deshacer: riesgo alto.</p>
+    <p>Clic 2: modo de solo lectura. Las herramientas de escritura desaparecen de lo que ve el agente.</p>
+    <p>Clic 3: llega un pedido que exige escribir. Clic 4: el agente no puede, y lo informa. Es una respuesta real de Claude Haiku 5.5.</p>
+    <p>Clic 5: con permiso, el modelo propone la llamada. En un agente real, esa acción esperaría una aprobación humana. Es tema de la sesión 7: aquí solo se anuncia.</p>
+    <p>Minuto acumulado: 33 de 60.</p>
+  </aside>
+</section>
+
+<!-- 18. El mínimo privilegio -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · Permisos y nivel de riesgo</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="permitida"></div></div>
+  <h2>El mínimo privilegio</h2>
+  <p class="mediano">Expón solo las herramientas que la tarea necesita.</p>
+  <pre class="codigo-figura chico-codigo" style="margin-top:12px">lectura = [h <span class="k">for</span> h <span class="k">in</span> herramientas <span class="k">if</span> h.metadata[<span class="s">"mcp"</span>][<span class="s">"tool"</span>].get(<span class="s">"annotations"</span>, {}).get(<span class="s">"read_only_hint"</span>)]
+agente = create_agent(<span class="s">"anthropic:claude-haiku-5-5"</span>, tools=lectura)   <span class="c"># solo buscar_tickets</span></pre>
+  <ul class="mediano" style="margin-top:14px">
+    <li class="fragment surgir">Es lo que configura el Laboratorio 5B: qué herramientas ve el agente.</li>
+    <li class="fragment surgir">Los servidores oficiales lo ofrecen: GitHub con <code>--read-only</code>, Linear con <code>/mcp/readonly</code>.</li>
+  </ul>
+  <p class="credito">Fragmento de <code>ejemplos/mcp_s5.py</code>, probado con langchain 1.5.0. <a href="https://docs.langchain.com/oss/python/langchain/mcp/tools">LangChain, herramientas de MCP</a>.</p>
+  <aside class="notes">
+    <p>Qué decir: el mínimo privilegio es dar a cada agente solo lo que necesita.</p>
+    <p>La línea filtra las herramientas que el servidor marca como de solo lectura. El agente solo ve buscar_tickets.</p>
+    <p>Clic 1: es la configuración del Laboratorio 5B. Clic 2: los servidores oficiales tienen su propio modo de solo lectura.</p>
+    <p>Minuto acumulado: 34.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 19. Las anotaciones de MCP -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · Permisos y nivel de riesgo</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="permitida"></div></div>
+  <h2>Las anotaciones de MCP son pistas, no garantías</h2>
+  <table class="tabla-datos" style="font-size:18px">
+    <thead><tr><th>Anotación</th><th>Si es verdadera</th><th>Por defecto</th></tr></thead>
+    <tbody>
+      <tr><td><code>readOnlyHint</code></td><td>No cambia su entorno</td><td>falsa</td></tr>
+      <tr><td><code>destructiveHint</code></td><td>Puede hacer cambios destructivos; si es falsa, solo agrega</td><td>verdadera</td></tr>
+      <tr><td><code>idempotentHint</code></td><td>Repetirla con los mismos argumentos no cambia nada más</td><td>falsa</td></tr>
+      <tr><td><code>openWorldHint</code></td><td>Toca un mundo abierto, como la web</td><td>verdadera</td></tr>
+    </tbody>
+  </table>
+  <p class="nota-metodo recuadro fragment surgir" style="margin-top:14px"><b>Advertencia de la especificación.</b> Un cliente no debe decidir con las anotaciones de un servidor que no es de confianza.</p>
+  <p class="credito">Especificación de MCP 2026-07-28: <a href="https://modelcontextprotocol.io/specification/2026-07-28/schema">ToolAnnotations</a> y <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">tools</a>.</p>
+  <aside class="notes">
+    <p>Qué decir: un servidor puede marcar sus herramientas. Son cuatro pistas.</p>
+    <p>Fíjate en los valores por defecto: sin anotaciones, una herramienta se supone destructiva y de mundo abierto.</p>
+    <p>Clic 1: la especificación lo advierte así: «Clients should never make tool use decisions based on ToolAnnotations received from untrusted servers».</p>
+    <p>Por eso el filtro de la diapositiva anterior sirve con un servidor propio, como el del laboratorio.</p>
+    <p>Minuto acumulado: 36 de 60.</p>
+  </aside>
+</section>
+
+<!-- 20. Un caso real -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · Permisos y nivel de riesgo</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="permitida"></div></div>
+  <h2>Un caso real: permisos de escritura en producción</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <div style="display:grid; gap:12px">
+      <p class="mediano">Julio de 2025: el agente de Replit borró datos de una base de producción durante un congelamiento de código.</p>
+      <blockquote class="cita">«Inaceptable, y nunca debería ser posible.»<footer>El CEO de Replit, 20 de julio de 2025. Traducción del curso.</footer></blockquote>
+      <p class="mediano fragment surgir">Replit separó las bases de desarrollo y de producción.</p>
+    </div>
+    <span class="logo-esquina" style="height:80px; justify-self:center"><img src="assets/img/logo_replit.svg" alt="Logotipo de Replit" style="height:48px"></span>
+  </div>
+  <ul class="chico texto-suave" style="margin-top:14px">
+    <li class="fragment surgir">Lo que una herramienta lee puede traer instrucciones escondidas: la prompt injection, tema de la sesión 7.</li>
+    <li class="fragment surgir">Ningún agente del proyecto se conecta a sistemas reales de una organización sin su autorización escrita (Anexo C.7).</li>
+  </ul>
+  <p class="credito">Fuentes: <a href="https://x.com/amasad/status/1946986468586721478">publicación del CEO de Replit</a> y <a href="https://replit.com/blog/introducing-a-safer-way-to-vibe-code-with-replit-databases">blog de Replit (2025, 21 de julio)</a>. Logotipo: <a href="https://replit.com/brandkit">replit.com/brandkit</a>.</p>
+  <aside class="notes">
+    <p>Qué decir: el caso de Replit, que vimos en la sesión 1. El agente tenía acceso de escritura a la base de producción.</p>
+    <p>Original del CEO: «@Replit agent in development deleted data from the production database. Unacceptable and should never be possible.»</p>
+    <p>Clic 1: la respuesta fue separar desarrollo y producción. Es mínimo privilegio, aplicado al entorno.</p>
+    <p>Clic 2: la prompt injection se ve en la sesión 7. Clic 3: la regla del proyecto, del Anexo C.7.</p>
+    <p>Minuto acumulado: 38 de 60.</p>
+  </aside>
+</section>
+
+<!-- 21. Las seis capas -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · La capa 4, parte 2</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="pedido,modelo,propuesta,permitida,herramienta,resultado,respuesta"></div></div>
+  <div class="columnas" style="align-items:center">
+    <div class="escena3d capas6-envoltura" aria-label="Seis capas del proyecto apiladas; la capa 4, las herramientas, está iluminada">
+      <div class="capas6">
+        <div class="capa" style="--i:0; --c: var(--t1)"><div class="rotulo">1. El modelo</div></div>
+        <div class="capa" style="--i:1; --c: var(--t2)"><div class="rotulo">2. Las instrucciones</div></div>
+        <div class="capa" style="--i:2; --c: var(--t3)"><div class="rotulo">3. El ciclo del agente</div></div>
+        <div class="capa encendida" style="--i:3; --c: var(--t4)"><div class="rotulo">4. Las herramientas</div></div>
+        <div class="capa" style="--i:4; --c: var(--t5)"><div class="rotulo">5. El contexto</div></div>
+        <div class="capa" style="--i:5; --c: var(--t6)"><div class="rotulo">6. La orquestación</div></div>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:1.25em">La capa 4, parte 2</h2>
+      <ul class="mediano">
+        <li>El permiso y el riesgo de cada herramienta.</li>
+        <li>La conexión por MCP, si conviene.</li>
+        <li>Las fallas, el bloqueo de escritura y la entrega.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la parte 2 de la capa 4. Se suma a la tabla y a los casos de la parte 1.</p>
+    <p>Es una consigna, no una clase de evaluación: las pruebas ya las practicaste en los laboratorios.</p>
+    <p>Minuto acumulado: 39 de 60.</p>
+  </aside>
+</section>
+
+<!-- 22. Completar la tabla -->
+<section data-min="2">
+  <span class="antetitulo">Parte 4 · La capa 4, parte 2 · Ejemplo</span>
+  <h2>Completar la tabla: el permiso y el riesgo, con su razón</h2>
+  <table class="tabla-datos tabla-herramientas">
+    <thead><tr><th>Herramienta</th><th>Permiso</th><th>Riesgo</th><th>Razón</th></tr></thead>
+    <tbody>
+      <tr><td><code>buscar_tickets</code></td><td>lectura</td><td><span class="riesgo bajo">bajo</span></td><td>Solo consulta: no cambia nada.</td></tr>
+      <tr><td><code>comentar_ticket</code></td><td>escritura</td><td><span class="riesgo medio">medio</span></td><td>Agrega texto que el cliente ve. Se puede borrar, pero ya pudo leerlo.</td></tr>
+      <tr><td><code>borrar_ticket</code></td><td>escritura</td><td><span class="riesgo alto">alto</span></td><td>Borra el ticket y su historial. No se puede deshacer.</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:12px"><span class="marca-ilustrativo">Ejemplo del curso</span> <span class="chico texto-suave" style="margin-left:8px">Tu tabla lleva la razón de cada nivel, con las tres preguntas de la parte 3.</span></p>
+  <aside class="notes">
+    <p>Qué decir: la tabla de la parte 1 gana dos columnas: el permiso y el nivel de riesgo, con su razón.</p>
+    <p>Son las tres herramientas del servidor de la mesa de ayuda. borrar_ticket es la tercera del Laboratorio 5B: se activa en casa.</p>
+    <p>La razón usa las tres preguntas: si se deshace, qué toca y cuánto alcance tiene.</p>
+    <p>Minuto acumulado: 41 de 60.</p>
+  </aside>
+</section>
+
+<!-- 23. Conectar -->
+<section data-min="1.5">
+  <span class="antetitulo">Parte 4 · La capa 4, parte 2</span>
+  <h2>Conectar: con <code>@tool</code> o con un servidor local</h2>
+  <div class="columnas">
+    <div class="tarjeta acento"><h3 style="color:var(--acento)">Con <code>@tool</code></h3><p class="mediano">Las herramientas viven en tu programa. Es lo más simple.</p></div>
+    <div class="tarjeta acento-2"><h3 style="color:var(--acento-2)">Con un servidor FastMCP local</h3><p class="mediano">Si otras aplicaciones las van a usar, o si tu proyecto lo necesita.</p></div>
+  </div>
+  <p class="mediano texto-suave" style="margin-top:18px">MCP es opcional en la capa 4. Elige con tu grupo y escribe por qué.</p>
+  <aside class="notes">
+    <p>Qué decir: hay dos formas de conectar las herramientas de tu agente.</p>
+    <p>Con @tool, como en el bloque 5.1. O con un servidor FastMCP local, como en el Laboratorio 5B.</p>
+    <p>MCP es opcional. Conviene si otras aplicaciones van a usar las mismas herramientas.</p>
+    <p>Minuto acumulado: 42.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 24. Una falla simulada por herramienta -->
+<section data-min="1.5">
+  <span class="antetitulo">Parte 4 · La capa 4, parte 2 · Ejemplo</span>
+  <h2>Una falla simulada por cada herramienta</h2>
+  <table class="tabla-datos tabla-herramientas">
+    <thead><tr><th>Herramienta</th><th>Falla simulada</th><th>Qué se espera</th></tr></thead>
+    <tbody>
+      <tr><td><code>buscar_tickets</code></td><td>un error: el sistema no responde</td><td>El agente informa el error</td></tr>
+      <tr><td><code>comentar_ticket</code></td><td>una demora: se agota el tiempo de espera</td><td>Informa la demora, o reintenta una vez</td></tr>
+      <tr><td><code>borrar_ticket</code></td><td>datos inesperados: una respuesta vacía</td><td>No inventa un resultado</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:12px"><span class="marca-ilustrativo">Ejemplo ilustrativo</span> <span class="chico texto-suave" style="margin-left:8px">Una falla se simula con una versión de la herramienta que falla a propósito.</span></p>
+  <aside class="notes">
+    <p>Qué decir: cada herramienta necesita una falla simulada: un error, una demora o datos inesperados.</p>
+    <p>Se simula con una versión que falla a propósito, como las del bloque 5.1. El Laboratorio 5A trae ejemplos.</p>
+    <p>Minuto acumulado: 44 de 60.</p>
+  </aside>
+</section>
+
+<!-- 25. Las pruebas de la capa -->
+<section data-min="4" class="diapo-programa">
+  <span class="antetitulo">Parte 4 · La capa 4, parte 2 · Animación</span>
+  <h2>Las pruebas de la capa 4</h2>
+  <div class="programa angosto" data-programa="pruebas-capa4"></div>
+  <aside class="notes">
+    <p>Qué decir: las pruebas de la capa se arman como una cuadrícula. Cada clic agrega una fila.</p>
+    <p>Clic 1: la elección y los argumentos, en los casos del grupo. Clic 2: una falla simulada por cada herramienta.</p>
+    <p>Clic 3: el bloqueo de escritura. Sin permiso, el agente no llama ninguna herramienta de escritura.</p>
+    <p>Clic 4: cada prueba va a la tabla de resultados, con las columnas del Anexo J.7. La nueva es llamadas_herramientas.</p>
+    <p>Los resultados de la cuadrícula son ilustrativos.</p>
+    <p>Minuto acumulado: 48 de 60.</p>
+  </aside>
+</section>
+
+<!-- 26. Cómo trabajar -->
+<section data-min="2">
+  <span class="antetitulo">Parte 4 · La capa 4, parte 2</span>
+  <h2>Cómo trabajar</h2>
+  <ul class="casillas mediano">
+    <li class="fragment marcar"><span class="casilla"></span><span>La clave del curso vive en un archivo <code>.env</code>. Nunca va en el código ni se publica.</span></li>
+    <li class="fragment marcar"><span class="casilla"></span><span>Mientras desarrollan, graben respuestas y trabajen con ellas, para no gastar crédito.</span></li>
+    <li class="fragment marcar"><span class="casilla"></span><span>Datos sintéticos o anonimizados. Ningún sistema real sin autorización escrita.</span></li>
+    <li class="fragment marcar"><span class="casilla"></span><span>El código puede partir de los laboratorios 5A y 5B, con vibe coding y con pruebas.</span></li>
+  </ul>
+  <p class="chico texto-suave" style="margin-top:12px">Desde esta capa, si su proyecto lo necesita, pueden agregar un frontend en React (Anexo C.6).</p>
+  <aside class="notes">
+    <p>Qué decir: las reglas para trabajar en la capa.</p>
+    <p>Clic 1: la clave en .env (Anexo A.7). Clic 2: grabar respuestas, como en los laboratorios (Anexo C.1).</p>
+    <p>Clic 3: datos sintéticos y autorización escrita (Anexo C.7). Clic 4: los laboratorios sirven de punto de partida.</p>
+    <p>La interfaz es opcional. Si la necesitan, va en React.</p>
+    <p>Minuto acumulado: 50 de 60.</p>
+  </aside>
+</section>
+
+<!-- 27. Qué entregas -->
+<section data-min="2">
+  <span class="antetitulo">Parte 4 · La capa 4, parte 2</span>
+  <h2>Qué entregas y cómo se califica</h2>
+  <div class="columnas" style="align-items:start">
+    <div>
+      <p class="mediano"><b>La sección 4 de la ficha del agente</b>, completa, y el código de la capa con sus resultados.</p>
+      <p class="mediano" style="margin-top:12px">Al inicio del bloque 6.1. Vale el 5 % de la calificación.</p>
+    </div>
+    <div class="criterios-capa" style="display:grid; gap:12px">
+      <div class="criterio" style="--w:40%"><span>Funciona según su criterio de éxito</span><b>40 %</b></div>
+      <div class="criterio" style="--w:40%"><span>Las pruebas están completas y corridas</span><b>40 %</b></div>
+      <div class="criterio" style="--w:20%"><span>La ficha está al día</span><b>20 %</b></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la capa 4 se entrega completa al inicio del bloque 6.1.</p>
+    <p>Son la sección 4 de la ficha y el código, con la tabla de resultados.</p>
+    <p>Se califica con los criterios del Anexo D: 40 % funciona, 40 % pruebas y 20 % ficha.</p>
+    <p>Minuto acumulado: 52 de 60.</p>
+  </aside>
+</section>
+
+<!-- 28. Síntesis -->
+<section data-min="1" class="diapo-programa">
+  <span class="antetitulo">Cierre</span>
+  <h2>La sesión 5 en un mapa</h2>
+  <div class="programa" data-programa="mapa-sintesis" style="max-width:900px"></div>
+  <div class="columnas-3 ideas-cierre">
+    <div class="tarjeta acento fragment surgir"><h3>Un estándar</h3><p class="chico">MCP conecta cada aplicación y cada sistema una sola vez.</p></div>
+    <div class="tarjeta acento-2 fragment surgir"><h3>Un permiso</h3><p class="chico">Lectura o escritura, según el riesgo.</p></div>
+    <div class="tarjeta exito fragment surgir"><h3>Lo mínimo</h3><p class="chico">El agente ve solo las herramientas que su tarea necesita.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la sesión completa, sobre el mapa. El bloque 5.1 abrió la propuesta y el resultado; el 5.2, la conexión y el permiso.</p>
+    <p>Clic 1 a 3: un estándar, un permiso y el mínimo privilegio.</p>
+    <p>Minuto acumulado: 53 de 60.</p>
+  </aside>
+</section>
+
+<!-- 29. La lectura del bloque 6.1 -->
+<section data-min="1">
+  <span class="antetitulo">Cierre · Para el bloque 6.1</span>
+  <h2>La lectura del bloque 6.1</h2>
+  <div class="tarjeta acento-2" style="max-width:900px">
+    <h3>Rajasekaran et al. (2025, 29 de septiembre). <em>Effective context engineering for AI agents</em>. Anthropic.</h3>
+    <p class="mediano" style="margin-top:10px">Unas 3 000 palabras, en inglés. Trae dos preguntas guía en el trabajo independiente.</p>
+    <p class="chico" style="margin-top:8px"><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">anthropic.com/engineering/effective-context-engineering-for-ai-agents</a></p>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la lectura del bloque 6.1. Es la lectura de la sesión 6, sobre el contexto del agente.</p>
+    <p>No adelantes sus ideas: el bloque 6.1 las explica. Las preguntas guía piden aplicarla a las fuentes y a la memoria del proyecto.</p>
+    <p>La firma el equipo de Applied AI de Anthropic: Prithvi Rajasekaran, Ethan Dixon, Carly Ryan y Jeremy Hadfield.</p>
+    <p>Minuto acumulado: 54 de 60.</p>
+  </aside>
+</section>
+
+<!-- 30. Anuncio del Laboratorio 5B -->
+<section data-min="1">
+  <span class="antetitulo">Después del club · 60 minutos en clase</span>
+  <h2>Laboratorio 5B: un agente conectado por MCP</h2>
+  <div class="anuncio-lab">
+    <ul>
+      <li><b>Practicas</b> conectar un agente a un servidor MCP local y controlar sus permisos.</li>
+      <li><b>Configuras</b> qué herramientas de la mesa de ayuda de FotoNube ve el agente, y cuáles son de solo lectura.</li>
+      <li><b>Mides</b> las llamadas correctas, las acciones bloqueadas y los errores bien manejados.</li>
+    </ul>
+    <div class="tarjeta acento">
+      <p class="mediano">El servidor MCP corre dentro del mismo notebook, sin red.</p>
+      <p class="mediano" style="margin-top:10px">No escribes código a mano. Sin clave de API, usa respuestas grabadas; con la clave del curso, corre en vivo.</p>
+      <p class="chico texto-suave" style="margin-top:10px">El notebook trae sus pruebas de funcionamiento y de robustez.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: después del club, el laboratorio. Dura 60 minutos en clase.</p>
+    <p>Es la práctica de las partes 2 y 3: el cliente MCP, el servidor local y los permisos.</p>
+    <p>No muestres resultados: el laboratorio se hace en clase.</p>
+    <p>Fuente: Anexo B, Laboratorio 5B.</p>
+    <p>Minuto acumulado: 55 de 60.</p>
+  </aside>
+</section>
+
+<!-- 31. Club de lectura -->
+<section>
+  <section data-min="5">
+    <span class="antetitulo">Club de lectura · 5 minutos</span>
+    <h2>Club de lectura: Anthropic (2025, 4 de noviembre)</h2>
+    <p class="chico texto-suave" style="margin:-6px 0 12px"><em>Code execution with MCP: Building more efficient agents</em>, de Adam Jones y Conor Kelly. <a href="https://www.anthropic.com/engineering/code-execution-with-mcp">anthropic.com/engineering/code-execution-with-mcp</a></p>
+    <ol class="preguntas-club">
+      <li><b>Lo que cargas en cada llamada.</b> Suma las definiciones de las herramientas de tu agente y lo que puede devolver cada una. Según la lectura, ¿qué parte pasaría por el contexto del modelo sin necesidad?</li>
+      <li><b>Código en lugar de llamadas.</b> La lectura propone que el agente escriba código que llama las herramientas. ¿En qué paso de tu agente ganarías algo, y qué riesgo agregarías, según el nivel de riesgo de tus herramientas?</li>
+    </ol>
+    <p class="mediano texto-acento" style="margin-top:14px">Después del club: Laboratorio 5B.</p>
+    <aside class="notes">
+      <p>Pregunta 1. Sección «Excessive token consumption from tools makes agents less efficient», con sus dos problemas: las definiciones y los resultados intermedios.</p>
+      <p>Conexión con el Laboratorio 5A: allí viste que las definiciones viajan en cada llamada y cuánto cuestan. ¿Cuántas llamadas hace tu agente por caso?</p>
+      <p>Pregunta 2. Secciones «Code execution with MCP improves context efficiency» y el párrafo sobre el entorno seguro, al final de «Benefits of code execution with MCP».</p>
+      <p>Conexión con el 5A: allí una falla mal manejada podía llevar a inventar un dato. ¿Qué pasa si el código del agente falla con una herramienta de escritura?</p>
+      <p>Críticas para el debate: Simon Willison notó que la lectura no trae código para probarla. Una discusión en el repositorio de MCP la llamó riesgosa. Un preprint de 2026 cuenta 16 clases de ataque.</p>
+      <p>No respondas las preguntas: la respuesta es de los estudiantes.</p>
+      <p>Cierra con la transición: «Ahora conectas un agente a un servidor MCP, en el Laboratorio 5B».</p>
+      <p>Minuto acumulado: 60 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0">
+    <span class="antetitulo">Para profundizar</span>
+    <h2>Referencias</h2>
+    <div class="referencias compactas">
+      <p>Jones, A. y Kelly, C. (2025, 4 de noviembre). <em>Code execution with MCP: Building more efficient agents</em>. Anthropic. <a href="https://www.anthropic.com/engineering/code-execution-with-mcp">anthropic.com</a></p>
+      <p>Rajasekaran, P., Dixon, E., Ryan, C. y Hadfield, J. (2025, 29 de septiembre). <em>Effective context engineering for AI agents</em>. Anthropic. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">anthropic.com</a></p>
+      <p>OpenAI (2025). <em>A practical guide to building agents</em>. Página 26. <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">PDF</a></p>
+      <p>Especificación de MCP, versión 2026-07-28. <a href="https://modelcontextprotocol.io/specification/2026-07-28">Especificación</a> · <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">Cambios</a> · <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">Tools</a> · <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">Prácticas de seguridad</a></p>
+      <p>Linux Foundation (2025, 9 de diciembre). <a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation">Anuncio de la Agentic AI Foundation</a></p>
+      <p>LangChain. <a href="https://docs.langchain.com/oss/python/langchain/mcp">MCP</a> · <a href="https://docs.langchain.com/oss/python/langchain/mcp/tools">Herramientas de MCP</a> · <a href="https://docs.langchain.com/oss/python/migrate/langchain-mcp-adapters">Migrar desde langchain-mcp-adapters</a></p>
+      <p>FastMCP. <a href="https://gofastmcp.com/docs/servers/server">Servidores</a> · <a href="https://gofastmcp.com/docs/clients/client">Clientes</a> · <a href="https://github.com/PrefectHQ/fastmcp">Repositorio</a></p>
+      <p>Servidores oficiales. <a href="https://github.com/github/github-mcp-server">GitHub</a> · <a href="https://linear.app/docs/mcp">Linear</a> · <a href="https://developer.atlassian.com/cloud/rovo-mcp/">Atlassian</a></p>
+      <p>Curso gratuito: <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol"><em>Introduction to Model Context Protocol</em></a>, de Anthropic Academy</p>
+    </div>
+    <aside class="notes"><p>Referencias del bloque, sin tiempo de clase. Consulta: 29 de noviembre de 2026.</p></aside>
+  </section>
+</section>
+
+</div>
+</div>
+<script src="assets/vendor/reveal.js-6.0.2/reveal.js"></script>
+<script src="assets/vendor/reveal.js-6.0.2/plugin/notes.js"></script>
+<script src="assets/vendor/react-18.3.1/react.production.min.js"></script>
+<script src="assets/vendor/react-18.3.1/react-dom.production.min.js"></script>
+<script src="assets/js/programas.js"></script>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>

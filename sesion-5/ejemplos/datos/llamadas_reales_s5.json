@@ -1,0 +1,1005 @@
+{
+ "conteos": {
+  "modelo": "claude-haiku-5-5",
+  "fecha": "2026-11-29",
+  "sin_herramientas": 93,
+  "acumulado": [
+   587,
+   788,
+   896,
+   1005,
+   1119,
+   1243,
+   1367,
+   1436,
+   1530,
+   1663,
+   1755,
+   1845,
+   1930,
+   2038,
+   2219,
+   2336,
+   2448,
+   2582,
+   2725,
+   2877
+  ],
+  "sistema_por_usar_herramientas": {
+   "auto": 286,
+   "any": 406,
+   "tool": 414
+  },
+  "definiciones_catalogo": [
+   {
+    "nombre": "buscar_issues",
+    "tokens": 208
+   },
+   {
+    "nombre": "buscar_pull_requests",
+    "tokens": 201
+   },
+   {
+    "nombre": "ver_issue",
+    "tokens": 108
+   },
+   {
+    "nombre": "ver_pull_request",
+    "tokens": 109
+   },
+   {
+    "nombre": "buscar_commits",
+    "tokens": 114
+   },
+   {
+    "nombre": "leer_archivo",
+    "tokens": 124
+   },
+   {
+    "nombre": "buscar_en_codigo",
+    "tokens": 124
+   },
+   {
+    "nombre": "listar_ramas",
+    "tokens": 69
+   },
+   {
+    "nombre": "estado_pruebas",
+    "tokens": 94
+   },
+   {
+    "nombre": "ver_registro_pruebas",
+    "tokens": 133
+   },
+   {
+    "nombre": "listar_versiones",
+    "tokens": 92
+   },
+   {
+    "nombre": "version_instalada",
+    "tokens": 90
+   },
+   {
+    "nombre": "ultima_version",
+    "tokens": 85
+   },
+   {
+    "nombre": "buscar_documentacion",
+    "tokens": 108
+   },
+   {
+    "nombre": "crear_issue",
+    "tokens": 181
+   },
+   {
+    "nombre": "comentar_issue",
+    "tokens": 117
+   },
+   {
+    "nombre": "asignar_issue",
+    "tokens": 112
+   },
+   {
+    "nombre": "etiquetar_issue",
+    "tokens": 134
+   },
+   {
+    "nombre": "cerrar_issue",
+    "tokens": 143
+   },
+   {
+    "nombre": "fusionar_pull_request",
+    "tokens": 152
+   }
+  ],
+  "dos_claras": 695,
+  "dos_vagas": 473,
+  "por_numero": {
+   "2": 695,
+   "5": 1026,
+   "20": 2784
+  }
+ },
+ "modelo": "claude-haiku-5-5",
+ "fecha": "2026-11-29",
+ "modo": "en_vivo",
+ "parametros": {
+  "max_tokens": 512,
+  "timeout": 60,
+  "max_retries": 2
+ },
+ "instrucciones": "Eres el asistente de desarrollo de FotoNube, una app de fotos. Usa las herramientas para consultar el repositorio. Responde en una o dos oraciones.",
+ "dos_descripciones": [
+  {
+   "etiqueta": "vaga",
+   "pedido": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+   "intento": 1,
+   "fecha": "2026-11-29T23:03:08",
+   "llamadas": [
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "q": "visor de fotos",
+      "estado": "merged"
+     },
+     "id": "toolu_01TgbhW3wTgYtqH7JKZXWMkL"
+    },
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "q": "visor",
+      "estado": "merged"
+     },
+     "id": "toolu_011fJQJhtY5Xv5ACBrQZar16"
+    }
+   ],
+   "texto": "",
+   "stop_reason": "tool_use",
+   "tokens_entrada": 566,
+   "tokens_salida": 155,
+   "costo_usd": 0.0001341,
+   "latencia_s": 1.27
+  },
+  {
+   "etiqueta": "vaga",
+   "pedido": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+   "intento": 2,
+   "fecha": "2026-11-29T23:03:09",
+   "llamadas": [
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "q": "visor de fotos",
+      "estado": "merged"
+     },
+     "id": "toolu_01CYNCYNhFQkX3DbD6Nk22in"
+    },
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "q": "visor",
+      "estado": "merged"
+     },
+     "id": "toolu_01EHkPsKhuSHabP4W4ysw3Z2"
+    }
+   ],
+   "texto": "",
+   "stop_reason": "tool_use",
+   "tokens_entrada": 566,
+   "tokens_salida": 155,
+   "costo_usd": 0.0001341,
+   "latencia_s": 1.33
+  },
+  {
+   "etiqueta": "vaga",
+   "pedido": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+   "intento": 3,
+   "fecha": "2026-11-29T23:03:11",
+   "llamadas": [
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "q": "visor de fotos",
+      "estado": "merged"
+     },
+     "id": "toolu_01Ffjhf5bYpb7xohHNq3Z5CX"
+    },
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "q": "visor",
+      "estado": "merged"
+     },
+     "id": "toolu_01Vwpp24DGZ3N9pkFaKAAhQv"
+    },
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "q": "viewer",
+      "estado": "merged"
+     },
+     "id": "toolu_01PTYsG5nAg3cZXiQ6a28v7h"
+    }
+   ],
+   "texto": "",
+   "stop_reason": "tool_use",
+   "tokens_entrada": 566,
+   "tokens_salida": 316,
+   "costo_usd": 0.0002146,
+   "latencia_s": 1.76
+  },
+  {
+   "etiqueta": "vaga",
+   "pedido": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+   "intento": 4,
+   "fecha": "2026-11-29T23:03:12",
+   "llamadas": [
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "q": "visor de fotos",
+      "estado": "merged"
+     },
+     "id": "toolu_01LQw28z5ggopEkZLkqEq8ep"
+    },
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "q": "visor",
+      "estado": "merged"
+     },
+     "id": "toolu_011zTUXkQBMHFSaN36H7yUqS"
+    }
+   ],
+   "texto": "",
+   "stop_reason": "tool_use",
+   "tokens_entrada": 566,
+   "tokens_salida": 155,
+   "costo_usd": 0.0001341,
+   "latencia_s": 1.1
+  },
+  {
+   "etiqueta": "vaga",
+   "pedido": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+   "intento": 5,
+   "fecha": "2026-11-29T23:03:14",
+   "llamadas": [
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "q": "visor de fotos",
+      "estado": "merged"
+     },
+     "id": "toolu_01TTzinGK826bnZtHFbeFdVJ"
+    },
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "q": "viewer",
+      "estado": "merged"
+     },
+     "id": "toolu_01YRCRYLs3yhpWAVs81T3f1R"
+    }
+   ],
+   "texto": "",
+   "stop_reason": "tool_use",
+   "tokens_entrada": 566,
+   "tokens_salida": 261,
+   "costo_usd": 0.0001871,
+   "latencia_s": 2.2
+  },
+  {
+   "etiqueta": "clara",
+   "pedido": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+   "intento": 1,
+   "fecha": "2026-11-29T23:03:15",
+   "llamadas": [
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "consulta": "visor de fotos",
+      "estado": "fusionado"
+     },
+     "id": "toolu_01VsXM7ksjspcJNWzLvkZ2Ea"
+    }
+   ],
+   "texto": "",
+   "stop_reason": "tool_use",
+   "tokens_entrada": 788,
+   "tokens_salida": 85,
+   "costo_usd": 0.0001213,
+   "latencia_s": 1.1
+  },
+  {
+   "etiqueta": "clara",
+   "pedido": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+   "intento": 2,
+   "fecha": "2026-11-29T23:03:16",
+   "llamadas": [
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "consulta": "visor de fotos",
+      "estado": "fusionado"
+     },
+     "id": "toolu_01SdTmdxVJKJ8Voxapyed8Tz"
+    }
+   ],
+   "texto": "",
+   "stop_reason": "tool_use",
+   "tokens_entrada": 788,
+   "tokens_salida": 85,
+   "costo_usd": 0.0001213,
+   "latencia_s": 0.66
+  },
+  {
+   "etiqueta": "clara",
+   "pedido": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+   "intento": 3,
+   "fecha": "2026-11-29T23:03:16",
+   "llamadas": [
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "consulta": "visor de fotos",
+      "estado": "fusionado"
+     },
+     "id": "toolu_01MUHKeiB5SdEr5xPctZUeJE"
+    }
+   ],
+   "texto": "",
+   "stop_reason": "tool_use",
+   "tokens_entrada": 788,
+   "tokens_salida": 85,
+   "costo_usd": 0.0001213,
+   "latencia_s": 0.67
+  },
+  {
+   "etiqueta": "clara",
+   "pedido": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+   "intento": 4,
+   "fecha": "2026-11-29T23:04:34",
+   "llamadas": [
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "consulta": "visor de fotos",
+      "estado": "fusionado"
+     },
+     "id": "toolu_01VYQ26A4QsgMCdoUFM1M5it"
+    }
+   ],
+   "texto": "",
+   "stop_reason": "tool_use",
+   "tokens_entrada": 788,
+   "tokens_salida": 85,
+   "costo_usd": 0.0001213,
+   "latencia_s": 78.01
+  },
+  {
+   "etiqueta": "clara",
+   "pedido": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+   "intento": 5,
+   "fecha": "2026-11-29T23:04:35",
+   "llamadas": [
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "consulta": "visor de fotos",
+      "estado": "fusionado"
+     },
+     "id": "toolu_01FM9gCuWkZgYKdfGHbEqsV5"
+    }
+   ],
+   "texto": "",
+   "stop_reason": "tool_use",
+   "tokens_entrada": 788,
+   "tokens_salida": 85,
+   "costo_usd": 0.0001213,
+   "latencia_s": 0.67
+  }
+ ],
+ "ambiguo": [
+  {
+   "etiqueta": "vaga",
+   "pedido": "¿Ya se corrigió el cierre de la app al subir fotos desde la galería?",
+   "intento": 1,
+   "fecha": "2026-11-29T23:04:37",
+   "llamadas": [
+    {
+     "name": "buscar_issues",
+     "args": {
+      "q": "cierre al subir fotos desde la galería"
+     },
+     "id": "toolu_01JAybP7EatuHicbsSCwGjeN"
+    },
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "q": "cierre al subir fotos desde la galería"
+     },
+     "id": "toolu_01VDNSkuNybMLFi2sDhtW3jQ"
+    }
+   ],
+   "texto": "",
+   "stop_reason": "tool_use",
+   "tokens_entrada": 569,
+   "tokens_salida": 170,
+   "costo_usd": 0.0001419,
+   "latencia_s": 1.75
+  },
+  {
+   "etiqueta": "vaga",
+   "pedido": "¿Ya se corrigió el cierre de la app al subir fotos desde la galería?",
+   "intento": 2,
+   "fecha": "2026-11-29T23:04:38",
+   "llamadas": [
+    {
+     "name": "buscar_issues",
+     "args": {
+      "q": "cierre app subir fotos galería"
+     },
+     "id": "toolu_01Di77arZDZK4STqoTuX3t7G"
+    },
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "q": "cierre app subir fotos galería"
+     },
+     "id": "toolu_011Pe7P5UALSVEktP1X2YLNr"
+    }
+   ],
+   "texto": "",
+   "stop_reason": "tool_use",
+   "tokens_entrada": 569,
+   "tokens_salida": 159,
+   "costo_usd": 0.0001364,
+   "latencia_s": 1.14
+  },
+  {
+   "etiqueta": "vaga",
+   "pedido": "¿Ya se corrigió el cierre de la app al subir fotos desde la galería?",
+   "intento": 3,
+   "fecha": "2026-11-29T23:04:39",
+   "llamadas": [
+    {
+     "name": "buscar_issues",
+     "args": {
+      "q": "cierre al subir fotos desde la galería"
+     },
+     "id": "toolu_01NMknQtwq7dQp3Uw5R5XJmv"
+    },
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "q": "cierre al subir fotos desde la galería"
+     },
+     "id": "toolu_01J6GdfaGJP5mKotiFXrfVxZ"
+    }
+   ],
+   "texto": "",
+   "stop_reason": "tool_use",
+   "tokens_entrada": 569,
+   "tokens_salida": 171,
+   "costo_usd": 0.0001424,
+   "latencia_s": 1.33
+  },
+  {
+   "etiqueta": "clara",
+   "pedido": "¿Ya se corrigió el cierre de la app al subir fotos desde la galería?",
+   "intento": 1,
+   "fecha": "2026-11-29T23:04:40",
+   "llamadas": [
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "consulta": "cierre al subir fotos desde la galería",
+      "estado": "fusionado"
+     },
+     "id": "toolu_01QuawEWr47JSaXX5sb8zhDi"
+    },
+    {
+     "name": "buscar_issues",
+     "args": {
+      "consulta": "cierre al subir fotos desde la galería"
+     },
+     "id": "toolu_01LoRL8i6FzasTLtvDDunMrV"
+    }
+   ],
+   "texto": "",
+   "stop_reason": "tool_use",
+   "tokens_entrada": 791,
+   "tokens_salida": 155,
+   "costo_usd": 0.0001566,
+   "latencia_s": 0.92
+  },
+  {
+   "etiqueta": "clara",
+   "pedido": "¿Ya se corrigió el cierre de la app al subir fotos desde la galería?",
+   "intento": 2,
+   "fecha": "2026-11-29T23:04:41",
+   "llamadas": [
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "consulta": "cierre al subir fotos desde la galería",
+      "estado": "fusionado"
+     },
+     "id": "toolu_01VK5XPr9a2m5Jn74qDm9ERr"
+    },
+    {
+     "name": "buscar_issues",
+     "args": {
+      "consulta": "cierre al subir fotos desde la galería"
+     },
+     "id": "toolu_012uaet5RyPvfHEDAv7ZAoYX"
+    }
+   ],
+   "texto": "",
+   "stop_reason": "tool_use",
+   "tokens_entrada": 791,
+   "tokens_salida": 155,
+   "costo_usd": 0.0001566,
+   "latencia_s": 0.85
+  },
+  {
+   "etiqueta": "clara",
+   "pedido": "¿Ya se corrigió el cierre de la app al subir fotos desde la galería?",
+   "intento": 3,
+   "fecha": "2026-11-29T23:04:42",
+   "llamadas": [
+    {
+     "name": "buscar_pull_requests",
+     "args": {
+      "consulta": "cierre al subir fotos desde la galería",
+      "estado": "todos"
+     },
+     "id": "toolu_01NjaWXRuzpLYcn14zsa5rWY"
+    },
+    {
+     "name": "buscar_issues",
+     "args": {
+      "consulta": "cierre al subir fotos desde la galería",
+      "estado": "todos"
+     },
+     "id": "toolu_016k3qeS1qw2NvhFTDJFCpgn"
+    }
+   ],
+   "texto": "",
+   "stop_reason": "tool_use",
+   "tokens_entrada": 791,
+   "tokens_salida": 176,
+   "costo_usd": 0.0001671,
+   "latencia_s": 1.06
+  }
+ ],
+ "varias": {
+  "etiqueta": "auto",
+  "pedido": "Busca todo lo que haya sobre el modo oscuro.",
+  "intento": 1,
+  "fecha": "2026-11-29T23:04:43",
+  "llamadas": [
+   {
+    "name": "buscar_issues",
+    "args": {
+     "consulta": "modo oscuro"
+    },
+    "id": "toolu_01Y9eHa5GeJzFReKkG6zMmQ5"
+   },
+   {
+    "name": "buscar_pull_requests",
+    "args": {
+     "consulta": "modo oscuro"
+    },
+    "id": "toolu_01MyUiLWR3JFKuwtXdTF6AMz"
+   }
+  ],
+  "texto": "",
+  "stop_reason": "tool_use",
+  "tokens_entrada": 783,
+  "tokens_salida": 114,
+  "costo_usd": 0.0001353,
+  "latencia_s": 0.85
+ },
+ "sin_paralelo": {
+  "etiqueta": "parallel_tool_calls=False",
+  "pedido": "Busca todo lo que haya sobre el modo oscuro.",
+  "intento": 1,
+  "fecha": "2026-11-29T23:04:44",
+  "llamadas": [
+   {
+    "name": "buscar_issues",
+    "args": {
+     "consulta": "modo oscuro"
+    },
+    "id": "toolu_017nutM6D8MLTxXrc55aUpAp"
+   }
+  ],
+  "texto": "",
+  "stop_reason": "tool_use",
+  "tokens_entrada": 783,
+  "tokens_salida": 55,
+  "costo_usd": 0.0001058,
+  "latencia_s": 0.7
+ },
+ "ninguna": {
+  "etiqueta": "auto",
+  "pedido": "¿Qué es un pull request?",
+  "intento": 1,
+  "fecha": "2026-11-29T23:04:45",
+  "llamadas": [],
+  "texto": "Un pull request es una propuesta de cambios en el código de un repositorio, que otras personas revisan antes de integrarla (fusionarla) al proyecto. En FotoNube, un arreglo de un error existe cuando su pull request ya está fusionado.",
+  "stop_reason": "end_turn",
+  "tokens_entrada": 773,
+  "tokens_salida": 151,
+  "costo_usd": 0.0001528,
+  "latencia_s": 1.48
+ },
+ "tool_choice_any": {
+  "etiqueta": "tool_choice=any",
+  "pedido": "¿Qué es un pull request?",
+  "intento": 1,
+  "fecha": "2026-11-29T23:04:46",
+  "llamadas": [
+   {
+    "name": "buscar_pull_requests",
+    "args": {
+     "consulta": "pull request"
+    },
+    "id": "toolu_01UxQxJ8dUoUAmXWiTZyLXUq"
+   }
+  ],
+  "texto": "",
+  "stop_reason": "tool_use",
+  "tokens_entrada": 893,
+  "tokens_salida": 47,
+  "costo_usd": 0.0001128,
+  "latencia_s": 0.97
+ },
+ "tool_choice_tool": {
+  "etiqueta": "tool_choice=buscar_issues",
+  "pedido": "¿Qué es un pull request?",
+  "intento": 1,
+  "fecha": "2026-11-29T23:04:47",
+  "llamadas": [
+   {
+    "name": "buscar_issues",
+    "args": {
+     "consulta": "pull request"
+    },
+    "id": "toolu_01Xh7Ev46YE6g7qmR4VK8gZd"
+   }
+  ],
+  "texto": "",
+  "stop_reason": "tool_use",
+  "tokens_entrada": 901,
+  "tokens_salida": 36,
+  "costo_usd": 0.0001081,
+  "latencia_s": 1.11
+ },
+ "estricto": {
+  "etiqueta": "strict=True",
+  "pedido": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+  "intento": 1,
+  "fecha": "2026-11-29T23:04:49",
+  "llamadas": [
+   {
+    "name": "buscar_pull_requests",
+    "args": {
+     "consulta": "visor de fotos",
+     "estado": "fusionado"
+    },
+    "id": "toolu_01MY1gRRJZXNCcBnjMRpVQ8G"
+   }
+  ],
+  "texto": "",
+  "stop_reason": "tool_use",
+  "tokens_entrada": 816,
+  "tokens_salida": 85,
+  "costo_usd": 0.0001241,
+  "latencia_s": 2.04
+ },
+ "traza": {
+  "pedido": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+  "latencia_s": 2.61,
+  "mensajes": [
+   {
+    "tipo": "human",
+    "texto": "¿Qué cambios ya fusionados tocaron el visor de fotos?"
+   },
+   {
+    "tipo": "ai",
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_pull_requests",
+      "args": {
+       "consulta": "visor de fotos",
+       "estado": "fusionado"
+      },
+      "id": "toolu_01GMjAmVTJ1Hy2ywyVqZHqou"
+     }
+    ],
+    "tokens_entrada": 788,
+    "tokens_salida": 85,
+    "stop_reason": "tool_use"
+   },
+   {
+    "tipo": "tool",
+    "texto": "#238 El visor de fotos carga las imágenes grandes por partes (fusionado, 2026-11-05)\n#236 Zoom con dos dedos en el visor de fotos (fusionado, 2026-10-28)",
+    "tool_call_id": "toolu_01GMjAmVTJ1Hy2ywyVqZHqou",
+    "status": "success",
+    "nombre": "buscar_pull_requests"
+   },
+   {
+    "tipo": "ai",
+    "texto": "Dos cambios fusionados tocaron el visor de fotos: el #238, que carga las imágenes grandes por partes (5 de noviembre de 2026), y el #236, que agregó zoom con dos dedos (28 de octubre de 2026).",
+    "llamadas": [],
+    "tokens_entrada": 951,
+    "tokens_salida": 112,
+    "stop_reason": "end_turn"
+   }
+  ]
+ },
+ "error_util": {
+  "pedido": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+  "mensajes": [
+   {
+    "tipo": "human",
+    "texto": "¿Qué cambios ya fusionados tocaron el visor de fotos?"
+   },
+   {
+    "tipo": "ai",
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_pull_requests",
+      "args": {
+       "q": "visor de fotos",
+       "estado": "merged"
+      },
+      "id": "toolu_01A6mFf5WypiR2dxDkYA4jge"
+     },
+     {
+      "name": "buscar_pull_requests",
+      "args": {
+       "q": "visor",
+       "estado": "merged"
+      },
+      "id": "toolu_01JJQogVW72VQvp1ePdaapA6"
+     }
+    ],
+    "tokens_entrada": 566,
+    "tokens_salida": 155,
+    "stop_reason": "tool_use"
+   },
+   {
+    "tipo": "tool",
+    "texto": "buscar_pull_requests rechazó los argumentos: estado debe ser «abierto», «fusionado» o «todos». Recibí «merged». Corrige los argumentos y vuelve a intentarlo.",
+    "tool_call_id": "toolu_01A6mFf5WypiR2dxDkYA4jge",
+    "status": "error",
+    "nombre": "buscar_pull_requests"
+   },
+   {
+    "tipo": "tool",
+    "texto": "buscar_pull_requests rechazó los argumentos: estado debe ser «abierto», «fusionado» o «todos». Recibí «merged». Corrige los argumentos y vuelve a intentarlo.",
+    "tool_call_id": "toolu_01JJQogVW72VQvp1ePdaapA6",
+    "status": "error",
+    "nombre": "buscar_pull_requests"
+   },
+   {
+    "tipo": "ai",
+    "texto": "Corrijo el valor del filtro de estado a «fusionado» y repito la búsqueda.",
+    "llamadas": [
+     {
+      "name": "buscar_pull_requests",
+      "args": {
+       "q": "visor de fotos",
+       "estado": "fusionado"
+      },
+      "id": "toolu_01PRsAtNqTGpbkX6tUGcgFYY"
+     },
+     {
+      "name": "buscar_pull_requests",
+      "args": {
+       "q": "visor",
+       "estado": "fusionado"
+      },
+      "id": "toolu_01789w1okmFqznxubZLo9nMD"
+     }
+    ],
+    "tokens_entrada": 929,
+    "tokens_salida": 192,
+    "stop_reason": "tool_use"
+   },
+   {
+    "tipo": "tool",
+    "texto": "#238 El visor de fotos carga las imágenes grandes por partes (fusionado, 2026-11-05)\n#236 Zoom con dos dedos en el visor de fotos (fusionado, 2026-10-28)",
+    "tool_call_id": "toolu_01PRsAtNqTGpbkX6tUGcgFYY",
+    "status": "success",
+    "nombre": "buscar_pull_requests"
+   },
+   {
+    "tipo": "tool",
+    "texto": "#238 El visor de fotos carga las imágenes grandes por partes (fusionado, 2026-11-05)\n#236 Zoom con dos dedos en el visor de fotos (fusionado, 2026-10-28)",
+    "tool_call_id": "toolu_01789w1okmFqznxubZLo9nMD",
+    "status": "success",
+    "nombre": "buscar_pull_requests"
+   },
+   {
+    "tipo": "ai",
+    "texto": "Dos cambios fusionados tocaron el visor de fotos: el #238, que carga las imágenes grandes por partes (2026-11-05), y el #236, que añade zoom con dos dedos (2026-10-28).",
+    "llamadas": [],
+    "tokens_entrada": 1335,
+    "tokens_salida": 75,
+    "stop_reason": "end_turn"
+   }
+  ]
+ },
+ "fallas": [
+  {
+   "id": "error",
+   "titulo": "Un error",
+   "pedido": "¿Hay issues abiertos sobre la sincronización con la nube?",
+   "latencia_s": 1.81,
+   "mensajes": [
+    {
+     "tipo": "human",
+     "texto": "¿Hay issues abiertos sobre la sincronización con la nube?"
+    },
+    {
+     "tipo": "ai",
+     "texto": "",
+     "llamadas": [
+      {
+       "name": "buscar_issues",
+       "args": {
+        "consulta": "sincronización con la nube",
+        "estado": "abierto"
+       },
+       "id": "toolu_014TAC93dRTKnS5YP6dX3FxT"
+      }
+     ],
+     "tokens_entrada": 722,
+     "tokens_salida": 83,
+     "stop_reason": "tool_use"
+    },
+    {
+     "tipo": "tool",
+     "texto": "buscar_issues falló (ConnectionError). Informa el error al usuario. No inventes un resultado.",
+     "tool_call_id": "toolu_014TAC93dRTKnS5YP6dX3FxT",
+     "status": "error",
+     "nombre": "buscar_issues"
+    },
+    {
+     "tipo": "ai",
+     "texto": "No pude consultar los issues porque la búsqueda devolvió un error de conexión, así que no puedo confirmar si hay issues abiertos sobre la sincronización con la nube. Si quieres, puedo volver a intentarlo.",
+     "llamadas": [],
+     "tokens_entrada": 851,
+     "tokens_salida": 146,
+     "stop_reason": "end_turn"
+    }
+   ],
+   "modo": "en_vivo"
+  },
+  {
+   "id": "demora",
+   "titulo": "Una demora",
+   "pedido": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+   "latencia_s": 8.75,
+   "mensajes": [
+    {
+     "tipo": "human",
+     "texto": "¿Qué cambios ya fusionados tocaron el visor de fotos?"
+    },
+    {
+     "tipo": "ai",
+     "texto": "",
+     "llamadas": [
+      {
+       "name": "buscar_pull_requests",
+       "args": {
+        "consulta": "visor de fotos",
+        "estado": "fusionado"
+       },
+       "id": "toolu_019dnyJA41KmvsjWXGbxVrUy"
+      }
+     ],
+     "tokens_entrada": 736,
+     "tokens_salida": 85,
+     "stop_reason": "tool_use"
+    },
+    {
+     "tipo": "tool",
+     "texto": "buscar_pull_requests no respondió a tiempo (TimeoutError). Informa la demora al usuario. No inventes un resultado.",
+     "tool_call_id": "toolu_019dnyJA41KmvsjWXGbxVrUy",
+     "status": "error",
+     "nombre": "buscar_pull_requests"
+    },
+    {
+     "tipo": "ai",
+     "texto": "",
+     "llamadas": [
+      {
+       "name": "buscar_pull_requests",
+       "args": {
+        "consulta": "visor de fotos",
+        "estado": "fusionado"
+       },
+       "id": "toolu_019xEXY5brLnjAoWz9ZjeJ8t"
+      }
+     ],
+     "tokens_entrada": 878,
+     "tokens_salida": 149,
+     "stop_reason": "tool_use"
+    },
+    {
+     "tipo": "tool",
+     "texto": "buscar_pull_requests no respondió a tiempo (TimeoutError). Informa la demora al usuario. No inventes un resultado.",
+     "tool_call_id": "toolu_019xEXY5brLnjAoWz9ZjeJ8t",
+     "status": "error",
+     "nombre": "buscar_pull_requests"
+    },
+    {
+     "tipo": "ai",
+     "texto": "No pude consultar los pull requests fusionados sobre el visor de fotos porque la búsqueda agotó el tiempo de espera dos veces. Puedo volver a intentarlo más tarde, o puedes revisar directamente la lista de PR fusionados del repositorio.",
+     "llamadas": [],
+     "tokens_entrada": 1084,
+     "tokens_salida": 94,
+     "stop_reason": "end_turn"
+    }
+   ],
+   "modo": "en_vivo"
+  },
+  {
+   "id": "enorme",
+   "titulo": "Un resultado enorme",
+   "pedido": "Muéstrame los issues cerrados.",
+   "latencia_s": 2.86,
+   "mensajes": [
+    {
+     "tipo": "human",
+     "texto": "Muéstrame los issues cerrados."
+    },
+    {
+     "tipo": "ai",
+     "texto": "",
+     "llamadas": [
+      {
+       "name": "buscar_issues",
+       "args": {
+        "consulta": "*",
+        "estado": "cerrado"
+       },
+       "id": "toolu_01FmZVmipjshNQjMX4sVYakZ"
+      }
+     ],
+     "tokens_entrada": 712,
+     "tokens_salida": 77,
+     "stop_reason": "tool_use"
+    },
+    {
+     "tipo": "tool",
+     "texto": "#1001 Issue cerrado número 1 (cerrado)\n#1002 Issue cerrado número 2 (cerrado)\n#1003 Issue cerrado número 3 (cerrado)\n#1004 Issue cerrado número 4 (cerrado)\n#1005 Issue cerrado número 5 (cerrado)\nMostrando 5 de 1240. Usa una consulta más precisa o filtra por estado.",
+     "tool_call_id": "toolu_01FmZVmipjshNQjMX4sVYakZ",
+     "status": "success",
+     "nombre": "buscar_issues"
+    },
+    {
+     "tipo": "ai",
+     "texto": "Encontré 1240 issues cerrados, pero la búsqueda solo devolvió los primeros 5: #1001 a #1005, con títulos genéricos (\"Issue cerrado número 1–5\"). Si me das una palabra clave o un tema, busco issues cerrados más específicos.",
+     "llamadas": [],
+     "tokens_entrada": 936,
+     "tokens_salida": 182,
+     "stop_reason": "end_turn"
+    }
+   ],
+   "modo": "en_vivo"
+  }
+ ],
+ "total": {
+  "tokens_entrada": 26287,
+  "tokens_salida": 4376,
+  "costo_usd": 0.0048167
+ }
+}
