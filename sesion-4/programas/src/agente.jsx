@@ -458,7 +458,7 @@ export function TokensPorPaso({ paso = 0, final }) {
   );
 }
 
-/* ---------------------------------------------------------------- tres trazas que se tuercen */
+/* ---------------------------------------------------------------- tres ciclos con paradas (break) */
 const COLUMNAS = [
   { traza: 'sin_herramientas', titulo: 'Sin herramientas', resultado: 'Responde en un paso', clase: 'exito' },
   { traza: 'herramienta_falla', titulo: 'Una herramienta falla', resultado: 'Informa el error', clase: 'aviso' },

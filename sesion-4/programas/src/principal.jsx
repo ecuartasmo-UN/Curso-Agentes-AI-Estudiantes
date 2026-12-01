@@ -34,7 +34,7 @@ export const REGISTRO = {
   'traza-paso': { componente: TrazaPasoAPaso, pasos: 5, titulo: 'La traza paso a paso' },
   'tokens-paso': { componente: TokensPorPaso, pasos: 3, titulo: 'Los tokens crecen en cada paso' },
   'grafo-agente': { componente: GrafoAgente, pasos: 1, titulo: 'El grafo por dentro' },
-  'tres-trazas': { componente: TresTrazas, pasos: 6, titulo: 'Tres trazas que se tuercen' },
+  'tres-trazas': { componente: TresTrazas, pasos: 6, titulo: 'Tres ciclos con paradas (break)' },
   'costo-bucle': { componente: CostoBucle, pasos: 4, titulo: 'Lo que cuesta un bucle' },
   'demo-limite': { componente: DemoLimite, pasos: 0, titulo: 'Demostración: el límite de pasos' },
   // Bloque 4.2
