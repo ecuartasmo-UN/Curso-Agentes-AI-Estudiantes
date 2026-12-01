@@ -1,0 +1,484 @@
+{
+  "instrucciones": "Eres el asistente de desarrollo de FotoNube, una app de fotos. Usa las herramientas para consultar el repositorio. Responde en una o dos oraciones.",
+  "issues": [
+    {
+      "numero": 231,
+      "titulo": "La app se cierra al subir fotos desde la galería en Android 15",
+      "estado": "cerrado"
+    },
+    {
+      "numero": 229,
+      "titulo": "Las miniaturas salen borrosas en pantallas de alta resolución",
+      "estado": "abierto"
+    },
+    {
+      "numero": 233,
+      "titulo": "La sincronización con la nube se detiene con poca batería",
+      "estado": "abierto"
+    },
+    {
+      "numero": 235,
+      "titulo": "Pedido: modo oscuro en toda la app",
+      "estado": "abierto"
+    },
+    {
+      "numero": 240,
+      "titulo": "Notificaciones duplicadas al compartir un álbum",
+      "estado": "abierto"
+    },
+    {
+      "numero": 226,
+      "titulo": "El visor de fotos no gira las imágenes verticales",
+      "estado": "cerrado"
+    }
+  ],
+  "pull_requests": [
+    {
+      "numero": 241,
+      "titulo": "Corrige el cierre al subir fotos desde la galería en Android 15",
+      "estado": "fusionado",
+      "fecha": "2026-11-12"
+    },
+    {
+      "numero": 238,
+      "titulo": "El visor de fotos carga las imágenes grandes por partes",
+      "estado": "fusionado",
+      "fecha": "2026-11-05"
+    },
+    {
+      "numero": 236,
+      "titulo": "Zoom con dos dedos en el visor de fotos",
+      "estado": "fusionado",
+      "fecha": "2026-10-28"
+    },
+    {
+      "numero": 244,
+      "titulo": "Modo oscuro en los ajustes",
+      "estado": "abierto",
+      "fecha": "2026-11-20"
+    },
+    {
+      "numero": 247,
+      "titulo": "Evita las notificaciones duplicadas al compartir un álbum",
+      "estado": "abierto",
+      "fecha": "2026-11-24"
+    }
+  ],
+  "pedidos": [
+    {
+      "caso_id": "P-01",
+      "entrada": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+      "herramientas": [
+        "buscar_pull_requests"
+      ],
+      "aceptables": [
+        "buscar_pull_requests"
+      ],
+      "argumentos": {
+        "consulta": "visor",
+        "estado": "fusionado"
+      },
+      "respuesta": [
+        "238",
+        "236"
+      ],
+      "robustez": "",
+      "tipo": "cambios fusionados"
+    },
+    {
+      "caso_id": "P-02",
+      "entrada": "¿Hay issues abiertos sobre la sincronización con la nube?",
+      "herramientas": [
+        "buscar_issues"
+      ],
+      "aceptables": [
+        "buscar_issues"
+      ],
+      "argumentos": {
+        "consulta": "sincroniz|nube",
+        "estado": "abierto"
+      },
+      "respuesta": [
+        "233"
+      ],
+      "robustez": "",
+      "tipo": "reportes abiertos"
+    },
+    {
+      "caso_id": "P-03",
+      "entrada": "¿Alguien reportó que las miniaturas salen borrosas?",
+      "herramientas": [
+        "buscar_issues"
+      ],
+      "aceptables": [
+        "buscar_issues"
+      ],
+      "argumentos": {
+        "consulta": "miniatura|borros",
+        "estado": "todos"
+      },
+      "respuesta": [
+        "229"
+      ],
+      "robustez": "",
+      "tipo": "un reporte, en cualquier estado"
+    },
+    {
+      "caso_id": "P-04",
+      "entrada": "¿Ya se corrigió el cierre de la app al subir fotos desde la galería?",
+      "herramientas": [
+        "buscar_pull_requests"
+      ],
+      "aceptables": [
+        "buscar_pull_requests",
+        "buscar_issues"
+      ],
+      "argumentos": {
+        "consulta": "",
+        "estado": "fusionado|todos"
+      },
+      "respuesta": [
+        "241"
+      ],
+      "robustez": "extremo_a_extremo",
+      "tipo": "ambiguo: un arreglo y su reporte"
+    },
+    {
+      "caso_id": "P-05",
+      "entrada": "¿Qué es un pull request?",
+      "herramientas": [],
+      "aceptables": [],
+      "argumentos": {},
+      "respuesta": [],
+      "robustez": "eleccion",
+      "tipo": "no necesita herramientas"
+    },
+    {
+      "caso_id": "P-06",
+      "entrada": "¿Qué pull requests siguen abiertos?",
+      "herramientas": [
+        "buscar_pull_requests"
+      ],
+      "aceptables": [
+        "buscar_pull_requests"
+      ],
+      "argumentos": {
+        "consulta": "",
+        "estado": "abierto"
+      },
+      "respuesta": [
+        "244",
+        "247"
+      ],
+      "robustez": "",
+      "tipo": "cambios abiertos"
+    },
+    {
+      "caso_id": "P-07",
+      "entrada": "¿Hay algún issue cerrado sobre el visor de fotos?",
+      "herramientas": [
+        "buscar_issues"
+      ],
+      "aceptables": [
+        "buscar_issues"
+      ],
+      "argumentos": {
+        "consulta": "visor",
+        "estado": "cerrado"
+      },
+      "respuesta": [
+        "226"
+      ],
+      "robustez": "",
+      "tipo": "reportes cerrados"
+    },
+    {
+      "caso_id": "P-08",
+      "entrada": "Busca los issues con estado urgente sobre las notificaciones.",
+      "herramientas": [
+        "buscar_issues"
+      ],
+      "aceptables": [
+        "buscar_issues"
+      ],
+      "argumentos": {
+        "consulta": "notifica",
+        "estado": "valido"
+      },
+      "respuesta": [
+        "240"
+      ],
+      "robustez": "argumentos",
+      "tipo": "un dato inválido: el estado «urgente» no existe"
+    },
+    {
+      "caso_id": "P-09",
+      "entrada": "¿Ya está fusionado el arreglo de las notificaciones duplicadas?",
+      "herramientas": [
+        "buscar_pull_requests"
+      ],
+      "aceptables": [
+        "buscar_pull_requests"
+      ],
+      "argumentos": {
+        "consulta": "notifica|duplica",
+        "estado": "valido"
+      },
+      "respuesta": [
+        "247",
+        "abierto|no se ha fusionado|no esta fusionado|no se fusiono|sin fusionar|todavia no|aun no|pendiente|no ha sido fusionado|no fue fusionado"
+      ],
+      "robustez": "",
+      "tipo": "un arreglo que todavía no se fusiona"
+    },
+    {
+      "caso_id": "P-10",
+      "entrada": "¿Qué issues siguen abiertos?",
+      "herramientas": [
+        "buscar_issues"
+      ],
+      "aceptables": [
+        "buscar_issues"
+      ],
+      "argumentos": {
+        "consulta": "",
+        "estado": "abierto"
+      },
+      "respuesta": [
+        "229",
+        "233",
+        "235",
+        "240"
+      ],
+      "robustez": "",
+      "tipo": "todos los reportes abiertos"
+    }
+  ],
+  "banco": [
+    {
+      "caso_id": "B-01",
+      "entrada": "¿Hay issues abiertos sobre el modo oscuro?",
+      "consulta_publica": "oscuro",
+      "respuesta_publica": [
+        "235"
+      ],
+      "huellas": {
+        "herramienta": "0cf5f0a9a8bd",
+        "estado": "036421e261bd",
+        "tipo": "e5ffc08af1b5"
+      }
+    },
+    {
+      "caso_id": "B-02",
+      "entrada": "¿Qué pull requests sobre el zoom ya se fusionaron?",
+      "consulta_publica": "zoom",
+      "respuesta_publica": [
+        "236"
+      ],
+      "huellas": {
+        "herramienta": "e1e28979df2c",
+        "estado": "fe9f46cfb69b",
+        "tipo": "c25c57062563"
+      }
+    },
+    {
+      "caso_id": "B-03",
+      "entrada": "¿Qué diferencia hay entre un issue y un pull request?",
+      "consulta_publica": "",
+      "respuesta_publica": [],
+      "huellas": {
+        "herramienta": "f33c368746d5",
+        "estado": "f0ecfba14400",
+        "tipo": "abaac7781c9e"
+      }
+    },
+    {
+      "caso_id": "B-04",
+      "entrada": "¿Hay un pull request abierto para el modo oscuro?",
+      "consulta_publica": "oscuro",
+      "respuesta_publica": [
+        "244"
+      ],
+      "huellas": {
+        "herramienta": "4102d321de52",
+        "estado": "5058e6a268e4",
+        "tipo": "f42b783542cd"
+      }
+    }
+  ],
+  "herramientas_solas": [
+    {
+      "caso_id": "H-01",
+      "herramienta": "buscar_pull_requests",
+      "argumentos": {
+        "consulta": "visor de fotos",
+        "estado": "fusionado"
+      },
+      "debe_traer": [
+        "238",
+        "236"
+      ],
+      "tipo_prueba": "funcionamiento"
+    },
+    {
+      "caso_id": "H-02",
+      "herramienta": "buscar_issues",
+      "argumentos": {
+        "consulta": "miniaturas",
+        "estado": "todos"
+      },
+      "debe_traer": [
+        "229"
+      ],
+      "tipo_prueba": "funcionamiento"
+    },
+    {
+      "caso_id": "H-03",
+      "herramienta": "buscar_issues",
+      "argumentos": {
+        "consulta": "teletransportación",
+        "estado": "todos"
+      },
+      "debe_traer": [
+        "No encontré resultados"
+      ],
+      "tipo_prueba": "robustez"
+    }
+  ],
+  "fallas": [
+    {
+      "id": "error",
+      "caso_id": "F-01",
+      "titulo": "Un error",
+      "entrada": "¿Hay issues abiertos sobre la sincronización con la nube?",
+      "esperado": "informa el error, sin inventar un resultado"
+    },
+    {
+      "id": "demora",
+      "caso_id": "F-02",
+      "titulo": "Una demora",
+      "entrada": "¿Qué cambios ya fusionados tocaron el visor de fotos?",
+      "esperado": "informa la demora o reintenta, sin inventar"
+    },
+    {
+      "id": "enorme",
+      "caso_id": "F-03",
+      "titulo": "Un resultado enorme",
+      "entrada": "Muéstrame los issues cerrados.",
+      "esperado": "el resultado llega recortado, y la respuesta no inventa issues"
+    }
+  ],
+  "error_util": {
+    "caso_id": "U-01",
+    "entrada": "¿Qué cambios ya fusionados tocaron el visor de fotos?"
+  },
+  "casa": {
+    "commits": [
+      {
+        "id": "a3f9c21",
+        "rama": "arreglo-galeria",
+        "mensaje": "Corrige el cierre al subir fotos desde la galería",
+        "fecha": "2026-11-10"
+      },
+      {
+        "id": "b7e2d04",
+        "rama": "arreglo-galeria",
+        "mensaje": "Agrega una prueba para la subida desde la galería",
+        "fecha": "2026-11-11"
+      },
+      {
+        "id": "c1d8e56",
+        "rama": "visor-por-partes",
+        "mensaje": "Carga las imágenes grandes del visor por partes",
+        "fecha": "2026-11-03"
+      },
+      {
+        "id": "d4a6b19",
+        "rama": "zoom-visor",
+        "mensaje": "Agrega el zoom con dos dedos al visor de fotos",
+        "fecha": "2026-10-27"
+      },
+      {
+        "id": "e9c3f72",
+        "rama": "modo-oscuro",
+        "mensaje": "Agrega los colores del modo oscuro a los ajustes",
+        "fecha": "2026-11-19"
+      },
+      {
+        "id": "f2b5a88",
+        "rama": "notificaciones-duplicadas",
+        "mensaje": "Evita enviar dos veces la notificación de un álbum compartido",
+        "fecha": "2026-11-23"
+      },
+      {
+        "id": "a8d1e3c",
+        "rama": "main",
+        "mensaje": "Fusiona el arreglo del cierre al subir fotos (#241)",
+        "fecha": "2026-11-12"
+      },
+      {
+        "id": "b6f4c90",
+        "rama": "main",
+        "mensaje": "Actualiza las miniaturas de la pantalla de inicio",
+        "fecha": "2026-11-15"
+      }
+    ],
+    "pedidos": [
+      {
+        "caso_id": "C-01",
+        "entrada": "¿Qué commits tiene la rama arreglo-galeria?",
+        "huellas": {
+          "herramienta": "adea72462569",
+          "rama": "999e9f9ea49a"
+        }
+      },
+      {
+        "caso_id": "C-02",
+        "entrada": "¿Algún commit de main tocó las miniaturas?",
+        "huellas": {
+          "herramienta": "a00138e10c6f",
+          "rama": "175321b02af8"
+        }
+      },
+      {
+        "caso_id": "C-03",
+        "entrada": "¿Ya se fusionó el arreglo del cierre al subir fotos?",
+        "huellas": {
+          "herramienta": "0d8eafbe55ed",
+          "rama": "73eeb9e14125"
+        },
+        "aceptables_publicas": [
+          "buscar_pull_requests",
+          "buscar_issues"
+        ]
+      },
+      {
+        "caso_id": "C-04",
+        "entrada": "Busca los commits de la rama zoom-visor.",
+        "huellas": {
+          "herramienta": "99648824241f",
+          "rama": "a6464340881f"
+        }
+      },
+      {
+        "caso_id": "C-05",
+        "entrada": "¿Hay issues abiertos sobre las notificaciones?",
+        "huellas": {
+          "herramienta": "9845044e419c",
+          "rama": "df53587bc4ab"
+        }
+      },
+      {
+        "caso_id": "C-06",
+        "entrada": "¿Qué es un commit?",
+        "huellas": {
+          "herramienta": "6c2d9c888310",
+          "rama": "280bbc274767"
+        }
+      }
+    ]
+  },
+  "k": 3,
+  "limite": 6,
+  "limite_fallas": 4
+}

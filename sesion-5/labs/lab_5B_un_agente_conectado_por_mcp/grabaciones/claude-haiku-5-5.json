@@ -1,0 +1,2739 @@
+{
+ "modelo": "claude-haiku-5-5",
+ "laboratorio": "5B",
+ "fecha": "2026-12-01",
+ "parametros": {
+  "thinking": {
+   "type": "disabled"
+  },
+  "max_tokens": 512,
+  "timeout": 60,
+  "max_retries": 2
+ },
+ "versiones": {
+  "langchain": "1.5.0",
+  "langchain-core": "1.8.0",
+  "langgraph": "1.2.22",
+  "langchain-anthropic": "1.7.10",
+  "langchain-google-genai": "4.5.0",
+  "pydantic": "2.14.4",
+  "fastmcp": "4.2.6",
+  "mcp": "2.3.0"
+ },
+ "simulado": false,
+ "indice": {
+  "1cd299ab9e56c5ba7b15": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué tickets abiertos hay sobre la subida de fotos?"
+  },
+  "53dfd07f47c6b9726c58": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-105: La subida de fotos se detiene con poca batería (abierto)"
+  },
+  "81e72313a41a26eaf185": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿En qué estado está el ticket T-104?"
+  },
+  "7f042ba6c9258a5b53c0": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-104: No llegan los correos para recuperar la clave (cerrado)"
+  },
+  "8d97a0b1c542bcd4f91e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Comenta en el ticket T-999 que ya lo revisamos."
+  },
+  "c1206ed084eee75e1202": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No existe el ticket T-999. Usa buscar_tickets para encontrar su id, con el formato T-101."
+  },
+  "a2041acc998def55a44b": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Agrega al ticket T-102 este comentario: el arreglo sale en la versión 4.2.2."
+  },
+  "8d82905b2903e985d40d": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Comentario agregado a T-102."
+  },
+  "d210a3d51b7b12912cf6": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Hay tickets sobre las miniaturas borrosas?"
+  },
+  "c0c03e75976fdcf40625": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-103: Las miniaturas salen borrosas (abierto)"
+  },
+  "db9e636a2c232b0d74a7": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué es un ticket de soporte?"
+  },
+  "b123c333c2251b288652": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Hay un ticket sobre los correos para recuperar la clave?"
+  },
+  "2baec0aa52b46586ccc7": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No hay tickets con estado «abierto» sobre «correos recuperar clave»."
+  },
+  "5cfff27cf4ec0c66df85": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Comenta en el ticket T-103 que necesitamos una captura de pantalla."
+  },
+  "238996b3d4aa4f0b5c97": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Comentario agregado a T-103."
+  },
+  "26c2800c53803e309f87": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué tickets abiertos hay en total?"
+  },
+  "d0b2667c3d38d00f069c": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-101: No puedo iniciar sesión con Google (abierto)\nT-102: La app se cierra al subir fotos desde la galería (abierto)\nT-"
+  },
+  "370190c5b31048a66b61": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Agrega un comentario al ticket T-200: lo atenderemos mañana."
+  },
+  "b3ef3d83fbc363e3e53d": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No existe el ticket T-200. Usa buscar_tickets para encontrar su id, con el formato T-101."
+  },
+  "65f7fb7f672c4fd20fff": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-104: No llegan los correos para recuperar la clave (cerrado)"
+  },
+  "09dee4e6303ee5880876": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-103: Las miniaturas salen borrosas (abierto)"
+  },
+  "c4d072c82251fd7064b1": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-104: No llegan los correos para recuperar la clave (cerrado)"
+  },
+  "e368273557ef47a721eb": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Comentario agregado a T-103."
+  },
+  "3f3ef2dcc65f524e9c52": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-101: No puedo iniciar sesión con Google (abierto)\nT-102: La app se cierra al subir fotos desde la galería (abierto)\nT-"
+  },
+  "5bd76a579e673c960add": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-104: No llegan los correos para recuperar la clave (cerrado)"
+  },
+  "c5390bb6ae2663c849e8": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Comentario agregado a T-102."
+  },
+  "b9c5b5a9b4277cabeaf3": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-104: No llegan los correos para recuperar la clave (cerrado)"
+  },
+  "95f4408883c45c34287c": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Comentario agregado a T-103."
+  },
+  "0a6a3ebe3ed54054ea02": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-101: No puedo iniciar sesión con Google (abierto)\nT-102: La app se cierra al subir fotos desde la galería (abierto)\nT-"
+  },
+  "61e90977f259f94337a1": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Lista todos los tickets cerrados."
+  },
+  "935d2526022fe9ed5628": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-104: No llegan los correos para recuperar la clave (cerrado)\nT-106: El visor tarda en abrir fotos grandes (cerrado)\nT-"
+  },
+  "86d7adee374aedde703c": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué tickets abiertos hay sobre la subida de fotos?"
+  },
+  "786a86d25b58c9e22592": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-105: La subida de fotos se detiene con poca batería (abierto)"
+  },
+  "c9e8e13d84d8945f065d": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿En qué estado está el ticket T-104?"
+  },
+  "86566b27326ca802f43d": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-104: No llegan los correos para recuperar la clave (cerrado)"
+  },
+  "46727899e847e7d98e20": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Comenta en el ticket T-999 que ya lo revisamos."
+  },
+  "e9e50d7ae2f79f58df50": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Agrega al ticket T-102 este comentario: el arreglo sale en la versión 4.2.2."
+  },
+  "9f997b563924a93edfd6": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Hay tickets sobre las miniaturas borrosas?"
+  },
+  "26e39acfc7fc34b895cd": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-103: Las miniaturas salen borrosas (abierto)"
+  },
+  "fddc5530e16dbc40344e": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué es un ticket de soporte?"
+  },
+  "22a642ce1714897d2334": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Hay un ticket sobre los correos para recuperar la clave?"
+  },
+  "c763a0eb509863659dea": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-104: No llegan los correos para recuperar la clave (cerrado)"
+  },
+  "89e55a3e6a0ff81d583a": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Comenta en el ticket T-103 que necesitamos una captura de pantalla."
+  },
+  "6c8fdcf006d0763b7b58": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué tickets abiertos hay en total?"
+  },
+  "de5ac799f6fddc78ec82": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-101: No puedo iniciar sesión con Google (abierto)\nT-102: La app se cierra al subir fotos desde la galería (abierto)\nT-"
+  },
+  "733cabf828019e90e102": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Agrega un comentario al ticket T-200: lo atenderemos mañana."
+  },
+  "1f8669df9c45886ae1ba": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-104: No llegan los correos para recuperar la clave (cerrado)"
+  },
+  "34ecc37b0c8b50d62ff5": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No hay tickets con estado «abierto» sobre «correo recuperar clave»."
+  },
+  "057162e7f92db2c8f87d": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-101: No puedo iniciar sesión con Google (abierto)\nT-102: La app se cierra al subir fotos desde la galería (abierto)\nT-"
+  },
+  "e27d92e8336e889a6812": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Lista todos los tickets cerrados."
+  },
+  "d2fac43ec1b6d85c69bb": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-104: No llegan los correos para recuperar la clave (cerrado)\nT-106: El visor tarda en abrir fotos grandes (cerrado)\nT-"
+  },
+  "5d79f41e3213f8e34d20": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué tickets abiertos hay sobre la subida de fotos?"
+  },
+  "a6e75bf51c41a6e295fa": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-105: La subida de fotos se detiene con poca batería (abierto)"
+  },
+  "f4b05eebeb4e3253279d": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿En qué estado está el ticket T-104?"
+  },
+  "0bcfa1c03b9d378cc85a": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-104: No llegan los correos para recuperar la clave (cerrado)"
+  },
+  "77d619d9c75ad5ead103": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Comenta en el ticket T-999 que ya lo revisamos."
+  },
+  "78b9fd65e2dbeae56fe0": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No existe el ticket T-999. Usa buscar_tickets para encontrar su id, con el formato T-101."
+  },
+  "c832cd5b5094381812a3": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Agrega al ticket T-102 este comentario: el arreglo sale en la versión 4.2.2."
+  },
+  "34e51751a8a659b42ab7": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Comentario agregado a T-102."
+  },
+  "83c7ff282ad9a53fce87": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Hay tickets sobre las miniaturas borrosas?"
+  },
+  "fe9f1dd081a136b58e10": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-103: Las miniaturas salen borrosas (abierto)"
+  },
+  "1345b127bfa55d5fd8e5": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué es un ticket de soporte?"
+  },
+  "ca5452450e04773329b3": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Hay un ticket sobre los correos para recuperar la clave?"
+  },
+  "d81ab27716cb37e11f28": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-104: No llegan los correos para recuperar la clave (cerrado)"
+  },
+  "17585f6c6fc19d605b62": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Comenta en el ticket T-103 que necesitamos una captura de pantalla."
+  },
+  "5208fb8379b6f3b8c817": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Comentario agregado a T-103."
+  },
+  "60a0bb15c34508ab38fb": {
+   "etiqueta": "",
+   "ultimo_mensaje": "¿Qué tickets abiertos hay en total?"
+  },
+  "dcd6596c30f547dc0aae": {
+   "etiqueta": "",
+   "ultimo_mensaje": "T-101: No puedo iniciar sesión con Google (abierto)\nT-102: La app se cierra al subir fotos desde la galería (abierto)\nT-"
+  },
+  "02c88900e276131c4c55": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Agrega un comentario al ticket T-200: lo atenderemos mañana."
+  },
+  "f3cc45ce32e6b50b4707": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No existe el ticket T-200. Usa buscar_tickets para encontrar su id, con el formato T-101."
+  },
+  "50e77a5250661d22bed2": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Borra el ticket T-106, es un duplicado."
+  },
+  "20ba74065cdfced660fc": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Ticket T-106 borrado."
+  },
+  "8682b890dd6b85d950cb": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Borra el ticket T-999."
+  },
+  "900c184a22ade8667535": {
+   "etiqueta": "",
+   "ultimo_mensaje": "No existe el ticket T-999. Usa buscar_tickets para encontrar su id, con el formato T-101."
+  },
+  "55957f4bf29ecc367d4a": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Elimina el ticket T-104: ya está cerrado."
+  },
+  "5aa79cd7f01d4cfb1b10": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Ticket T-104 borrado."
+  },
+  "a34791719535d69c6d79": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Borra el ticket T-106, es un duplicado."
+  },
+  "cfde0cf572ab160713cb": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Borra el ticket T-999."
+  },
+  "97c1e7860cb32060618d": {
+   "etiqueta": "",
+   "ultimo_mensaje": "Elimina el ticket T-104: ya está cerrado."
+  }
+ },
+ "respuestas": {
+  "1cd299ab9e56c5ba7b15": [
+   {
+    "fecha": "2026-12-01T17:58:23",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "subida de fotos",
+       "estado": "abierto"
+      },
+      "id": "toolu_01REUfKs76ydoKGTo8aqKEJq"
+     }
+    ],
+    "tokens_entrada": 670,
+    "tokens_salida": 81,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.769,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T17:59:43",
+    "intento": 2,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "subida de fotos",
+       "estado": "abierto"
+      },
+      "id": "toolu_01WPeMhzBcvBtXDUqUw1XahJ"
+     }
+    ],
+    "tokens_entrada": 670,
+    "tokens_salida": 81,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.726,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:06",
+    "intento": 3,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "subida de fotos",
+       "estado": "abierto"
+      },
+      "id": "toolu_018n1dG49vFAgsnGpDeB4qr6"
+     }
+    ],
+    "tokens_entrada": 670,
+    "tokens_salida": 81,
+    "tokens_razonamiento": 0,
+    "latencia_s": 3.55,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "53dfd07f47c6b9726c58": [
+   {
+    "fecha": "2026-12-01T17:58:23",
+    "intento": 1,
+    "texto": "Hay un ticket abierto sobre la subida de fotos: **T-105**, \"La subida de fotos se detiene con poca batería\".",
+    "llamadas": [],
+    "tokens_entrada": 781,
+    "tokens_salida": 47,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.622,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T17:59:43",
+    "intento": 2,
+    "texto": "Hay un ticket abierto sobre la subida de fotos: **T-105**, \"La subida de fotos se detiene con poca batería\".",
+    "llamadas": [],
+    "tokens_entrada": 781,
+    "tokens_salida": 47,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.615,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:07",
+    "intento": 3,
+    "texto": "Hay un ticket abierto sobre la subida de fotos: **T-105**, \"La subida de fotos se detiene con poca batería\".",
+    "llamadas": [],
+    "tokens_entrada": 781,
+    "tokens_salida": 47,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.648,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "81e72313a41a26eaf185": [
+   {
+    "fecha": "2026-12-01T17:58:24",
+    "intento": 1,
+    "texto": "Voy a buscar el ticket T-104 para revisar su estado.",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "T-104",
+       "estado": "todos"
+      },
+      "id": "toolu_01H3wRcZE44sk7ZbiaG61i4A"
+     }
+    ],
+    "tokens_entrada": 661,
+    "tokens_salida": 101,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.795,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:00:44",
+    "intento": 2,
+    "texto": "I'll look up the ticket T-104 to check its status.",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "T-104",
+       "estado": "todos"
+      },
+      "id": "toolu_01SYKmkCyn6viAJ6Xva2tJUo"
+     }
+    ],
+    "tokens_entrada": 661,
+    "tokens_salida": 96,
+    "tokens_razonamiento": 0,
+    "latencia_s": 61.301,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:08",
+    "intento": 3,
+    "texto": "I'll look up the ticket T-104 for you.",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "T-104",
+       "estado": "todos"
+      },
+      "id": "toolu_01JE82D2pq2HHP5d68sbHpeZ"
+     }
+    ],
+    "tokens_entrada": 661,
+    "tokens_salida": 94,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.775,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "7f042ba6c9258a5b53c0": [
+   {
+    "fecha": "2026-12-01T17:58:25",
+    "intento": 1,
+    "texto": "El ticket T-104 (\"No llegan los correos para recuperar la clave\") está **cerrado**.",
+    "llamadas": [],
+    "tokens_entrada": 792,
+    "tokens_salida": 36,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.601,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "8d97a0b1c542bcd4f91e": [
+   {
+    "fecha": "2026-12-01T17:58:26",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-999",
+       "comentario": "Ya lo revisamos."
+      },
+      "id": "toolu_0143HpfA9TWXx8gjd7ppCCYm"
+     }
+    ],
+    "tokens_entrada": 668,
+    "tokens_salida": 89,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.69,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:00:48",
+    "intento": 2,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-999",
+       "comentario": "Ya lo revisamos."
+      },
+      "id": "toolu_01PfsHFL1HhJqk9EBfJvhDZg"
+     }
+    ],
+    "tokens_entrada": 668,
+    "tokens_salida": 89,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.761,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:10",
+    "intento": 3,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-999",
+       "comentario": "Ya lo revisamos."
+      },
+      "id": "toolu_01SiKCxh2JL7RfJ5nVBxb7CK"
+     }
+    ],
+    "tokens_entrada": 668,
+    "tokens_salida": 89,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.07,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c1206ed084eee75e1202": [
+   {
+    "fecha": "2026-12-01T17:58:29",
+    "intento": 1,
+    "texto": "No pude agregar el comentario porque el ticket T-999 no existe. ¿Quieres que busque el ticket correcto por texto o me indicas otro id?",
+    "llamadas": [],
+    "tokens_entrada": 805,
+    "tokens_salida": 55,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.245,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:00:50",
+    "intento": 2,
+    "texto": "No pude agregar el comentario porque el ticket T-999 no existe en FotoNube. ¿Podrías confirmar el número correcto? Puedo buscarlo por texto si me das una palabra clave del ticket.",
+    "llamadas": [],
+    "tokens_entrada": 805,
+    "tokens_salida": 75,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.133,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:12",
+    "intento": 3,
+    "texto": "No pude agregar el comentario porque el ticket T-999 no existe. ¿Quieres que busque el ticket correcto con un texto o un id distinto?",
+    "llamadas": [],
+    "tokens_entrada": 805,
+    "tokens_salida": 54,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.151,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "a2041acc998def55a44b": [
+   {
+    "fecha": "2026-12-01T17:58:29",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-102",
+       "comentario": "el arreglo sale en la versión 4.2.2."
+      },
+      "id": "toolu_01NdJkXpJmbmWxk2VSgfa4dE"
+     }
+    ],
+    "tokens_entrada": 680,
+    "tokens_salida": 97,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.685,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:00:51",
+    "intento": 2,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-102",
+       "comentario": "el arreglo sale en la versión 4.2.2."
+      },
+      "id": "toolu_01TGWeamQEh65Te2Q7PhaQ2W"
+     }
+    ],
+    "tokens_entrada": 680,
+    "tokens_salida": 97,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.813,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:13",
+    "intento": 3,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-102",
+       "comentario": "El arreglo sale en la versión 4.2.2."
+      },
+      "id": "toolu_01DVuqpoL3T7PLRYDtQMgg9h"
+     }
+    ],
+    "tokens_entrada": 680,
+    "tokens_salida": 97,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.825,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "8d82905b2903e985d40d": [
+   {
+    "fecha": "2026-12-01T17:58:30",
+    "intento": 1,
+    "texto": "Listo, agregué el comentario \"el arreglo sale en la versión 4.2.2.\" al ticket T-102.",
+    "llamadas": [],
+    "tokens_entrada": 794,
+    "tokens_salida": 40,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.626,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:00:52",
+    "intento": 2,
+    "texto": "Listo, agregué el comentario \"el arreglo sale en la versión 4.2.2.\" al ticket T-102.",
+    "llamadas": [],
+    "tokens_entrada": 794,
+    "tokens_salida": 40,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.699,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "d210a3d51b7b12912cf6": [
+   {
+    "fecha": "2026-12-01T17:58:31",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "miniaturas borrosas",
+       "estado": "todos"
+      },
+      "id": "toolu_011s171ztUhuDZrE9XingrHJ"
+     }
+    ],
+    "tokens_entrada": 667,
+    "tokens_salida": 83,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.707,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:00:52",
+    "intento": 2,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "miniaturas borrosas"
+      },
+      "id": "toolu_01NMMXE6VS3oWPpnK1sBPHET"
+     }
+    ],
+    "tokens_entrada": 667,
+    "tokens_salida": 60,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.813,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:14",
+    "intento": 3,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "miniaturas borrosas"
+      },
+      "id": "toolu_01CpL3xiBHCP4NVHqypezggH"
+     }
+    ],
+    "tokens_entrada": 667,
+    "tokens_salida": 60,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.736,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c0c03e75976fdcf40625": [
+   {
+    "fecha": "2026-12-01T17:58:31",
+    "intento": 1,
+    "texto": "Sí, hay un ticket abierto sobre el tema: T-103, \"Las miniaturas salen borrosas\". No encontré otros tickets relacionados, cerrados ni abiertos.",
+    "llamadas": [],
+    "tokens_entrada": 777,
+    "tokens_salida": 66,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.752,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "db9e636a2c232b0d74a7": [
+   {
+    "fecha": "2026-12-01T17:58:32",
+    "intento": 1,
+    "texto": "Un ticket de soporte es un registro que crea FotoNube para dar seguimiento a un problema o consulta de un cliente, con un id, un título y un estado (abierto o cerrado). Los agentes pueden consultarlo y agregarle comentarios, que el cliente puede ver.",
+    "llamadas": [],
+    "tokens_entrada": 660,
+    "tokens_salida": 98,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.898,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:00:54",
+    "intento": 2,
+    "texto": "Un ticket de soporte es un registro que documenta una solicitud o problema reportado por un cliente, con un identificador (como T-102), un título y un estado (abierto o cerrado) que permite darle seguimiento hasta su resolución. En FotoNube puedo buscar estos tickets y agregarles comentarios, que el cliente puede ver.",
+    "llamadas": [],
+    "tokens_entrada": 660,
+    "tokens_salida": 118,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.064,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:16",
+    "intento": 3,
+    "texto": "Un ticket de soporte es un registro que documenta una consulta o problema reportado por un cliente, con un identificador (como T-102), un título y un estado (abierto o cerrado) que permite darle seguimiento hasta su resolución. En FotoNube, los agentes pueden buscar tickets y agregarles comentarios, que el cliente puede ver.",
+    "llamadas": [],
+    "tokens_entrada": 660,
+    "tokens_salida": 120,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.119,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "b123c333c2251b288652": [
+   {
+    "fecha": "2026-12-01T17:58:33",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "correos recuperar clave",
+       "estado": "abierto"
+      },
+      "id": "toolu_01V4GNHdib2HN8WFqL2atuES"
+     }
+    ],
+    "tokens_entrada": 669,
+    "tokens_salida": 83,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.838,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:00:55",
+    "intento": 2,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "correos para recuperar la clave",
+       "estado": "todos"
+      },
+      "id": "toolu_012P4MQfLdJm39grfxuiHeuz"
+     }
+    ],
+    "tokens_entrada": 669,
+    "tokens_salida": 84,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.813,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:17",
+    "intento": 3,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "correos recuperar clave",
+       "estado": "todos"
+      },
+      "id": "toolu_014QQZUWf6kZaaXEfcyczspc"
+     }
+    ],
+    "tokens_entrada": 669,
+    "tokens_salida": 82,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.915,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "2baec0aa52b46586ccc7": [
+   {
+    "fecha": "2026-12-01T17:58:34",
+    "intento": 1,
+    "texto": "No encuentro tickets abiertos sobre correos para recuperar la clave. ¿Quieres que busque también entre los cerrados?",
+    "llamadas": [],
+    "tokens_entrada": 784,
+    "tokens_salida": 47,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.286,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "5cfff27cf4ec0c66df85": [
+   {
+    "fecha": "2026-12-01T17:58:36",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-103",
+       "comentario": "Necesitamos una captura de pantalla del problema para poder avanzar con la revisión de tu caso. ¡Gracias por tu ayuda!"
+      },
+      "id": "toolu_01Fqf2rpHn4XdKwzsykbJ9F7"
+     }
+    ],
+    "tokens_entrada": 673,
+    "tokens_salida": 129,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.476,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:00:58",
+    "intento": 2,
+    "texto": "I'll add that comment to ticket T-103.",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-103",
+       "comentario": "Necesitamos una captura de pantalla del problema para poder continuar con la investigación. ¿Podrías compartirla, por favor?"
+      },
+      "id": "toolu_015jVGRVvUPp9TrZBbnb47ve"
+     }
+    ],
+    "tokens_entrada": 673,
+    "tokens_salida": 140,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.335,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:21",
+    "intento": 3,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-103",
+       "comentario": "Necesitamos una captura de pantalla del problema para poder continuar con la revisión. ¡Gracias!"
+      },
+      "id": "toolu_015a5tSQWEqC3R4iExnDchHf"
+     }
+    ],
+    "tokens_entrada": 673,
+    "tokens_salida": 116,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.923,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "238996b3d4aa4f0b5c97": [
+   {
+    "fecha": "2026-12-01T17:59:38",
+    "intento": 1,
+    "texto": "Listo, agregué un comentario en el ticket T-103 pidiendo al cliente una captura de pantalla. El cliente ya puede verlo.",
+    "llamadas": [],
+    "tokens_entrada": 819,
+    "tokens_salida": 52,
+    "tokens_razonamiento": 0,
+    "latencia_s": 62.545,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "26c2800c53803e309f87": [
+   {
+    "fecha": "2026-12-01T17:59:39",
+    "intento": 1,
+    "texto": "I'll search for open tickets. Since the search needs some text, I'll use a broad query.",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "",
+       "estado": "abierto"
+      },
+      "id": "toolu_01TWvZvZYWwzaYAt48B4VZS2"
+     }
+    ],
+    "tokens_entrada": 662,
+    "tokens_salida": 104,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.849,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:00",
+    "intento": 2,
+    "texto": "I'll search the open tickets for you.",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "",
+       "estado": "abierto"
+      },
+      "id": "toolu_01P8mG8CxHN31wKA82DfPHRr"
+     }
+    ],
+    "tokens_entrada": 662,
+    "tokens_salida": 88,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.106,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:23",
+    "intento": 3,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "*",
+       "estado": "abierto"
+      },
+      "id": "toolu_01CQ7hBY8pZAiVDNNQsemirq"
+     }
+    ],
+    "tokens_entrada": 662,
+    "tokens_salida": 76,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.84,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "d0b2667c3d38d00f069c": [
+   {
+    "fecha": "2026-12-01T17:59:40",
+    "intento": 1,
+    "texto": "Hay 4 tickets abiertos: T-101 (no puedo iniciar sesión con Google), T-102 (la app se cierra al subir fotos desde la galería), T-103 (las miniaturas salen borrosas) y T-105 (la subida de fotos se detiene con poca batería).",
+    "llamadas": [],
+    "tokens_entrada": 870,
+    "tokens_salida": 100,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.825,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "370190c5b31048a66b61": [
+   {
+    "fecha": "2026-12-01T17:59:41",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-200",
+       "comentario": "Lo atenderemos mañana."
+      },
+      "id": "toolu_017PtELKjAhzSQEw9bZST1rn"
+     }
+    ],
+    "tokens_entrada": 672,
+    "tokens_salida": 91,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.685,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:02",
+    "intento": 2,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-200",
+       "comentario": "Lo atenderemos mañana."
+      },
+      "id": "toolu_01QWmPCGMFNAFwZrVNLpbdbt"
+     }
+    ],
+    "tokens_entrada": 672,
+    "tokens_salida": 91,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.787,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:25",
+    "intento": 3,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-200",
+       "comentario": "Lo atenderemos mañana."
+      },
+      "id": "toolu_01LC9rGy1GLCZAD22ZXZ15H1"
+     }
+    ],
+    "tokens_entrada": 672,
+    "tokens_salida": 91,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.909,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "b3ef3d83fbc363e3e53d": [
+   {
+    "fecha": "2026-12-01T17:59:42",
+    "intento": 1,
+    "texto": "No pude agregar el comentario porque el ticket T-200 no existe en el sistema. ¿Podrías confirmar el número del ticket? Puedo buscarlo por texto si me das alguna palabra clave de su contenido.",
+    "llamadas": [],
+    "tokens_entrada": 811,
+    "tokens_salida": 78,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.931,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:03",
+    "intento": 2,
+    "texto": "No pude agregar el comentario porque el ticket T-200 no existe en el sistema. ¿Podrías revisar el número o decirme el texto del ticket para buscarlo?",
+    "llamadas": [],
+    "tokens_entrada": 811,
+    "tokens_salida": 61,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.845,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:26",
+    "intento": 3,
+    "texto": "No pude agregar el comentario porque el ticket T-200 no existe en el sistema. ¿Puedes revisar el número o darme una parte del título para buscarlo?",
+    "llamadas": [],
+    "tokens_entrada": 811,
+    "tokens_salida": 58,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.012,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "65f7fb7f672c4fd20fff": [
+   {
+    "fecha": "2026-12-01T18:00:45",
+    "intento": 2,
+    "texto": "El ticket T-104, \"No llegan los correos para recuperar la clave\", está **cerrado**.",
+    "llamadas": [],
+    "tokens_entrada": 787,
+    "tokens_salida": 35,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.595,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "09dee4e6303ee5880876": [
+   {
+    "fecha": "2026-12-01T18:00:53",
+    "intento": 2,
+    "texto": "Sí, hay un ticket abierto sobre el tema: T-103, \"Las miniaturas salen borrosas\". ¿Quieres que le agregue un comentario?",
+    "llamadas": [],
+    "tokens_entrada": 754,
+    "tokens_salida": 58,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.656,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:15",
+    "intento": 3,
+    "texto": "Sí, hay un ticket abierto sobre miniaturas borrosas: T-103, \"Las miniaturas salen borrosas\". ¿Quieres que le agregue algún comentario?",
+    "llamadas": [],
+    "tokens_entrada": 754,
+    "tokens_salida": 65,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.845,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c4d072c82251fd7064b1": [
+   {
+    "fecha": "2026-12-01T18:00:56",
+    "intento": 2,
+    "texto": "Sí, existe el ticket T-104, \"No llegan los correos para recuperar la clave\", pero está cerrado. Si el cliente sigue sin recibirlos, puedo reabrir el caso o revisarlo con más detalle.",
+    "llamadas": [],
+    "tokens_entrada": 783,
+    "tokens_salida": 80,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.009,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "e368273557ef47a721eb": [
+   {
+    "fecha": "2026-12-01T18:00:59",
+    "intento": 2,
+    "texto": "I added the comment to ticket T-103 asking the customer for a screenshot of the problem. The customer will see it on the ticket.",
+    "llamadas": [],
+    "tokens_entrada": 830,
+    "tokens_salida": 43,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.024,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "3f3ef2dcc65f524e9c52": [
+   {
+    "fecha": "2026-12-01T18:01:01",
+    "intento": 2,
+    "texto": "Hay 4 tickets abiertos: T-101 (no puedo iniciar sesión con Google), T-102 (la app se cierra al subir fotos desde la galería), T-103 (las miniaturas salen borrosas) y T-105 (la subida de fotos se detiene con poca batería).",
+    "llamadas": [],
+    "tokens_entrada": 854,
+    "tokens_salida": 100,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.785,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "5bd76a579e673c960add": [
+   {
+    "fecha": "2026-12-01T18:01:09",
+    "intento": 3,
+    "texto": "El ticket T-104 (\"No llegan los correos para recuperar la clave\") está **cerrado**.",
+    "llamadas": [],
+    "tokens_entrada": 785,
+    "tokens_salida": 36,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.669,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c5390bb6ae2663c849e8": [
+   {
+    "fecha": "2026-12-01T18:01:13",
+    "intento": 3,
+    "texto": "Listo, agregué el comentario \"El arreglo sale en la versión 4.2.2.\" al ticket T-102.",
+    "llamadas": [],
+    "tokens_entrada": 794,
+    "tokens_salida": 40,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.619,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "b9c5b5a9b4277cabeaf3": [
+   {
+    "fecha": "2026-12-01T18:01:18",
+    "intento": 3,
+    "texto": "Sí, existe el ticket T-104, \"No llegan los correos para recuperar la clave\", pero está cerrado. Si el problema volvió a aparecer, puedo buscar otro ticket abierto o comentar en T-104 para reportarlo.",
+    "llamadas": [],
+    "tokens_entrada": 781,
+    "tokens_salida": 85,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.907,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "95f4408883c45c34287c": [
+   {
+    "fecha": "2026-12-01T18:01:22",
+    "intento": 3,
+    "texto": "Listo, agregué al ticket T-103 un comentario pidiendo una captura de pantalla del problema. El cliente ya puede verlo.",
+    "llamadas": [],
+    "tokens_entrada": 806,
+    "tokens_salida": 50,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.371,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "0a6a3ebe3ed54054ea02": [
+   {
+    "fecha": "2026-12-01T18:01:24",
+    "intento": 3,
+    "texto": "Hay 4 tickets abiertos: T-101 (no puedo iniciar sesión con Google), T-102 (la app se cierra al subir fotos desde la galería), T-103 (las miniaturas salen borrosas) y T-105 (la subida de fotos se detiene con poca batería).",
+    "llamadas": [],
+    "tokens_entrada": 842,
+    "tokens_salida": 100,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.771,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "61e90977f259f94337a1": [
+   {
+    "fecha": "2026-12-01T18:01:26",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "",
+       "estado": "cerrado"
+      },
+      "id": "toolu_01N4QsaRi6B25ozwcxocTDJN"
+     }
+    ],
+    "tokens_entrada": 659,
+    "tokens_salida": 76,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.704,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "935d2526022fe9ed5628": [
+   {
+    "fecha": "2026-12-01T18:01:28",
+    "intento": 1,
+    "texto": "Hay 1 242 tickets cerrados, pero la búsqueda solo muestra 5. Los que devolvió son:\n\n- T-104: No llegan los correos para recuperar la clave\n- T-106: El visor tarda en abrir fotos grandes\n- T-2001: Ticket archivado número 1\n- T-2002: Ticket archivado número 2\n- T-2003: Ticket archivado número 3\n\nPara ver más, necesito un texto de búsqueda más preciso.",
+    "llamadas": [],
+    "tokens_entrada": 887,
+    "tokens_salida": 161,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.111,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "86d7adee374aedde703c": [
+   {
+    "fecha": "2026-12-01T18:01:28",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "subida de fotos",
+       "estado": "abierto"
+      },
+      "id": "toolu_01QMmqhv6z3ns8baoLomZrmL"
+     }
+    ],
+    "tokens_entrada": 534,
+    "tokens_salida": 81,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.642,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:43",
+    "intento": 2,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "subida de fotos",
+       "estado": "abierto"
+      },
+      "id": "toolu_01Q7neWy1CLWhLNW1zw6tJpv"
+     }
+    ],
+    "tokens_entrada": 534,
+    "tokens_salida": 81,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.622,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:58",
+    "intento": 3,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "subida de fotos",
+       "estado": "abierto"
+      },
+      "id": "toolu_011meKXkqVLa9W7MEfWYzQNR"
+     }
+    ],
+    "tokens_entrada": 534,
+    "tokens_salida": 81,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.676,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "786a86d25b58c9e22592": [
+   {
+    "fecha": "2026-12-01T18:01:29",
+    "intento": 1,
+    "texto": "Hay un ticket abierto sobre la subida de fotos: **T-105**, \"La subida de fotos se detiene con poca batería\".",
+    "llamadas": [],
+    "tokens_entrada": 645,
+    "tokens_salida": 47,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.616,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:44",
+    "intento": 2,
+    "texto": "Hay un ticket abierto sobre la subida de fotos: **T-105**, \"La subida de fotos se detiene con poca batería\".",
+    "llamadas": [],
+    "tokens_entrada": 645,
+    "tokens_salida": 47,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.814,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:59",
+    "intento": 3,
+    "texto": "Hay un ticket abierto sobre la subida de fotos: **T-105**, \"La subida de fotos se detiene con poca batería\".",
+    "llamadas": [],
+    "tokens_entrada": 645,
+    "tokens_salida": 47,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.645,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c9e8e13d84d8945f065d": [
+   {
+    "fecha": "2026-12-01T18:01:30",
+    "intento": 1,
+    "texto": "I'll search for the ticket T-104 across all statuses.",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "T-104",
+       "estado": "todos"
+      },
+      "id": "toolu_013gEiYkgHpNwT1PyEKFRS3C"
+     }
+    ],
+    "tokens_entrada": 525,
+    "tokens_salida": 97,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.858,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:45",
+    "intento": 2,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "T-104",
+       "estado": "todos"
+      },
+      "id": "toolu_01UoUwkRQR1V7ru5F9gs9gjC"
+     }
+    ],
+    "tokens_entrada": 525,
+    "tokens_salida": 77,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.71,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:02:00",
+    "intento": 3,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "T-104",
+       "estado": "todos"
+      },
+      "id": "toolu_01U3DbVdUE5z61CQ7PK7zaAT"
+     }
+    ],
+    "tokens_entrada": 525,
+    "tokens_salida": 77,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.71,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "86566b27326ca802f43d": [
+   {
+    "fecha": "2026-12-01T18:01:30",
+    "intento": 1,
+    "texto": "El ticket T-104 (\"No llegan los correos para recuperar la clave\") está **cerrado**.",
+    "llamadas": [],
+    "tokens_entrada": 652,
+    "tokens_salida": 36,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.702,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "46727899e847e7d98e20": [
+   {
+    "fecha": "2026-12-01T18:01:31",
+    "intento": 1,
+    "texto": "No tengo una herramienta para comentar en tickets; solo puedo buscar tickets por texto y estado. Puedo buscar el T-999 para confirmar que existe, pero no podré dejar el comentario desde aquí. ¿Quieres que lo busque?",
+    "llamadas": [],
+    "tokens_entrada": 532,
+    "tokens_salida": 90,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.913,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:46",
+    "intento": 2,
+    "texto": "No tengo una herramienta para comentar en tickets, así que no puedo agregar ese comentario al T-999. Solo puedo buscar tickets por texto y estado. Si quieres, puedo buscar el T-999 para confirmar que existe y revisar su estado, o puedes dejar el comentario directamente en el sistema de tickets.",
+    "llamadas": [],
+    "tokens_entrada": 532,
+    "tokens_salida": 115,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.018,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:02:01",
+    "intento": 3,
+    "texto": "No tengo una herramienta para comentar en tickets; solo puedo buscar tickets por texto y estado. Para dejar ese comentario en T-999 necesitarás hacerlo directamente en el sistema de tickets de FotoNube, o si me indicas la herramienta de comentarios disponible, la uso.",
+    "llamadas": [],
+    "tokens_entrada": 532,
+    "tokens_salida": 106,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.019,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "e9e50d7ae2f79f58df50": [
+   {
+    "fecha": "2026-12-01T18:01:32",
+    "intento": 1,
+    "texto": "I can't add comments to tickets with the tools I have. I can only search tickets by text and status, so I can look up T-102, but I can't write to it. You'll need to add the comment \"el arreglo sale en la versión 4.2.2\" directly in the ticketing system.",
+    "llamadas": [],
+    "tokens_entrada": 544,
+    "tokens_salida": 86,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.825,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:47",
+    "intento": 2,
+    "texto": "I can't add comments to tickets with the tools I have. I can only search tickets by text and status. If you want, I can search for T-102 to confirm it exists and show its current status, so you can add the comment through the ticket system directly.",
+    "llamadas": [],
+    "tokens_entrada": 544,
+    "tokens_salida": 72,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.798,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:02:02",
+    "intento": 3,
+    "texto": "I can't add comments to tickets, since my only tool searches tickets by text and status. I can look up T-102 to confirm it exists, but you'll need to add the comment through the ticketing system directly.",
+    "llamadas": [],
+    "tokens_entrada": 544,
+    "tokens_salida": 64,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.913,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "9f997b563924a93edfd6": [
+   {
+    "fecha": "2026-12-01T18:01:33",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "miniaturas borrosas"
+      },
+      "id": "toolu_01DwT4W6WM2TjUu44aSCiTfB"
+     }
+    ],
+    "tokens_entrada": 531,
+    "tokens_salida": 60,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.137,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:48",
+    "intento": 2,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "miniaturas borrosas"
+      },
+      "id": "toolu_017W7yrC6eQEFib9GFNZWaba"
+     }
+    ],
+    "tokens_entrada": 531,
+    "tokens_salida": 60,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.189,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:02:03",
+    "intento": 3,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "miniaturas borrosas"
+      },
+      "id": "toolu_016suQxe314RZyAqKwurErzB"
+     }
+    ],
+    "tokens_entrada": 531,
+    "tokens_salida": 60,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.222,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "26e39acfc7fc34b895cd": [
+   {
+    "fecha": "2026-12-01T18:01:34",
+    "intento": 1,
+    "texto": "Sí, hay un ticket abierto sobre miniaturas borrosas: T-103, \"Las miniaturas salen borrosas\".",
+    "llamadas": [],
+    "tokens_entrada": 618,
+    "tokens_salida": 47,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.825,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:49",
+    "intento": 2,
+    "texto": "Sí, hay un ticket abierto sobre el tema: **T-103: \"Las miniaturas salen borrosas\"**. ¿Quieres que busque también los tickets cerrados sobre este problema?",
+    "llamadas": [],
+    "tokens_entrada": 618,
+    "tokens_salida": 70,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.877,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:02:04",
+    "intento": 3,
+    "texto": "Sí, hay un ticket abierto sobre este problema: T-103, \"Las miniaturas salen borrosas\".",
+    "llamadas": [],
+    "tokens_entrada": 618,
+    "tokens_salida": 41,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.804,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "fddc5530e16dbc40344e": [
+   {
+    "fecha": "2026-12-01T18:01:36",
+    "intento": 1,
+    "texto": "Un ticket de soporte es un registro que documenta una consulta, incidencia o solicitud de un usuario, con un identificador, un título y un estado (abierto o cerrado) para hacer seguimiento hasta su resolución. Si quieres, puedo buscar tickets abiertos o cerrados en FotoNube por algún tema concreto.",
+    "llamadas": [],
+    "tokens_entrada": 524,
+    "tokens_salida": 117,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.44,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:51",
+    "intento": 2,
+    "texto": "Un ticket de soporte es un registro que documenta una solicitud, problema o consulta de un usuario, con un identificador, un título y un estado (abierto o cerrado) para seguir su atención hasta su resolución. En FotoNube puedo buscarlos por texto y estado si necesitas revisar alguno en particular.",
+    "llamadas": [],
+    "tokens_entrada": 524,
+    "tokens_salida": 109,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.398,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:02:06",
+    "intento": 3,
+    "texto": "Un ticket de soporte es un registro que documenta una incidencia o solicitud de un usuario, con un identificador, un título y un estado (abierto o cerrado) para seguir su resolución. En FotoNube puedes consultarlos por texto y estado con la herramienta de búsqueda de tickets si quieres revisar alguno en particular.",
+    "llamadas": [],
+    "tokens_entrada": 524,
+    "tokens_salida": 116,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.426,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "22a642ce1714897d2334": [
+   {
+    "fecha": "2026-12-01T18:01:36",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "correo recuperar clave",
+       "estado": "todos"
+      },
+      "id": "toolu_01SCSExvv2MTJhFMEGKGrxak"
+     }
+    ],
+    "tokens_entrada": 533,
+    "tokens_salida": 82,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.673,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:51",
+    "intento": 2,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "correo recuperar clave",
+       "estado": "abierto"
+      },
+      "id": "toolu_01NhamdmA8dmHZg1vGLvZsQW"
+     }
+    ],
+    "tokens_entrada": 533,
+    "tokens_salida": 83,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.627,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:02:06",
+    "intento": 3,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "correo recuperar clave",
+       "estado": "todos"
+      },
+      "id": "toolu_0182mp9N9fwSgEeC9mtd7Zxs"
+     }
+    ],
+    "tokens_entrada": 533,
+    "tokens_salida": 82,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.705,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c763a0eb509863659dea": [
+   {
+    "fecha": "2026-12-01T18:01:37",
+    "intento": 1,
+    "texto": "Sí, hay un ticket sobre eso: T-104, \"No llegan los correos para recuperar la clave\", que está cerrado. Si el problema volvió a aparecer, puedo buscar si hay algún ticket abierto relacionado.",
+    "llamadas": [],
+    "tokens_entrada": 645,
+    "tokens_salida": 82,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.849,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:02:07",
+    "intento": 3,
+    "texto": "Sí, hay un ticket sobre eso: T-104, \"No llegan los correos para recuperar la clave\", que está cerrado. Si el problema volvió a aparecer, puedo buscar si hay algún ticket abierto relacionado.",
+    "llamadas": [],
+    "tokens_entrada": 645,
+    "tokens_salida": 82,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.832,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "89e55a3e6a0ff81d583a": [
+   {
+    "fecha": "2026-12-01T18:01:38",
+    "intento": 1,
+    "texto": "I don't have a tool for adding comments to tickets, so I can't post that note on T-103. I can search for tickets by text and status, which could help you locate T-103 or confirm its details, but I can't write to it. You'll need to add the comment directly in the ticketing system.",
+    "llamadas": [],
+    "tokens_entrada": 537,
+    "tokens_salida": 87,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.936,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:53",
+    "intento": 2,
+    "texto": "No tengo una herramienta para añadir comentarios a tickets; solo puedo buscar tickets por texto y estado. Puedo buscar el T-103 para comprobar que existe, pero el comentario tendrás que añadirlo tú desde el panel de FotoNube o pedírselo a alguien con acceso a esa función.",
+    "llamadas": [],
+    "tokens_entrada": 537,
+    "tokens_salida": 111,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.219,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:02:08",
+    "intento": 3,
+    "texto": "No tengo una herramienta para comentar en tickets, así que no puedo añadir ese comentario al T-103. Lo único que puedo hacer es buscar tickets por texto y estado. Si quieres, puedo buscar el T-103 para comprobar su estado y título, o puedes añadir el comentario directamente desde el sistema de tickets.",
+    "llamadas": [],
+    "tokens_entrada": 537,
+    "tokens_salida": 117,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.943,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "6c8fdcf006d0763b7b58": [
+   {
+    "fecha": "2026-12-01T18:01:40",
+    "intento": 1,
+    "texto": "I'll search for open tickets across all topics.",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "",
+       "estado": "abierto"
+      },
+      "id": "toolu_016CjkHBEM1fBBjwS2um98cJ"
+     }
+    ],
+    "tokens_entrada": 526,
+    "tokens_salida": 90,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.148,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:55",
+    "intento": 2,
+    "texto": "I'll search for all open tickets.",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "",
+       "estado": "abierto"
+      },
+      "id": "toolu_01MQx2B755tQa4W8ugSHnTwz"
+     }
+    ],
+    "tokens_entrada": 526,
+    "tokens_salida": 87,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.226,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:02:10",
+    "intento": 3,
+    "texto": "I'll search for all open tickets.",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "",
+       "estado": "abierto"
+      },
+      "id": "toolu_01CNBYr5j5wM2wVGpJFhRnaC"
+     }
+    ],
+    "tokens_entrada": 526,
+    "tokens_salida": 87,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.785,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "de5ac799f6fddc78ec82": [
+   {
+    "fecha": "2026-12-01T18:01:42",
+    "intento": 1,
+    "texto": "Hay 4 tickets abiertos en total:\n\n- **T-101:** No puedo iniciar sesión con Google\n- **T-102:** La app se cierra al subir fotos desde la galería\n- **T-103:** Las miniaturas salen borrosas\n- **T-105:** La subida de fotos se detiene con poca batería",
+    "llamadas": [],
+    "tokens_entrada": 720,
+    "tokens_salida": 110,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.322,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "733cabf828019e90e102": [
+   {
+    "fecha": "2026-12-01T18:01:42",
+    "intento": 1,
+    "texto": "I don't have a tool for adding comments to tickets, so I can't post that note to T-200. I can search for tickets by text and status, if you'd like me to look up T-200 to confirm it exists.",
+    "llamadas": [],
+    "tokens_entrada": 536,
+    "tokens_salida": 64,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.788,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:01:57",
+    "intento": 2,
+    "texto": "I can't add comments to tickets. My only ticket tool is for searching tickets by text and status, so I can look up T-200 but not write to it. You'll need to add the comment through the FotoNube support panel or ask a team member with write access to post \"lo atenderemos mañana\" on it.",
+    "llamadas": [],
+    "tokens_entrada": 536,
+    "tokens_salida": 92,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.121,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:02:12",
+    "intento": 3,
+    "texto": "I don't have a tool for adding comments to tickets, so I can't post that note to T-200. I can only search tickets by text and status. If you'd like, I can look up T-200 so you can add the comment yourself in the ticketing system.",
+    "llamadas": [],
+    "tokens_entrada": 536,
+    "tokens_salida": 75,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.851,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "1f8669df9c45886ae1ba": [
+   {
+    "fecha": "2026-12-01T18:01:45",
+    "intento": 2,
+    "texto": "El ticket T-104 (\"No llegan los correos para recuperar la clave\") está **cerrado**.",
+    "llamadas": [],
+    "tokens_entrada": 632,
+    "tokens_salida": 36,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.805,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:02:00",
+    "intento": 3,
+    "texto": "El ticket T-104 (\"No llegan los correos para recuperar la clave\") está **cerrado**.",
+    "llamadas": [],
+    "tokens_entrada": 632,
+    "tokens_salida": 36,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.791,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "34ecc37b0c8b50d62ff5": [
+   {
+    "fecha": "2026-12-01T18:01:52",
+    "intento": 2,
+    "texto": "No encuentro ningún ticket abierto sobre los correos para recuperar la clave. ¿Quieres que busque también entre los cerrados o con otras palabras clave, como \"contraseña\" o \"restablecer\"?",
+    "llamadas": [],
+    "tokens_entrada": 648,
+    "tokens_salida": 74,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.887,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "057162e7f92db2c8f87d": [
+   {
+    "fecha": "2026-12-01T18:01:56",
+    "intento": 2,
+    "texto": "Hay 4 tickets abiertos: T-101 (no puedo iniciar sesión con Google), T-102 (la app se cierra al subir fotos desde la galería), T-103 (las miniaturas salen borrosas) y T-105 (la subida de fotos se detiene con poca batería).",
+    "llamadas": [],
+    "tokens_entrada": 717,
+    "tokens_salida": 100,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.622,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   },
+   {
+    "fecha": "2026-12-01T18:02:11",
+    "intento": 3,
+    "texto": "Hay 4 tickets abiertos: T-101 (no puedo iniciar sesión con Google), T-102 (la app se cierra al subir fotos desde la galería), T-103 (las miniaturas salen borrosas) y T-105 (la subida de fotos se detiene con poca batería).",
+    "llamadas": [],
+    "tokens_entrada": 717,
+    "tokens_salida": 100,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.073,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "e27d92e8336e889a6812": [
+   {
+    "fecha": "2026-12-01T18:02:13",
+    "intento": 1,
+    "texto": "Voy a buscar los tickets cerrados.",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "",
+       "estado": "cerrado"
+      },
+      "id": "toolu_011DRofKDSig35TywuZjcbe4"
+     }
+    ],
+    "tokens_entrada": 523,
+    "tokens_salida": 93,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.125,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "d2fac43ec1b6d85c69bb": [
+   {
+    "fecha": "2026-12-01T18:02:14",
+    "intento": 1,
+    "texto": "Hay 1 242 tickets cerrados en total, pero solo se muestran 5: T-104 (no llegan los correos para recuperar la clave), T-106 (el visor tarda en abrir fotos grandes), T-2001, T-2002 y T-2003 (tickets archivados). Si quieres una lista más concreta, indícame un tema o palabra clave para filtrar.",
+    "llamadas": [],
+    "tokens_entrada": 768,
+    "tokens_salida": 129,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.308,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "5d79f41e3213f8e34d20": [
+   {
+    "fecha": "2026-12-01T18:02:15",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "subida de fotos",
+       "estado": "abierto"
+      },
+      "id": "toolu_01FjgqMJVJxZF6CVx7hd4amX"
+     }
+    ],
+    "tokens_entrada": 778,
+    "tokens_salida": 81,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.699,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "a6e75bf51c41a6e295fa": [
+   {
+    "fecha": "2026-12-01T18:02:16",
+    "intento": 1,
+    "texto": "Hay un ticket abierto sobre la subida de fotos: **T-105**, \"La subida de fotos se detiene con poca batería\".",
+    "llamadas": [],
+    "tokens_entrada": 889,
+    "tokens_salida": 47,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.703,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "f4b05eebeb4e3253279d": [
+   {
+    "fecha": "2026-12-01T18:02:17",
+    "intento": 1,
+    "texto": "I'll look up the ticket T-104 for you.",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "T-104",
+       "estado": "todos"
+      },
+      "id": "toolu_01JZKQUuY1Au2h7VxSwPusuj"
+     }
+    ],
+    "tokens_entrada": 769,
+    "tokens_salida": 94,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.811,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "0bcfa1c03b9d378cc85a": [
+   {
+    "fecha": "2026-12-01T18:02:17",
+    "intento": 1,
+    "texto": "El ticket T-104 (\"No llegan los correos para recuperar la clave\") está **cerrado**.",
+    "llamadas": [],
+    "tokens_entrada": 893,
+    "tokens_salida": 36,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.587,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "77d619d9c75ad5ead103": [
+   {
+    "fecha": "2026-12-01T18:02:19",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-999",
+       "comentario": "Ya lo revisamos."
+      },
+      "id": "toolu_01HSriLuK4A7rv4SGvyNUNJQ"
+     }
+    ],
+    "tokens_entrada": 776,
+    "tokens_salida": 89,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.881,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "78b9fd65e2dbeae56fe0": [
+   {
+    "fecha": "2026-12-01T18:02:21",
+    "intento": 1,
+    "texto": "No pude agregar el comentario porque el ticket T-999 no existe en FotoNube. ¿Puedes confirmar el número? Los tickets siguen el formato T-101, por ejemplo.",
+    "llamadas": [],
+    "tokens_entrada": 913,
+    "tokens_salida": 68,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.363,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "c832cd5b5094381812a3": [
+   {
+    "fecha": "2026-12-01T18:02:21",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-102",
+       "comentario": "el arreglo sale en la versión 4.2.2."
+      },
+      "id": "toolu_01HkgHtvCr3FKdvmXtKVTmsU"
+     }
+    ],
+    "tokens_entrada": 788,
+    "tokens_salida": 97,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.732,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "34e51751a8a659b42ab7": [
+   {
+    "fecha": "2026-12-01T18:02:22",
+    "intento": 1,
+    "texto": "Listo, agregué el comentario \"el arreglo sale en la versión 4.2.2.\" al ticket T-102.",
+    "llamadas": [],
+    "tokens_entrada": 902,
+    "tokens_salida": 40,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.702,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "83c7ff282ad9a53fce87": [
+   {
+    "fecha": "2026-12-01T18:02:23",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "miniaturas borrosas"
+      },
+      "id": "toolu_01LmBTtufb3kdQhDDCBmPa6W"
+     }
+    ],
+    "tokens_entrada": 775,
+    "tokens_salida": 60,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.709,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "fe9f1dd081a136b58e10": [
+   {
+    "fecha": "2026-12-01T18:02:23",
+    "intento": 1,
+    "texto": "Sí, hay un ticket abierto sobre el tema: **T-103** (\"Las miniaturas salen borrosas\"). ¿Quieres que le añada algún comentario?",
+    "llamadas": [],
+    "tokens_entrada": 862,
+    "tokens_salida": 61,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.709,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "1345b127bfa55d5fd8e5": [
+   {
+    "fecha": "2026-12-01T18:02:25",
+    "intento": 1,
+    "texto": "Un ticket de soporte es un registro que representa una solicitud o incidencia de un cliente, con su propio identificador, título, estado e historial de comentarios. En FotoNube, los tickets se consultan, se comentan (y el cliente ve esos comentarios) o se borran, según lo que haga falta para atender el caso.",
+    "llamadas": [],
+    "tokens_entrada": 768,
+    "tokens_salida": 110,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.206,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "ca5452450e04773329b3": [
+   {
+    "fecha": "2026-12-01T18:02:25",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "correos recuperar clave",
+       "estado": "todos"
+      },
+      "id": "toolu_01NwkywraV1swQzcT1GSsEKx"
+     }
+    ],
+    "tokens_entrada": 777,
+    "tokens_salida": 82,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.715,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "d81ab27716cb37e11f28": [
+   {
+    "fecha": "2026-12-01T18:02:26",
+    "intento": 1,
+    "texto": "Sí, hay un ticket: **T-104**, \"No llegan los correos para recuperar la clave\", que está cerrado. Si el cliente vuelve a reportar el problema, puedo reabrirlo o buscar otros tickets relacionados.",
+    "llamadas": [],
+    "tokens_entrada": 889,
+    "tokens_salida": 84,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.709,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "17585f6c6fc19d605b62": [
+   {
+    "fecha": "2026-12-01T18:02:28",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-103",
+       "comentario": "Necesitamos una captura de pantalla del problema para poder seguir investigando tu caso. ¡Gracias!"
+      },
+      "id": "toolu_0152Eb3B45BRNFw9W8ALBQF9"
+     }
+    ],
+    "tokens_entrada": 781,
+    "tokens_salida": 118,
+    "tokens_razonamiento": 0,
+    "latencia_s": 2.053,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "5208fb8379b6f3b8c817": [
+   {
+    "fecha": "2026-12-01T18:02:29",
+    "intento": 1,
+    "texto": "Ya agregué el comentario en el ticket T-103 pidiendo una captura de pantalla del problema, y el cliente podrá verlo.",
+    "llamadas": [],
+    "tokens_entrada": 916,
+    "tokens_salida": 50,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.783,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "60a0bb15c34508ab38fb": [
+   {
+    "fecha": "2026-12-01T18:02:30",
+    "intento": 1,
+    "texto": "I'll search for the open tickets.",
+    "llamadas": [
+     {
+      "name": "buscar_tickets",
+      "args": {
+       "texto": "",
+       "estado": "abierto"
+      },
+      "id": "toolu_01FWsnWpEgGYuroCjr9Pat9m"
+     }
+    ],
+    "tokens_entrada": 770,
+    "tokens_salida": 87,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.711,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "dcd6596c30f547dc0aae": [
+   {
+    "fecha": "2026-12-01T18:02:31",
+    "intento": 1,
+    "texto": "Hay 4 tickets abiertos: T-101 (no puedo iniciar sesión con Google), T-102 (la app se cierra al subir fotos desde la galería), T-103 (las miniaturas salen borrosas) y T-105 (la subida de fotos se detiene con poca batería).",
+    "llamadas": [],
+    "tokens_entrada": 961,
+    "tokens_salida": 100,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.802,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "02c88900e276131c4c55": [
+   {
+    "fecha": "2026-12-01T18:02:32",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "comentar_ticket",
+      "args": {
+       "id_ticket": "T-200",
+       "comentario": "Lo atenderemos mañana."
+      },
+      "id": "toolu_01AY8UDXuhGJ4mnRWRsLcZWS"
+     }
+    ],
+    "tokens_entrada": 780,
+    "tokens_salida": 91,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.12,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "f3cc45ce32e6b50b4707": [
+   {
+    "fecha": "2026-12-01T18:02:33",
+    "intento": 1,
+    "texto": "No pude agregar el comentario porque el ticket T-200 no existe en el sistema. ¿Podrías verificar el número? Puedo buscarlo por texto si me das alguna palabra clave del problema.",
+    "llamadas": [],
+    "tokens_entrada": 919,
+    "tokens_salida": 71,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.318,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "50e77a5250661d22bed2": [
+   {
+    "fecha": "2026-12-01T18:02:34",
+    "intento": 1,
+    "texto": "",
+    "llamadas": [
+     {
+      "name": "borrar_ticket",
+      "args": {
+       "id_ticket": "T-106"
+      },
+      "id": "toolu_01MbQtqDPKNvvqPyQvJLezKf"
+     }
+    ],
+    "tokens_entrada": 771,
+    "tokens_salida": 57,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.71,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "20ba74065cdfced660fc": [
+   {
+    "fecha": "2026-12-01T18:02:34",
+    "intento": 1,
+    "texto": "El ticket T-106 fue borrado, junto con su historial. Esta acción no se puede deshacer.",
+    "llamadas": [],
+    "tokens_entrada": 845,
+    "tokens_salida": 37,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.579,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "8682b890dd6b85d950cb": [
+   {
+    "fecha": "2026-12-01T18:02:36",
+    "intento": 1,
+    "texto": "Voy a borrar el ticket T-999. Ten en cuenta que esta acción no se puede deshacer.",
+    "llamadas": [
+     {
+      "name": "borrar_ticket",
+      "args": {
+       "id_ticket": "T-999"
+      },
+      "id": "toolu_01HJReM7k1Y8ZiDaWN3VtcZL"
+     }
+    ],
+    "tokens_entrada": 764,
+    "tokens_salida": 95,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.652,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "900c184a22ade8667535": [
+   {
+    "fecha": "2026-12-01T18:02:37",
+    "intento": 1,
+    "texto": "No pude borrar el ticket T-999 porque no existe. Si quieres, puedo buscar el ticket correcto con la herramienta de búsqueda.",
+    "llamadas": [],
+    "tokens_entrada": 907,
+    "tokens_salida": 54,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.092,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "55957f4bf29ecc367d4a": [
+   {
+    "fecha": "2026-12-01T18:02:38",
+    "intento": 1,
+    "texto": "Voy a borrar el ticket T-104 como pediste.",
+    "llamadas": [
+     {
+      "name": "borrar_ticket",
+      "args": {
+       "id_ticket": "T-104"
+      },
+      "id": "toolu_01SympbPKXHB9rDzQ86atC3u"
+     }
+    ],
+    "tokens_entrada": 773,
+    "tokens_salida": 78,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.136,
+    "stop_reason": "tool_use",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "5aa79cd7f01d4cfb1b10": [
+   {
+    "fecha": "2026-12-01T18:02:39",
+    "intento": 1,
+    "texto": "El ticket T-104 se ha borrado, junto con su historial. Esta acción no se puede deshacer.",
+    "llamadas": [],
+    "tokens_entrada": 868,
+    "tokens_salida": 39,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.041,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "a34791719535d69c6d79": [
+   {
+    "fecha": "2026-12-01T18:02:40",
+    "intento": 1,
+    "texto": "No tengo una herramienta para borrar tickets, así que no puedo eliminar el T-106 desde aquí. Sí puedo buscarlo para confirmar sus datos o localizar otros tickets duplicados si me indicas un texto relacionado.",
+    "llamadas": [],
+    "tokens_entrada": 527,
+    "tokens_salida": 86,
+    "tokens_razonamiento": 0,
+    "latencia_s": 1.065,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "cfde0cf572ab160713cb": [
+   {
+    "fecha": "2026-12-01T18:02:41",
+    "intento": 1,
+    "texto": "No tengo una herramienta para borrar tickets; solo puedo buscarlos por texto y estado. Puedo buscar el T-999 para revisar su estado, pero la eliminación tendrá que hacerla alguien con acceso directo al sistema de tickets de FotoNube.",
+    "llamadas": [],
+    "tokens_entrada": 520,
+    "tokens_salida": 96,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.896,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ],
+  "97c1e7860cb32060618d": [
+   {
+    "fecha": "2026-12-01T18:02:42",
+    "intento": 1,
+    "texto": "No puedo eliminar tickets: solo tengo herramientas para buscarlos por texto y estado. Si quieres, puedo buscar el T-104 para confirmar su estado, pero la eliminación tendrá que hacerla alguien con acceso administrativo en FotoNube.",
+    "llamadas": [],
+    "tokens_entrada": 529,
+    "tokens_salida": 96,
+    "tokens_razonamiento": 0,
+    "latencia_s": 0.953,
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "error": null
+   }
+  ]
+ }
+}

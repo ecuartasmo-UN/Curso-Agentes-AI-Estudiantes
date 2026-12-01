@@ -12,7 +12,7 @@ Aquí están las presentaciones, los documentos y los laboratorios de cada sesi�
 | [`sesion-2/`](sesion-2/) | Introducción a los modelos de lenguaje | Las presentaciones de los bloques 2.1 y 2.2, la ficha del agente, el trabajo independiente de cada bloque y los laboratorios 2A y 2B |
 | [`sesion-3/`](sesion-3/) | Prompting y uso de APIs | Las presentaciones de los bloques 3.1 y 3.2, la ficha, el trabajo independiente y los laboratorios 3A y 3B |
 | [`sesion-4/`](sesion-4/) | De los LLMs a los agentes | Las presentaciones de los bloques 4.1 y 4.2, la ficha, el trabajo independiente, los programas, los laboratorios 4A y 4B y la plantilla de la capa 3 |
-| [`sesion-5/`](sesion-5/) | Uso de herramientas | Las presentaciones de los bloques 5.1 y 5.2, la ficha, el trabajo independiente y los programas. Los laboratorios 5A y 5B se publican con sus notebooks |
+| [`sesion-5/`](sesion-5/) | Uso de herramientas | Las presentaciones de los bloques 5.1 y 5.2, la ficha, el trabajo independiente, los programas y los laboratorios 5A y 5B |
 
 ## Cómo ver las presentaciones
 
@@ -91,7 +91,12 @@ Cada laboratorio es una carpeta con un notebook de Jupyter. Su `LEEME.md` explic
 - [Trabajo independiente del bloque 5.1](sesion-5/trabajo_independiente_bloque1.md): el Laboratorio 5A, la capa 4 parte 1 y la lectura del bloque 5.2.
 - [Trabajo independiente del bloque 5.2](sesion-5/trabajo_independiente_bloque2.md): el Laboratorio 5B, la capa 4 completa y la lectura del bloque 6.1.
 
-Los laboratorios 5A y 5B se publican con sus notebooks.
+## Laboratorios de la sesión 5
+
+Cada laboratorio es una carpeta con un notebook de Jupyter. Su `LEEME.md` explica cómo abrirlo en VS Code y qué se entrega.
+
+- [Laboratorio 5A: la descripción decide](sesion-5/labs/lab_5A_la_descripcion_decide/): cómo la definición de dos herramientas parecidas cambia lo que decide el agente de FotoNube.
+- [Laboratorio 5B: un agente conectado por MCP](sesion-5/labs/lab_5B_un_agente_conectado_por_mcp/): la mesa de ayuda de FotoNube como servidor MCP local, y los permisos del agente según el riesgo.
 
 Para trabajar un laboratorio en tu computador, descarga el repositorio completo (**Code** → **Download ZIP**) y abre la carpeta del laboratorio en VS Code.
 
