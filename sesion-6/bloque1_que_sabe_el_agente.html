@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 6 · Bloque 1: qué sabe el agente en cada paso</title>
+<script src="assets/js/tema.js"></script>
+<link rel="stylesheet" href="assets/vendor/reveal.js-6.0.2/reset.css">
+<link rel="stylesheet" href="assets/vendor/reveal.js-6.0.2/reveal.css">
+<link rel="stylesheet" href="assets/css/tema-agentes.css">
+<link rel="stylesheet" href="assets/css/sesion6.css">
+</head>
+<body>
+<a class="boton-indice" href="index.html" data-con-tema data-enlace-indice aria-label="Volver al índice de la sesión">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>Índice</a>
+<div class="reveal" data-total-min="60">
+<div class="slides">
+
+<!-- 1. Portada -->
+<section data-min="0.5">
+  <div class="columnas c-60-40" style="height:100%; align-items:center">
+    <div class="portada">
+      <span class="antetitulo">Sesión 6 · Bloque 1</span>
+      <h1>Qué sabe el agente en cada paso</h1>
+      <p class="subtitulo">En cada paso, el modelo lee una ventana de contexto. Qué la llena, por qué más no siempre es mejor y cómo controlar lo que entra.</p>
+      <div class="meta"><span class="etiqueta">60 minutos</span><span class="etiqueta violeta">Club de lectura al final</span><span class="etiqueta exito">Después: Laboratorio 6A</span></div>
+    </div>
+    <div class="ventana3d-envoltura" aria-label="La ventana de contexto como un bloque de capas que se llena: instrucciones, conversación, resultados, documentos y memoria">
+      <div class="ventana3d">
+        <div class="borde"></div>
+        <div class="placa" style="--i:0; --c: var(--t2)"><span>Instrucciones</span></div>
+        <div class="placa" style="--i:1; --c: var(--t1)"><span>Conversación</span></div>
+        <div class="placa" style="--i:2; --c: var(--t4)"><span>Resultados</span></div>
+        <div class="placa" style="--i:3; --c: var(--t5)"><span>Documentos</span></div>
+        <div class="placa" style="--i:4; --c: var(--t3)"><span>Memoria</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: hoy abrimos lo que el modelo lee en cada paso de un agente. Lo llamamos su contexto.</p>
+    <p>Las placas se apilan como capas: instrucciones, conversación, resultados de herramientas, documentos y memoria.</p>
+    <p>El ejemplo de hoy es la mesa de soporte de FotoNube, la app de fotos ficticia del curso.</p>
+    <p>Minuto acumulado: 0.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 2. Del nodo model a la pregunta -->
+<section data-min="1" class="diapo-programa">
+  <span class="antetitulo">Apertura · Desde la sesión 4</span>
+  <h2>¿Qué ve el modelo en cada paso?</h2>
+  <div class="programa" data-programa="abrir-model"></div>
+  <aside class="notes">
+    <p>Qué decir: en la sesión 4, el ciclo de un agente tenía un nodo model. Allí el modelo decide cada paso.</p>
+    <p>En la sesión 5 le dimos herramientas. Cada resultado de una herramienta entra al contexto del paso siguiente.</p>
+    <p>Clic 1: el nodo model se abre. Adentro hay una ventana con cinco capas. Esa ventana es lo que el modelo lee.</p>
+    <p>Minuto acumulado: 1.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 3. El mapa de la sesión -->
+<section data-min="0.5" class="diapo-programa">
+  <span class="antetitulo">Apertura · El mapa de la sesión</span>
+  <h2>El mapa: el contexto de un paso</h2>
+  <div class="programa" data-programa="mapa-61"></div>
+  <aside class="notes">
+    <p>Qué decir: este es el mapa de la sesión. Es la ventana de un paso, con sus capas y sus controles.</p>
+    <p>Clic 1: hoy iluminamos la ventana y tres controles para comprimir: recortar, resumir y limitar. El bloque 6.2 ilumina los documentos y la memoria.</p>
+    <p>El mapa vuelve en pequeño al inicio de cada parte.</p>
+    <p>Minuto acumulado: 2 de 60.</p>
+  </aside>
+</section>
+
+<!-- 4. Qué es la ventana de contexto -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · La ventana de contexto</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana"></div></div>
+  <h2>La ventana de contexto</h2>
+  <p class="mediano">Es todo lo que el modelo lee en una llamada. Tiene un límite de tokens.</p>
+  <table class="tabla-datos" style="margin-top:14px; font-size:20px">
+    <thead><tr><th>Modelo del curso</th><th>Entrada</th><th>Salida máxima</th></tr></thead>
+    <tbody>
+      <tr class="fragment surgir"><td>Claude Haiku 5.5</td><td>1 000 000 tokens, incluida la respuesta</td><td>128 000</td></tr>
+      <tr class="fragment surgir"><td>Gemini 3.5 Flash-Lite</td><td>1 048 576 tokens</td><td>65 536</td></tr>
+      <tr class="fragment surgir"><td>Gemini 2.5 Flash-Lite</td><td>1 048 576 tokens</td><td>65 536</td></tr>
+    </tbody>
+  </table>
+  <p class="mediano texto-suave fragment surgir" style="margin-top:16px">Un millón de tokens son unas 555 000 palabras. Cabe mucho, pero cada token se paga.</p>
+  <p class="credito">Fuentes: documentación de Anthropic (Haiku 5.5 y ventanas de contexto) y de Google AI Studio (modelos). Consulta: 2 de diciembre de 2026.</p>
+  <aside class="notes">
+    <p>Qué decir: la ventana de contexto es todo lo que el modelo lee en una llamada. Incluye instrucciones, mensajes, herramientas y resultados.</p>
+    <p>Clic 1: Claude Haiku 5.5 tiene una ventana de 1 millón de tokens. En Claude, la respuesta también cuenta dentro de esa ventana.</p>
+    <p>Clic 2 y 3: los dos Gemini Flash-Lite aceptan 1 048 576 tokens de entrada. La salida tiene su propio presupuesto.</p>
+    <p>Clic 4: Anthropic estima que 1 millón de tokens son unas 555 000 palabras. Ojo: Gemini 2.5 Flash-Lite ya no acepta usuarios nuevos.</p>
+    <p>Fuentes: platform.claude.com/docs/en/models/haiku-5-5/overview y aistudio.google.com/docs/models.</p>
+    <p>Minuto acumulado: 3.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 5. Qué la llena en un agente -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · La ventana de contexto</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="instrucciones,conversacion,resultados,memoria"></div></div>
+  <h2>Qué la llena en un agente</h2>
+  <p class="mediano">El último paso de la conversación de soporte del ticket T-4127, contado con o200k_base:</p>
+  <div class="columnas-4" style="margin-top:14px">
+    <div class="tarjeta fragment surgir" style="border-color:var(--t2)"><h3 style="color:var(--t2)">Instrucciones</h3><p class="cifra">54</p><p class="chico">tokens</p></div>
+    <div class="tarjeta fragment surgir" style="border-color:var(--t3)"><h3 style="color:var(--t3)">Memoria</h3><p class="cifra">30</p><p class="chico">tokens: un dato del equipo</p></div>
+    <div class="tarjeta fragment surgir" style="border-color:var(--t1)"><h3 style="color:var(--t1)">Conversación</h3><p class="cifra">714</p><p class="chico">tokens, en 29 mensajes</p></div>
+    <div class="tarjeta fragment surgir" style="border-color:var(--t4)"><h3 style="color:var(--t4)">Resultados</h3><p class="cifra">116 720</p><p class="chico">tokens de cinco búsquedas en los registros</p></div>
+  </div>
+  <p class="mediano fragment surgir" style="margin-top:18px">Los resultados de la herramienta son el <b class="texto-acento">99.3 %</b> del contexto.</p>
+  <aside class="notes">
+    <p>Qué decir: un agente llena su ventana con cuatro cosas. Los documentos llegan en el bloque 6.2.</p>
+    <p>Clic 1 a 4: las instrucciones, una nota de la memoria, la conversación y los resultados de las herramientas.</p>
+    <p>Clic 5: en este ejemplo, casi todo son registros. La conversación entera pesa menos que una búsqueda.</p>
+    <p>Los tokens salen de ejemplos/contexto_s6.py, con tiktoken 0.14.0 y o200k_base. Claude cuenta con su propio tokenizer.</p>
+    <p>FotoNube, el ticket y los registros son ficticios.</p>
+    <p>Minuto acumulado: 5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 6. La ventana se llena -->
+<section data-min="4" class="diapo-programa">
+  <span class="antetitulo">Parte 1 · La ventana de contexto · Programa</span>
+  <h2>La ventana se llena</h2>
+  <div class="programa" data-programa="ventana-se-llena"></div>
+  <aside class="notes">
+    <p>Qué decir: la conversación del ticket T-4127, paso por paso. Cada barra es una llamada al modelo.</p>
+    <p>Clic 1: los pasos 1 a 4. La primera búsqueda en los registros ya trae más de 5 000 tokens.</p>
+    <p>Clic 2: los pasos 5 a 12. La conversación crece poco; los resultados pesan mucho más.</p>
+    <p>Clic 3: los pasos 13 y 14. Otra búsqueda: el contexto pasa de 20 000 tokens.</p>
+    <p>Clic 4: el paso 15. La búsqueda amplia trae 3 000 líneas. El contexto pasa de 100 000 tokens.</p>
+    <p>Por encima de 100 000 tokens de entrada, Claude Haiku 5.5 cobra 0.50 y 2.50 USD por millón. Debajo, 0.10 y 0.50. Lo paga toda la solicitud.</p>
+    <p>Clic 5: los pasos 16 y 17 vuelven a enviar todo. La marca verde es la llamada real: Claude contó 167 578 tokens y costó USD 0.084.</p>
+    <p>A la derecha, la ventana de 1 millón: se usó menos del 12 %. El problema llegó antes: en el costo.</p>
+    <p>Fuente de los precios: platform.claude.com/docs/en/about-claude/pricing, consultado el 2 de diciembre de 2026 (Anexo G.1).</p>
+    <p>Minuto acumulado: 9 de 60.</p>
+  </aside>
+</section>
+
+<!-- 7. Un recurso finito -->
+<section>
+  <section data-min="2">
+    <div class="barra-parte"><span class="antetitulo">Parte 1 · La ventana de contexto</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana"></div></div>
+    <h2>Un recurso finito</h2>
+    <div class="columnas c-40-60" style="align-items:center">
+      <div style="display:grid; gap:14px">
+        <p class="mediano">Rajasekaran et al. (2025) proponen buscar «el conjunto más pequeño posible de tokens útiles».</p>
+        <p class="chico texto-suave"><em>«the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome»</em></p>
+        <p class="mediano fragment surgir">La caché del bloque 3.2 abarata lo que se repite. No hace que el modelo lo use mejor.</p>
+      </div>
+      <figure class="figura figura-papel" style="max-width:640px; margin:0 auto">
+        <img src="assets/img/anthropic_contexto.jpg" alt="Diagrama de Anthropic: del prompt engineering, con un solo prompt, al context engineering, que elige qué entra a la ventana en cada vuelta">
+      </figure>
+    </div>
+    <p class="credito">Figura de Rajasekaran et al. (2025), <em>Effective context engineering for AI agents</em>. Anthropic. <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">anthropic.com</a>. Derechos reservados de Anthropic: uso educativo con crédito.</p>
+    <aside class="notes">
+      <p>Qué decir: la lectura del club propone una regla para todo el bloque: el conjunto más pequeño de tokens útiles.</p>
+      <p>La figura compara el prompt engineering, un solo prompt, con el context engineering. Este elige qué entra en cada vuelta del agente.</p>
+      <p>Context engineering (diseñar qué entra al contexto del modelo) es el nombre del tema. No lo apliquemos todavía: es la discusión del club.</p>
+      <p>Clic 1: la caché del bloque 3.2 cobra menos por lo que se repite. Pero el modelo lee igual todos esos tokens.</p>
+      <p>Fuente: Rajasekaran et al. (2025, 29 de septiembre), anthropic.com. La dirección /engineering/ ahora redirige a /research/.</p>
+      <p>Minuto acumulado: 11 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0" data-opcional class="diapo-programa">
+    <span class="antetitulo">Demostración · Opcional</span>
+    <h2>¿Cuánto ocupa tu texto?</h2>
+    <div class="programa" data-programa="demo-ventana"></div>
+    <aside class="notes">
+      <p>Demostración opcional, sin tiempo de clase. Pega un texto en el recuadro: un correo, un registro o un documento.</p>
+      <p>Los tokens se cuentan aquí, sin internet, con gpt-tokenizer 4.1.2 y o200k_base. El costo usa los precios de Claude Haiku 5.5.</p>
+      <p>Si el texto pasa de 100 000 tokens, el costo cambia a la tarifa larga.</p>
+    </aside>
+  </section>
+</section>
+
+<!-- 8. Perdido en el medio: el experimento -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · Más contexto no siempre es mejor</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana"></div></div>
+  <h2>Perdido en el medio: el experimento</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <div style="display:grid; gap:12px">
+      <p class="mediano">Liu et al. (2024) le dieron al modelo 20 documentos de Wikipedia y una pregunta.</p>
+      <p class="mediano">Solo un documento traía la respuesta. Los otros 19 se parecían, pero no la traían.</p>
+      <p class="mediano fragment surgir">Cambiaron la posición de ese documento: primero, en el medio o al final.</p>
+    </div>
+    <svg class="diagrama" viewBox="0 0 440 260" role="img" aria-label="Tres filas de 20 documentos; el documento con la respuesta, en ámbar, va al inicio, en el medio o al final">
+    <text x="0" y="40" dominant-baseline="central" font-size="17" class="t-suave">inicio</text>
+    <rect x="70" y="20" width="14" height="40" rx="3" fill="var(--aviso)" stroke="var(--aviso)"/>
+    <rect x="88" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="106" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="124" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="142" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="160" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="178" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="196" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="214" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="232" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="250" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="268" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="286" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="304" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="322" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="340" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="358" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="376" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="394" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="412" y="20" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <text x="0" y="130" dominant-baseline="central" font-size="17" class="t-suave">medio</text>
+    <rect x="70" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="88" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="106" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="124" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="142" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="160" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="178" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="196" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="214" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="232" y="110" width="14" height="40" rx="3" fill="var(--aviso)" stroke="var(--aviso)"/>
+    <rect x="250" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="268" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="286" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="304" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="322" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="340" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="358" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="376" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="394" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="412" y="110" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <text x="0" y="220" dominant-baseline="central" font-size="17" class="t-suave">final</text>
+    <rect x="70" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="88" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="106" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="124" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="142" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="160" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="178" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="196" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="214" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="232" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="250" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="268" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="286" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="304" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="322" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="340" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="358" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="376" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="394" y="200" width="14" height="40" rx="3" fill="var(--superficie-2)" stroke="var(--borde)"/>
+    <rect x="412" y="200" width="14" height="40" rx="3" fill="var(--aviso)" stroke="var(--aviso)"/>
+  </svg>
+  </div>
+  <p class="credito">Liu et al. (2024), <em>Lost in the Middle: How Language Models Use Long Contexts</em>. TACL 12, pp. 157-173. <a href="https://aclanthology.org/2024.tacl-1.9/">aclanthology.org</a>.</p>
+  <aside class="notes">
+    <p>Qué decir: un experimento clásico de 2023, publicado en 2024. La tarea imita un sistema que busca documentos antes de responder.</p>
+    <p>Cada pregunta trae 20 documentos de Wikipedia, de unos 100 tokens cada uno: unos 4 000 tokens en total.</p>
+    <p>Clic 1: cambian la posición del documento que trae la respuesta. En la figura, el documento en ámbar.</p>
+    <p>Fuente: Liu et al. (2024), TACL 12, pp. 157-173. Usan 2 655 preguntas de NaturalQuestions-Open.</p>
+    <p>Minuto acumulado: 13 de 60.</p>
+  </aside>
+</section>
+
+<!-- 9. La curva en U -->
+<section>
+  <section data-min="3" class="diapo-programa">
+    <span class="antetitulo">Parte 2 · Más contexto no siempre es mejor · Programa</span>
+    <h2>La curva en U</h2>
+    <div class="programa" data-programa="curva-u"></div>
+    <p class="credito">Datos: Liu et al. (2024), tablas 1 y 6, 20 documentos. Modelos de 2023. <a href="https://arxiv.org/abs/2307.03172">arxiv.org/abs/2307.03172</a>.</p>
+    <aside class="notes">
+      <p>Qué decir: el porcentaje de aciertos según la posición del documento con la respuesta.</p>
+      <p>Clic 1: GPT-3.5-Turbo acierta el 75.8 % con el documento al inicio, el 53.8 % en el medio y el 63.2 % al final.</p>
+      <p>Clic 2: sin ningún documento, el mismo modelo acierta el 56.1 %. En las posiciones 10 y 15, le fue peor que sin documentos.</p>
+      <p>Clic 3: Claude-1.3 muestra una curva más plana, con la misma forma.</p>
+      <p>Las posiciones 1, 5, 10, 15 y 20 salen de la tabla 6 de arXiv v3. La línea sin documentos, de la tabla 1.</p>
+      <p>Debajo está la figura original, en una diapositiva de consulta.</p>
+      <p>Minuto acumulado: 16 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0">
+    <span class="antetitulo">Para consultar · La figura original</span>
+    <h2>Figura 1 de Liu et al. (2024)</h2>
+    <figure class="figura figura-papel" style="max-width:470px; margin:0 auto">
+      <img src="assets/img/liu_figura1.png" alt="Figura 1 de Liu et al.: exactitud de gpt-3.5-turbo-0613 según la posición del documento con la respuesta, entre 20 documentos, con forma de U y la línea punteada sin documentos" style="aspect-ratio: 960 / 950">
+    </figure>
+    <p class="credito">Figura 1 de Liu et al. (2024), <em>Lost in the Middle</em>. TACL 12, p. 158. Distribuida con licencia CC BY 4.0. <a href="https://aclanthology.org/2024.tacl-1.9/">aclanthology.org</a>.</p>
+    <aside class="notes"><p>Diapositiva de consulta, sin tiempo de clase. Es la figura 1 de la versión publicada en TACL, con licencia CC BY 4.0. Muestra las 20 posiciones.</p></aside>
+  </section>
+</section>
+
+<!-- 10. El deterioro del contexto -->
+<section data-min="3">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · Más contexto no siempre es mejor</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana"></div></div>
+  <h2>El deterioro del contexto (context rot)</h2>
+  <div class="columnas c-40-60" style="align-items:center">
+    <div style="display:grid; gap:12px">
+      <p class="mediano">Hong et al. (2025) probaron 18 modelos de 2025 con tareas simples.</p>
+      <p class="mediano fragment surgir">Al crecer la entrada, el rendimiento se volvió menos fiable en todos.</p>
+      <p class="mediano fragment surgir">La tarea de la gráfica: copiar una lista de palabras repetidas. Nada más.</p>
+    </div>
+    <figure class="figura figura-papel" style="max-width:660px; margin:0 auto">
+      <img src="assets/img/context_rot_palabras_repetidas.png" alt="Gráfica de Chroma: el puntaje de cuatro modelos en la tarea de palabras repetidas cae al crecer la entrada de 25 a 10 000 palabras" style="aspect-ratio: 1189 / 790">
+    </figure>
+  </div>
+  <p class="credito">Hong, Troynikov y Huber (2025), <em>Context Rot</em>. Chroma. <a href="https://www.trychroma.com/research/context-rot">trychroma.com</a>. Gráfica del repositorio chroma-core/context-rot, licencia MIT.</p>
+  <aside class="notes">
+    <p>Qué decir: un informe técnico de Chroma, del 14 de julio de 2025. No pasó por revisión de pares.</p>
+    <p>Clic 1: la cita es «their performance grows increasingly unreliable as input length grows».</p>
+    <p>Clic 2: la gráfica muestra cuatro modelos copiando palabras repetidas. El eje horizontal va de 25 a más de 10 000 tokens, en escala logarítmica.</p>
+    <p>Incluyen Claude Sonnet 4, GPT-4.1, Gemini 2.5 Flash y Qwen3-32B. Con más entrada, todos copian peor.</p>
+    <p>También vieron que un solo distractor ya baja el rendimiento.</p>
+    <p>La documentación de Anthropic usa el mismo término: «As token count grows, accuracy and recall degrade».</p>
+    <p>Minuto acumulado: 19 de 60.</p>
+  </aside>
+</section>
+
+<!-- 11. La advertencia de método -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · Más contexto no siempre es mejor</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana"></div></div>
+  <h2>Antes de generalizar</h2>
+  <div class="nota-metodo recuadro grande-metodo" style="max-width:980px">
+    <ul class="mediano">
+      <li>Son pruebas de laboratorio, con los modelos de su fecha: 2023 en Liu et al. y 2025 en Hong et al.</li>
+      <li class="fragment surgir">Los modelos del curso pueden comportarse distinto. Hay que medir con los propios casos.</li>
+      <li class="fragment surgir">No hay acuerdo sobre la posición: en otra prueba de Chroma, la posición no cambió el resultado.</li>
+    </ul>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la advertencia de método va aparte de los gráficos. Son resultados de su tiempo.</p>
+    <p>Clic 1: por eso los laboratorios miden con los modelos del curso. La capa 5 mide con los casos del proyecto.</p>
+    <p>Clic 2: en su prueba de la aguja en el pajar, Chroma escribe: «Testing across 11 needle positions, we find no notable variation».</p>
+    <p>Veseli et al. (2025) estudiaron el efecto de la posición. Es más fuerte si la entrada ocupa hasta la mitad de la ventana.</p>
+    <p>Minuto acumulado: 20 de 60.</p>
+  </aside>
+</section>
+
+<!-- 12. La regla -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · Más contexto no siempre es mejor</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana"></div></div>
+  <h2>La regla del bloque</h2>
+  <p class="grande" style="margin-top:24px">Pon en el contexto lo que el paso necesita, <span class="texto-acento">no todo lo que tienes</span>.</p>
+  <div class="columnas-3" style="margin-top:30px">
+    <div class="tarjeta fragment surgir"><h3>Más tokens</h3><p class="chico">Más costo en cada llamada, y la tarifa larga por encima de 100 000.</p></div>
+    <div class="tarjeta fragment surgir"><h3>Más distracción</h3><p class="chico">El dato útil queda en medio de lo que no sirve.</p></div>
+    <div class="tarjeta fragment surgir"><h3>Menos control</h3><p class="chico">Cuesta saber qué leyó el modelo para responder.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la regla del bloque, en una frase.</p>
+    <p>Clic 1: más tokens cuestan más. En el ejemplo, una sola búsqueda llevó la llamada a la tarifa larga.</p>
+    <p>Clic 2: la evidencia de Liu y de Hong: el dato útil se pierde entre lo que sobra.</p>
+    <p>Clic 3: con un contexto enorme, también cuesta revisar qué pasó. Por eso el Laboratorio 6A mira el contexto antes de cada llamada.</p>
+    <p>Minuto acumulado: 22 de 60.</p>
+  </aside>
+</section>
+
+<!-- 13. Cuatro fallas -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · Cómo falla el contexto</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="conversacion,resultados,memoria"></div></div>
+  <h2>Un contexto largo falla de cuatro formas</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <div style="display:grid; gap:14px">
+      <p class="mediano">Breunig (2025) les puso nombre: envenenamiento, distracción, confusión y choque.</p>
+      <p class="mediano">LangChain (2025) las retomó en su guía de context engineering.</p>
+      <p class="mediano fragment surgir texto-acento">Su tesis: un contexto más largo no da mejores respuestas.</p>
+    </div>
+    <div style="background:#fff; border-radius:16px; padding:24px; display:grid; place-items:center; border:1px solid var(--borde)">
+      <img src="assets/img/logo_langchain.svg" alt="Logotipo de LangChain" style="height:56px; width:auto">
+    </div>
+  </div>
+  <p class="credito">Breunig (2025, 22 de junio), <em>How Long Contexts Fail</em>, <a href="https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html">dbreunig.com</a>. LangChain (2025, 2 de julio), <em>Context Engineering</em>, <a href="https://www.langchain.com/blog/context-engineering-for-agents">langchain.com</a>. Logotipo: marca de LangChain.</p>
+  <aside class="notes">
+    <p>Qué decir: las fallas tienen nombre. Los propuso Drew Breunig en junio de 2025, y LangChain los retomó en julio.</p>
+    <p>Clic 1: la tesis de Breunig es «longer contexts do not generate better responses».</p>
+    <p>La guía de LangChain es la lectura del bloque 6.2. Aquí solo tomamos sus nombres.</p>
+    <p>Minuto acumulado: 23.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 14. Cuatro fallas, animación -->
+<section data-min="4" class="diapo-programa">
+  <span class="antetitulo">Parte 3 · Cómo falla el contexto · Animación</span>
+  <h2>Cuatro fallas, en FotoNube</h2>
+  <div class="programa" data-programa="cuatro-fallas"></div>
+  <aside class="notes">
+    <p>Qué decir: cada tarjeta trae una falla y un ejemplo de la mesa de soporte de FotoNube.</p>
+    <p>Clic 1, envenenamiento: un error entra al contexto y se repite. Ejemplo ilustrativo: un resumen anota mal el número del ticket.</p>
+    <p>Clic 2, distracción: tanto contexto que el modelo se aparta de su tarea. Ejemplo ilustrativo: las 3 000 líneas del registro.</p>
+    <p>Clic 3, confusión: información que sobra desvía la respuesta. Este ejemplo es real. Al recortar la conversación, Claude Haiku 5.5 tomó la versión del equipo, 4.2, como la del ticket, 4.2.1.</p>
+    <p>Clic 4, choque: dos partes del contexto se contradicen. Ejemplo ilustrativo: dos documentos con duraciones distintas del token.</p>
+    <p>Definiciones: LangChain (2025) y Breunig (2025).</p>
+    <p>Minuto acumulado: 27.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 15. Dos casos documentados -->
+<section data-min="2.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · Cómo falla el contexto</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="conversacion,resultados,memoria"></div></div>
+  <h2>Dos casos documentados</h2>
+  <div class="columnas" style="align-items:start">
+    <div class="tarjeta acento fragment surgir">
+      <h3>Un agente que juega Pokémon</h3>
+      <p class="chico">Un desarrollador conectó Gemini 2.5 Pro al juego. Su resumen y sus metas se «envenenaron» con datos falsos del juego.</p>
+      <p class="chico texto-suave" style="margin-top:8px">Por encima de 100 000 tokens, el agente tendía a repetir acciones viejas. Google lo llama anecdótico.</p>
+    </div>
+    <div class="tarjeta acento-2 fragment surgir">
+      <h3>Pedidos en varios turnos</h3>
+      <p class="chico">Laban et al. (2025) repartieron cada pedido en varios mensajes. En promedio, los modelos rindieron un 39 % menos.</p>
+      <p class="chico texto-suave" style="margin-top:8px">Si toman un camino equivocado, se pierden y no se recuperan.</p>
+    </div>
+  </div>
+  <p class="mediano texto-suave fragment surgir" style="margin-top:18px">El envenenamiento a propósito, con instrucciones escondidas, es tema de la sesión 7.</p>
+  <p class="credito">Google DeepMind (2025), informe técnico de Gemini 2.5, pp. 18 y 70, <a href="https://arxiv.org/abs/2507.06261">arxiv.org/abs/2507.06261</a>. Laban et al. (2025), <em>LLMs Get Lost In Multi-Turn Conversation</em>, <a href="https://arxiv.org/abs/2505.06120">arxiv.org/abs/2505.06120</a>.</p>
+  <aside class="notes">
+    <p>Qué decir: dos casos con fuente primaria.</p>
+    <p>Clic 1: el informe técnico de Gemini 2.5 describe un agente que jugaba Pokémon. Lo montó un desarrollador independiente, no Google.</p>
+    <p>Cita, p. 70: «many parts of the context (goals, summary) are "poisoned" with misinformation about the game state». Es envenenamiento.</p>
+    <p>Cita, p. 18: «as the context grew significantly beyond 100k tokens, the agent showed a tendency toward favoring repeating actions». Es distracción, y Google la llama «anecdotal».</p>
+    <p>Clic 2: Laban et al. probaron 15 modelos en más de 200 000 conversaciones. Repartir el pedido en varios turnos bajó el rendimiento un 39 % en promedio.</p>
+    <p>Clic 3: si alguien esconde instrucciones en un documento, el envenenamiento es a propósito. Eso es la prompt injection, de la sesión 7.</p>
+    <p>Minuto acumulado: 30 de 60.</p>
+  </aside>
+</section>
+
+<!-- 16. Tres controles -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · Controlar lo que entra</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="controles,conversacion,resultados"></div></div>
+  <h2>Tres controles para comprimir</h2>
+  <div class="columnas-3">
+    <div class="tarjeta acento fragment surgir"><h3 style="color:var(--acento)">Recortar</h3><p class="mediano">Quitar los mensajes más viejos.</p><p class="chico texto-suave"><code>trim_messages</code></p></div>
+    <div class="tarjeta acento-2 fragment surgir"><h3 style="color:var(--acento-2)">Resumir</h3><p class="mediano">Cambiar la conversación vieja por un resumen.</p><p class="chico texto-suave"><code>SummarizationMiddleware</code></p></div>
+    <div class="tarjeta exito fragment surgir"><h3 style="color:var(--exito)">Limitar</h3><p class="mediano">Cortar los resultados grandes y borrar los viejos.</p><p class="chico texto-suave">Una herramienta acotada y <code>ContextEditingMiddleware</code></p></div>
+  </div>
+  <p class="mediano texto-suave fragment surgir" style="margin-top:20px">Cada control ahorra tokens. Cada uno también puede quitar algo que el paso necesitaba.</p>
+  <aside class="notes">
+    <p>Qué decir: tres controles, cada uno con su efecto y su pieza de LangChain.</p>
+    <p>Clic 1: recortar quita los mensajes más viejos. La función es trim_messages, de langchain_core.</p>
+    <p>Clic 2: resumir cambia lo viejo por un resumen que escribe un modelo. Es SummarizationMiddleware.</p>
+    <p>Clic 3: limitar actúa sobre los resultados. La herramienta devuelve pocas líneas, como en el bloque 5.1. ContextEditingMiddleware borra los resultados viejos.</p>
+    <p>Clic 4: el costo de cada control es lo que quita. Lo vemos en el programa.</p>
+    <p>Fuente: documentación de LangChain, middleware integrado y memoria de corto plazo. Verificado con langchain 1.5.0.</p>
+    <p>Minuto acumulado: 32 de 60.</p>
+  </aside>
+</section>
+
+<!-- 17. Recortar, resumir, limitar -->
+<section data-min="5" class="diapo-programa">
+  <span class="antetitulo">Parte 4 · Controlar lo que entra · Programa</span>
+  <h2>Recortar, resumir, limitar</h2>
+  <div class="programa" data-programa="controles"></div>
+  <aside class="notes">
+    <p>Qué decir: la misma conversación, con cada control. Al final, el equipo pide la nota de cierre con el ticket, la versión y el error.</p>
+    <p>Clic 1, sin control: la nota es correcta. Claude contó 167 578 tokens: USD 0.084 en una sola llamada.</p>
+    <p>Clic 2, recortar los últimos 8 mensajes: se perdieron el ticket y la versión. El modelo lo dijo y no inventó el número. El resultado enorme era reciente y siguió ahí.</p>
+    <p>Clic 3, resumir con los valores por defecto: LangChain solo le pasa al resumen los últimos 4 000 tokens. Ahí no había un mensaje del usuario, y no hubo resumen. Quedó el texto «Previous conversation was too long to summarize.».</p>
+    <p>Clic 4, resumir leyendo toda la conversación: con trim_tokens_to_summarize=None, el resumen conserva los tres datos. En una sesión real se resume una vez, y las llamadas siguientes salen baratas.</p>
+    <p>Clic 5, limitar: 20 líneas por búsqueda y los resultados viejos borrados. La nota es correcta por USD 0.0008, unas cien veces menos.</p>
+    <p>Todo es real: Claude Haiku 5.5, 2 de diciembre de 2026, una corrida por control. Las barras cuentan con o200k_base. Ver ejemplos/contexto_s6.py.</p>
+    <p>Minuto acumulado: 37 de 60.</p>
+  </aside>
+</section>
+
+<!-- 18. El código de los controles -->
+<section>
+  <section data-min="1.5">
+    <div class="barra-parte"><span class="antetitulo">Parte 4 · Controlar lo que entra</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="controles"></div></div>
+    <h2>Los controles, en código</h2>
+    <pre class="codigo-figura">agente = create_agent(modelo, tools=[buscar_en_registros], middleware=[
+    <span class="f">SummarizationMiddleware</span>(modelo, trigger=(<span class="s">"tokens"</span>, <span class="n">8000</span>), keep=(<span class="s">"messages"</span>, <span class="n">4</span>),
+                            trim_tokens_to_summarize=<span class="k">None</span>),
+    <span class="f">ContextEditingMiddleware</span>(edits=[<span class="f">ClearToolUsesEdit</span>(trigger=<span class="n">6000</span>, keep=<span class="n">1</span>)]),
+])
+<span class="c"># buscar_en_registros devuelve como máximo 20 líneas, y avisa cuántas había</span></pre>
+    <div class="columnas-3" style="margin-top:16px">
+      <p class="mediano fragment surgir"><b>trigger</b>: cuándo actúa el control.</p>
+      <p class="mediano fragment surgir"><b>keep</b>: qué queda sin tocar.</p>
+      <p class="mediano fragment surgir"><b>trim_tokens_to_summarize</b>: cuánto lee el resumen.</p>
+    </div>
+    <aside class="notes">
+      <p>Qué decir: no hace falta escribir este código. El Laboratorio 6A lo trae. Solo leámoslo.</p>
+      <p>El resumen actúa cuando el contexto pasa de 8 000 tokens, y deja sin resumir los últimos 4 mensajes.</p>
+      <p>ContextEditingMiddleware borra los resultados viejos cuando el contexto pasa de 6 000 tokens. Conserva el último.</p>
+      <p>Clic 1 a 3: tres parámetros que se repiten: cuándo, qué queda y cuánto lee el resumen. El valor por defecto de trim_tokens_to_summarize es 4 000.</p>
+      <p>El disparador también acepta una fracción de la ventana o un número de mensajes.</p>
+      <p>Fuente: documentación de LangChain y el código de langchain 1.5.0. El código corre con las versiones del curso: ejemplos/figuras_s6.py.</p>
+      <p>Minuto acumulado: 38.5 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0">
+    <span class="antetitulo">Para consultar · La documentación</span>
+    <h2>Context engineering, en la documentación de LangChain</h2>
+    <figure class="figura captura" style="max-width:900px; margin:0 auto">
+      <img src="assets/img/captura_langchain_context_engineering.jpg" alt="Captura de la página Context engineering in agents de la documentación de LangChain">
+    </figure>
+    <p class="credito">Captura de <a href="https://docs.langchain.com/oss/python/langchain/context-engineering">docs.langchain.com</a>, 2 de diciembre de 2026. Repositorio langchain-ai/docs, licencia MIT.</p>
+    <aside class="notes"><p>Diapositiva de consulta, sin tiempo de clase. La página clasifica el contexto en tres: el del modelo, el de las herramientas y el del ciclo de vida.</p></aside>
+  </section>
+</section>
+
+<!-- 19. Ver el contexto antes del modelo -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · Controlar lo que entra</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana"></div></div>
+  <h2>Ver el contexto antes del modelo</h2>
+  <div class="columnas" style="align-items:start">
+    <pre class="codigo-figura">@<span class="f">before_model</span>
+<span class="k">def</span> <span class="f">ver_contexto</span>(state, runtime):
+    <span class="k">for</span> m <span class="k">in</span> state[<span class="s">"messages"</span>]:
+        print(m.type, contar_tokens(m))</pre>
+    <pre class="codigo-figura fragment surgir">human      55 tokens
+ai         51 tokens
+tool     5420 tokens
+ai         37 tokens
+human      16 tokens
+ai         30 tokens
+human       5 tokens</pre>
+  </div>
+  <p class="mediano fragment surgir" style="margin-top:16px">Es lo que usa el Laboratorio 6A para inspeccionar el contexto en cada paso.</p>
+  <aside class="notes">
+    <p>Qué decir: un middleware con before_model corre justo antes de cada llamada al modelo. Este solo mira y cuenta.</p>
+    <p>Clic 1: lo que imprime en un paso del ejemplo. Un resultado de la herramienta pesa más que todo lo demás junto.</p>
+    <p>Las instrucciones no aparecen: create_agent las agrega en cada llamada, fuera de state["messages"].</p>
+    <p>Clic 2: en el laboratorio, este middleware muestra qué entra en cada paso, con y sin compactación.</p>
+    <p>Fuente: documentación de LangChain, middleware personalizado. La salida es real: ejemplos/contexto_s6.py, con un modelo simulado que no gasta tokens.</p>
+    <p>Minuto acumulado: 40.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 20. El costo de comprimir -->
+<section data-min="2.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · Controlar lo que entra</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="controles"></div></div>
+  <h2>El costo de comprimir</h2>
+  <div class="columnas" style="align-items:start">
+    <div class="tarjeta alerta">
+      <h3>Un resumen puede perder un dato clave</h3>
+      <p class="chico">Con los valores por defecto, el resumen lee solo los últimos 4 000 tokens de lo que resume.</p>
+      <p class="chico" style="margin-top:8px">En el ejemplo no hubo resumen. La historia se cambió por: <em>«Previous conversation was too long to summarize.»</em></p>
+      <span class="marca-real en-diapositiva" style="margin:10px 0 0">Real · Claude Haiku 5.5 · 2026-12-02</span>
+    </div>
+    <div style="display:grid; gap:14px">
+      <p class="mediano fragment surgir">Por eso se prueba: el 6A compara las respuestas con compactación y sin ella.</p>
+      <p class="mediano fragment surgir">Anthropic también ofrece compactación en su servidor, en beta, para Claude Haiku 5.5.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: comprimir tiene un costo. Lo que se quita ya no vuelve.</p>
+    <p>El detalle está en el código de LangChain: el parámetro trim_tokens_to_summarize vale 4 000 por defecto. El resumen lee la cola de lo que resume, desde un mensaje del usuario.</p>
+    <p>En nuestra conversación, esa cola era parte del registro enorme. No había un mensaje del usuario, y el middleware no llamó al modelo.</p>
+    <p>En el foro de LangChain alguien reportó lo mismo con Deep Agents, en JavaScript.</p>
+    <p>Clic 1: el Laboratorio 6A mide los aciertos con y sin compactación. Así se ve si un control quita lo que no debía.</p>
+    <p>Clic 2: la compactación de Anthropic resume en su servidor. Está en beta, con el encabezado compact-2026-09-04. Fuente: platform.claude.com/docs/en/build-with-claude/compaction.</p>
+    <p>Minuto acumulado: 43 de 60.</p>
+  </aside>
+</section>
+
+<!-- 21. Lo que mide el 6A -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · Controlar lo que entra</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="controles"></div></div>
+  <h2>Lo que mide el Laboratorio 6A</h2>
+  <div class="columnas-3">
+    <div class="tarjeta acento fragment surgir"><h3>Tokens por paso</h3><p class="chico">Qué entra en cada llamada y cuánto pesa.</p></div>
+    <div class="tarjeta acento-2 fragment surgir"><h3>Costo</h3><p class="chico">Con los precios del Anexo G.1, incluida la tarifa larga.</p></div>
+    <div class="tarjeta exito fragment surgir"><h3>Aciertos</h3><p class="chico">Con compactación y sin ella.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: el laboratorio mide tres cosas, siempre con compactación y sin ella.</p>
+    <p>Clic 1 a 3: los tokens de cada paso, el costo de cada llamada y los aciertos de la respuesta.</p>
+    <p>No muestres resultados del laboratorio: se hace en clase.</p>
+    <p>Fuente: Anexo B, Laboratorio 6A.</p>
+    <p>Minuto acumulado: 44 de 60.</p>
+  </aside>
+</section>
+
+<!-- 22. Las seis capas -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · La capa 5, parte 1</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana,controles"></div></div>
+  <div class="columnas" style="align-items:center">
+    <div class="escena3d capas6-envoltura" aria-label="Seis capas del proyecto apiladas; la capa 5, el contexto, está iluminada">
+      <div class="capas6">
+        <div class="capa" style="--i:0; --c: var(--t1)"><div class="rotulo">1. El modelo</div></div>
+        <div class="capa" style="--i:1; --c: var(--t2)"><div class="rotulo">2. Las instrucciones</div></div>
+        <div class="capa" style="--i:2; --c: var(--t3)"><div class="rotulo">3. El ciclo del agente</div></div>
+        <div class="capa" style="--i:3; --c: var(--t4)"><div class="rotulo">4. Las herramientas</div></div>
+        <div class="capa encendida" style="--i:4; --c: var(--t5)"><div class="rotulo">5. El contexto</div></div>
+        <div class="capa" style="--i:5; --c: var(--t6)"><div class="rotulo">6. La orquestación</div></div>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:1.25em">La capa 5: el contexto</h2>
+      <ul class="mediano">
+        <li class="fragment surgir">Hoy, la parte 1: qué entra al contexto en cada paso.</li>
+        <li class="fragment surgir">En el bloque 6.2, la parte 2: las fuentes, la memoria, las pruebas y la entrega.</li>
+        <li class="fragment surgir">Se entrega al inicio del bloque 7.1.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la capa 5 del proyecto es el contexto de tu agente: sus fuentes de conocimiento y su memoria.</p>
+    <p>Clic 1: hoy empiezas la parte 1. Clic 2: el bloque 6.2 trae la parte 2. Clic 3: la capa completa se entrega al inicio del bloque 7.1.</p>
+    <p>Fuente: Anexo C.3, las seis capas.</p>
+    <p>Minuto acumulado: 45.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 23. La sección 5 de la ficha -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · La capa 5, parte 1</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana,controles"></div></div>
+  <h2>La sección 5 de la ficha del agente</h2>
+  <ol class="pasos-ficha">
+    <li class="fragment surgir"><b>Las fuentes de conocimiento:</b> qué documentos necesita el agente</li>
+    <li class="fragment surgir"><b>Qué entra al contexto en cada paso,</b> y cuántos tokens pesa</li>
+    <li class="fragment surgir"><b>La memoria:</b> qué recuerda entre conversaciones, si hace falta</li>
+    <li class="fragment surgir"><b>Las pruebas</b> de recuperación, de cita, de abstención y de memoria</li>
+  </ol>
+  <p class="mediano texto-suave fragment surgir" style="margin-top:16px">Hoy empiezas las tres primeras. Las pruebas llegan en el bloque 6.2.</p>
+  <aside class="notes">
+    <p>Qué decir: la sección 5 de la ficha del agente tiene cuatro partes (Anexo C.4).</p>
+    <p>Clic 1 a 4: las fuentes, el contexto de cada paso, la memoria y las pruebas.</p>
+    <p>Clic 5: hoy adelantas las tres primeras, como un inventario. La ficha de la sesión trae una línea de guía por campo.</p>
+    <p>Minuto acumulado: 47 de 60.</p>
+  </aside>
+</section>
+
+<!-- 24. La consigna de la parte 1 -->
+<section data-min="3">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · La capa 5, parte 1</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana,controles"></div></div>
+  <h2>La consigna de la parte 1</h2>
+  <div class="columnas" style="align-items:start">
+    <ul class="mediano">
+      <li class="fragment surgir"><b>El inventario del contexto:</b> qué entra en cada paso, contado con un tokenizer que nombras.</li>
+      <li class="fragment surgir"><b>Las decisiones:</b> qué se recorta, qué se resume y qué resultados se limitan.</li>
+    </ul>
+    <ul class="mediano">
+      <li class="fragment surgir"><b>Las fuentes:</b> los documentos que necesita, sintéticos o anonimizados.</li>
+      <li class="fragment surgir"><b>La memoria:</b> si la necesita y qué guardaría. Nunca datos personales (Anexo C.7).</li>
+    </ul>
+  </div>
+  <p class="mediano texto-suave fragment surgir" style="margin-top:16px">Todo se lleva al bloque 6.2.</p>
+  <aside class="notes">
+    <p>Qué decir: la consigna de hoy, en cuatro partes.</p>
+    <p>Clic 1: el inventario. Para cada paso de tu agente: qué entra y cuántos tokens pesa. Nombra el tokenizer que usaste, por ejemplo o200k_base.</p>
+    <p>Clic 2: las decisiones. Qué recortas, qué resumes y qué resultados limitas, con su razón.</p>
+    <p>Clic 3: las fuentes de conocimiento. Documentos sintéticos o anonimizados: nada real de una organización sin su autorización.</p>
+    <p>Clic 4: la memoria. Si tu agente la necesita, qué guardaría. Nunca datos personales: Anexo C.7 y Ley 1581 de 2012.</p>
+    <p>Clic 5: no se califica por separado. Se lleva al bloque 6.2.</p>
+    <p>Minuto acumulado: 50 de 60.</p>
+  </aside>
+</section>
+
+<!-- 25. Un inventario de ejemplo -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · La capa 5, parte 1</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana,controles"></div></div>
+  <h2>Un inventario, con el ejemplo de hoy</h2>
+  <table class="tabla-datos" style="font-size:19px">
+    <thead><tr><th>Paso</th><th>Qué entra</th><th>Tokens (o200k_base)</th><th>Decisión</th></tr></thead>
+    <tbody>
+      <tr class="fragment surgir"><td>1</td><td>Instrucciones, memoria y el pedido del ticket</td><td>139</td><td>Todo entra</td></tr>
+      <tr class="fragment surgir"><td>2</td><td>Más la primera búsqueda: 139 líneas de registro</td><td>5 610</td><td>Limitar a 20 líneas</td></tr>
+      <tr class="fragment surgir"><td>15</td><td>Más la búsqueda amplia: 3 000 líneas</td><td>117 417</td><td>Limitar y borrar los resultados viejos</td></tr>
+      <tr class="fragment surgir"><td>17</td><td>La nota de cierre: necesita el ticket, la versión y el error</td><td>117 518</td><td>Resumir leyendo toda la conversación</td></tr>
+    </tbody>
+  </table>
+  <p class="credito">Tokens reales del ejemplo, con tiktoken 0.14.0 y o200k_base. Las decisiones son ilustrativas.</p>
+  <aside class="notes">
+    <p>Qué decir: así se ve un inventario. Es la conversación de hoy, con sus tokens reales.</p>
+    <p>Clic 1 a 4: cuatro pasos de los 17, con lo que entra y cuánto pesa.</p>
+    <p>La columna de decisiones es un ejemplo. En tu proyecto, la razón sale de tus propias medidas.</p>
+    <p>Minuto acumulado: 52 de 60.</p>
+  </aside>
+</section>
+
+<!-- 26. Síntesis -->
+<section data-min="1.5" class="diapo-programa">
+  <span class="antetitulo">Cierre</span>
+  <h2>El bloque 6.1 en tres ideas</h2>
+  <div class="programa" data-programa="mapa-sintesis" style="max-width:860px"></div>
+  <div class="columnas-3 ideas-cierre">
+    <div class="tarjeta acento fragment surgir"><h3>Todo se lee</h3><p class="chico">En cada paso, el modelo lee la ventana completa, y cada token se paga.</p></div>
+    <div class="tarjeta acento-2 fragment surgir"><h3>Más no es mejor</h3><p class="chico">El dato útil se pierde en un contexto largo.</p></div>
+    <div class="tarjeta alerta fragment surgir"><h3>Comprimir se prueba</h3><p class="chico">Cada control ahorra tokens y puede quitar un dato clave.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: el bloque en tres ideas, sobre el mapa de la sesión.</p>
+    <p>Clic 1 a 3: todo se lee, más no es mejor y comprimir se prueba.</p>
+    <p>Minuto acumulado: 53.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 27. Anuncio del Laboratorio 6A -->
+<section data-min="1.5">
+  <span class="antetitulo">Después del club · 60 minutos en clase</span>
+  <h2>Laboratorio 6A: la ventana de contexto</h2>
+  <div class="anuncio-lab">
+    <ul>
+      <li><b>Practicas</b> ver qué contexto recibe el modelo en cada paso y controlarlo.</li>
+      <li><b>Configuras</b> el recorte de los mensajes, el resumen de la conversación y el límite de los resultados de las herramientas.</li>
+      <li><b>Mides</b> los tokens por paso, el costo y los aciertos, con compactación y sin ella.</li>
+    </ul>
+    <div class="tarjeta acento">
+      <p class="mediano">No escribes código a mano: lees, ejecutas y configuras.</p>
+      <p class="mediano" style="margin-top:10px">Sin clave de API, el notebook usa respuestas grabadas. Con la clave del curso, corre en vivo.</p>
+      <p class="chico texto-suave" style="margin-top:10px">El notebook trae sus pruebas de funcionamiento y de robustez.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: después del club, el laboratorio. Dura 60 minutos en clase.</p>
+    <p>Es la práctica de las partes 1 y 4: la ventana de un paso y sus controles.</p>
+    <p>No muestres resultados: el laboratorio se hace en clase.</p>
+    <p>Fuente: Anexo B, Laboratorio 6A.</p>
+    <p>Minuto acumulado: 55 de 60.</p>
+  </aside>
+</section>
+
+<!-- 28. Club de lectura -->
+<section>
+  <section data-min="5">
+    <span class="antetitulo">Club de lectura · 5 minutos</span>
+    <h2>Club de lectura: Rajasekaran et al. (2025)</h2>
+    <p class="chico texto-suave" style="margin:-6px 0 12px"><em>Effective context engineering for AI agents</em>. Anthropic, 29 de septiembre de 2025. <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">anthropic.com/research/effective-context-engineering-for-ai-agents</a></p>
+    <ol class="preguntas-club">
+      <li><b>Lo justo en cada paso.</b> Piensa en las fuentes de conocimiento de tu proyecto. ¿Qué datos necesita tu agente en cada paso, y cuáles podría traer solo cuando los pida?</li>
+      <li><b>Recordar entre conversaciones.</b> La lectura describe tres técnicas para las tareas largas. ¿Cuál le serviría a tu agente para recordar algo entre dos conversaciones, y qué guardaría?</li>
+    </ol>
+    <p class="mediano texto-acento" style="margin-top:14px">Después del club: Laboratorio 6A.</p>
+    <aside class="notes">
+      <p>Pregunta 1. Secciones «The anatomy of effective context» y «Context retrieval and agentic search», con la idea de traer los datos «just in time».</p>
+      <p>Hilos para profundizar: ¿qué identificadores livianos podría guardar tu agente en vez del documento completo? ¿Qué dato necesita en todos los pasos?</p>
+      <p>Pregunta 2. Sección sobre las tareas largas: compaction, structured note-taking y sub-agent architectures.</p>
+      <p>Hilos para profundizar: ¿qué perdería tu agente si resume en vez de tomar notas? ¿Qué nota sería segura de guardar, sin datos personales?</p>
+      <p>No respondas las preguntas: la respuesta es de los estudiantes. Las publicó el trabajo independiente del bloque 5.2.</p>
+      <p>La página firma «Anthropic's Applied AI team», y la dirección /engineering/ redirige a /research/.</p>
+      <p>Cierra con la transición: «Ahora controlas el contexto de un agente, en el Laboratorio 6A».</p>
+      <p>Minuto acumulado: 60 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0">
+    <span class="antetitulo">Para profundizar</span>
+    <h2>Referencias</h2>
+    <div class="referencias compactas">
+      <p>Rajasekaran, P., Dixon, E., Ryan, C. y Hadfield, J. (2025, 29 de septiembre). <em>Effective context engineering for AI agents</em>. Anthropic. <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">anthropic.com</a></p>
+      <p>Liu, N. F. et al. (2024). <em>Lost in the Middle: How Language Models Use Long Contexts</em>. TACL 12, pp. 157-173. <a href="https://aclanthology.org/2024.tacl-1.9/">aclanthology.org</a></p>
+      <p>Hong, K., Troynikov, A. y Huber, J. (2025, 14 de julio). <em>Context Rot: How Increasing Input Tokens Impacts LLM Performance</em>. Chroma. <a href="https://www.trychroma.com/research/context-rot">trychroma.com</a></p>
+      <p>Breunig, D. (2025, 22 de junio). <em>How Long Contexts Fail</em>. <a href="https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html">dbreunig.com</a></p>
+      <p>LangChain (2025, 2 de julio). <em>Context Engineering</em>. <a href="https://www.langchain.com/blog/context-engineering-for-agents">langchain.com</a></p>
+      <p>Google DeepMind (2025). <em>Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities</em>. <a href="https://arxiv.org/abs/2507.06261">arxiv.org</a></p>
+      <p>Laban, P., Hayashi, H., Zhou, Y. y Neville, J. (2025). <em>LLMs Get Lost In Multi-Turn Conversation</em>. Preprint. <a href="https://arxiv.org/abs/2505.06120">arxiv.org</a></p>
+      <p>Huyen, C. (2024). <em>AI Engineering</em>. O'Reilly. Capítulo 6.</p>
+      <p>LangChain, documentación. <a href="https://docs.langchain.com/oss/python/langchain/context-engineering">Context engineering</a> · <a href="https://docs.langchain.com/oss/python/langchain/middleware/built-in">Middleware integrado</a> · <a href="https://docs.langchain.com/oss/python/langchain/short-term-memory">Memoria de corto plazo</a></p>
+      <p>Anthropic, documentación. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Ventanas de contexto</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/compaction">Compactación</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">Precios</a></p>
+    </div>
+    <aside class="notes"><p>Referencias del bloque, sin tiempo de clase. Consulta: 2 de diciembre de 2026.</p></aside>
+  </section>
+</section>
+
+</div>
+</div>
+<script src="assets/vendor/reveal.js-6.0.2/reveal.js"></script>
+<script src="assets/vendor/reveal.js-6.0.2/plugin/notes.js"></script>
+<script src="assets/vendor/react-18.3.1/react.production.min.js"></script>
+<script src="assets/vendor/react-18.3.1/react-dom.production.min.js"></script>
+<script src="assets/vendor/gpt-tokenizer-4.1.2/o200k_base.js"></script>
+<script src="assets/js/programas.js"></script>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>

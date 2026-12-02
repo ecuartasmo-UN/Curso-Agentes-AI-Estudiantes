@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 6 · Bloque 2: conocimiento y memoria</title>
+<script src="assets/js/tema.js"></script>
+<link rel="stylesheet" href="assets/vendor/reveal.js-6.0.2/reset.css">
+<link rel="stylesheet" href="assets/vendor/reveal.js-6.0.2/reveal.css">
+<link rel="stylesheet" href="assets/css/tema-agentes.css">
+<link rel="stylesheet" href="assets/css/sesion6.css">
+</head>
+<body>
+<a class="boton-indice" href="index.html" data-con-tema data-enlace-indice aria-label="Volver al índice de la sesión">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>Índice</a>
+<div class="reveal" data-total-min="60">
+<div class="slides">
+
+<!-- 1. Portada -->
+<section data-min="0.5">
+  <div class="columnas c-60-40" style="height:100%; align-items:center">
+    <div class="portada">
+      <span class="antetitulo">Sesión 6 · Bloque 2</span>
+      <h1>Conocimiento y memoria</h1>
+      <p class="subtitulo">El agente no conoce los documentos del equipo ni recuerda nada entre conversaciones. Cómo buscar, citar la fuente y recordar.</p>
+      <div class="meta"><span class="etiqueta">60 minutos</span><span class="etiqueta violeta">Club de lectura al final</span><span class="etiqueta exito">Después: Laboratorio 6B</span></div>
+    </div>
+    <div class="cajones3d-envoltura" aria-label="Cuatro cajones que se abren: la documentación, los hechos, lo que pasó y las reglas">
+      <div class="cajones3d">
+        <div class="cajon3d" style="--i:0; --c: var(--t5)"><b>Documentos</b><span>la API de FotoNube</span></div>
+        <div class="cajon3d" style="--i:1; --c: var(--t1)"><b>Hechos</b><span>la versión del equipo</span></div>
+        <div class="cajon3d" style="--i:2; --c: var(--t2)"><b>Lo que pasó</b><span>un ticket resuelto</span></div>
+        <div class="cajon3d" style="--i:3; --c: var(--t3)"><b>Reglas</b><span>cómo se cierra una nota</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: en el bloque 6.1, el agente controlaba lo que entraba a su ventana. Hoy le damos dos cosas que no tiene: documentos propios y memoria.</p>
+    <p>Los cajones se abren: la documentación, los hechos, lo que pasó y las reglas. Son los tipos de conocimiento de hoy.</p>
+    <p>El ejemplo sigue en FotoNube, la app ficticia del curso: la documentación de su API y su equipo de soporte.</p>
+    <p>Minuto acumulado: 0.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 2. Del 6A a lo que el agente no sabe -->
+<section data-min="0.5" class="diapo-programa">
+  <span class="antetitulo">Apertura · Desde el Laboratorio 6A</span>
+  <h2>Lo que el agente no sabe ni recuerda</h2>
+  <div class="programa" data-programa="mapa-62"></div>
+  <aside class="notes">
+    <p>Qué decir: en el Laboratorio 6A controlaste lo que entra a la ventana: recortar, resumir y limitar. No uses cifras del laboratorio.</p>
+    <p>Clic 1: hoy se iluminan dos capas que faltaban: los documentos recuperados y la memoria. Y sus controles: recuperar y recordar.</p>
+    <p>Minuto acumulado: 1 de 60.</p>
+  </aside>
+</section>
+
+<!-- 3. Cuatro estrategias -->
+<section data-min="2.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Cuatro estrategias</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana,controles"></div></div>
+  <h2>Cuatro estrategias para el contexto</h2>
+  <figure class="figura figura-papel" style="max-width:1060px; margin:6px auto 0">
+    <img src="assets/img/langchain_cuatro_estrategias.jpg" alt="Figura de LangChain con cuatro columnas: escribir, seleccionar, comprimir y aislar el contexto, con sus técnicas" style="aspect-ratio: 1600 / 570">
+  </figure>
+  <div class="columnas-4" style="margin-top:14px">
+    <p class="mediano fragment surgir"><b class="texto-alerta">Escribir</b>: guardar fuera de la ventana.</p>
+    <p class="mediano fragment surgir"><b class="texto-acento">Seleccionar</b>: traer solo lo relevante.</p>
+    <p class="mediano fragment surgir"><b class="texto-exito">Comprimir</b>: lo del bloque 6.1.</p>
+    <p class="mediano fragment surgir"><b style="color:var(--aviso)">Aislar</b>: repartir el contexto.</p>
+  </div>
+  <p class="credito">Figura de LangChain (2025, 2 de julio), <em>Context Engineering</em>. <a href="https://www.langchain.com/blog/context-engineering-for-agents">langchain.com</a>. Derechos reservados de LangChain: uso educativo con crédito.</p>
+  <aside class="notes">
+    <p>Qué decir: LangChain agrupa las técnicas en cuatro estrategias. Es la lectura del club: solo tomamos sus nombres.</p>
+    <p>Clic 1, escribir: guardar fuera de la ventana, en notas o en la memoria.</p>
+    <p>Clic 2, seleccionar: traer al contexto solo lo relevante, como en RAG o desde la memoria.</p>
+    <p>Clic 3, comprimir: recortar y resumir. Lo practicaste en el bloque 6.1 y en el 6A.</p>
+    <p>Clic 4, aislar: repartir el contexto, por ejemplo entre subagentes.</p>
+    <p>La figura viene del post de Lance Martin (23 de junio de 2025), que LangChain adaptó.</p>
+    <p>Minuto acumulado: 3.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 4. Cuatro estrategias, animación -->
+<section data-min="4.5" class="diapo-programa">
+  <span class="antetitulo">Parte 1 · Cuatro estrategias · Animación</span>
+  <h2>Las cuatro, sobre el mapa</h2>
+  <div class="programa" data-programa="cuatro-estrategias"></div>
+  <aside class="notes">
+    <p>Qué decir: las mismas cuatro estrategias, sobre el mapa de la sesión.</p>
+    <p>Clic 1, escribir: el agente guarda un dato fuera de la ventana. Por ejemplo, la versión de la app que usa el equipo.</p>
+    <p>Clic 2, seleccionar: el agente trae solo lo que el paso necesita. Por ejemplo, tres fragmentos de la documentación.</p>
+    <p>Clic 3, comprimir: recortar, resumir y limitar, como en el 6A.</p>
+    <p>Clic 4, aislar: cada subagente trabaja con su propia ventana y devuelve un resumen corto. La sesión 7 los estudia.</p>
+    <p>Minuto acumulado: 8 de 60.</p>
+  </aside>
+</section>
+
+<!-- 5. La lectura del club -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Cuatro estrategias</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana,controles"></div></div>
+  <h2>La lectura de hoy</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <div style="display:grid; gap:12px">
+      <p class="mediano">LangChain (2025, 2 de julio). <em>Context Engineering</em>. Lo firma el equipo de LangChain.</p>
+      <p class="mediano">Adapta un post de Lance Martin, de junio de 2025. Tiene unas 2 600 palabras.</p>
+      <p class="mediano texto-acento">La discutimos en el club, al final de la hora.</p>
+    </div>
+    <div style="background:#fff; border-radius:16px; padding:26px 22px; display:grid; gap:22px; justify-items:center; border:1px solid var(--borde)">
+      <img src="assets/img/logo_langchain.svg" alt="Logotipo de LangChain" style="height:48px; width:auto">
+      <img src="assets/img/logo_langgraph.svg" alt="Logotipo de LangGraph" style="height:48px; width:auto">
+    </div>
+  </div>
+  <p class="credito">Logotipos: marcas de LangChain, usadas según su guía de marca. <a href="https://www.langchain.com/blog/context-engineering-for-agents">langchain.com/blog/context-engineering-for-agents</a></p>
+  <aside class="notes">
+    <p>Qué decir: la lectura del club del bloque 6.2. La asignó el trabajo independiente del bloque 6.1.</p>
+    <p>El título publicado es «Context Engineering». La dirección dice context-engineering-for-agents.</p>
+    <p>No la apliquemos todavía: es la discusión del club. La última sección promociona LangSmith y LangGraph.</p>
+    <p>Minuto acumulado: 9 de 60.</p>
+  </aside>
+</section>
+
+<!-- 6. RAG -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · RAG: recuperar antes de generar</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="documentos"></div></div>
+  <h2>RAG: recuperar antes de generar</h2>
+  <p class="mediano">RAG (generación aumentada por recuperación): antes de responder, el sistema busca en documentos. Le pasa al modelo lo que encuentra.</p>
+  <figure class="figura figura-papel" style="max-width:1000px; margin:14px auto 0">
+    <img src="assets/img/rag_figura1.svg" alt="Figura 1 de Lewis et al.: un codificador de la pregunta, un recuperador que busca en un índice de documentos y un generador que produce la respuesta" style="aspect-ratio: 693 / 199">
+  </figure>
+  <p class="mediano texto-suave fragment surgir" style="margin-top:14px">El índice de documentos es una memoria que se puede cambiar sin reentrenar el modelo.</p>
+  <p class="credito">Figura 1 de Lewis et al. (2020), <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em>. NeurIPS 33. <a href="https://arxiv.org/abs/2005.11401">arxiv.org/abs/2005.11401</a>. Derechos reservados de los autores.</p>
+  <aside class="notes">
+    <p>Qué decir: el clásico. Lewis et al. (2020) llamaron RAG a combinar un modelo con una memoria externa de documentos.</p>
+    <p>La figura: la pregunta pasa por un codificador, y el recuperador busca los documentos más parecidos. Después, el generador escribe la respuesta.</p>
+    <p>Su índice era Wikipedia de diciembre de 2018, partida en 21 millones de fragmentos de 100 palabras.</p>
+    <p>Clic 1: lo llaman «non-parametric memory». Cambiaron el índice de 2016 por el de 2018 y el modelo acertó los datos del año nuevo.</p>
+    <p>Fuente: arXiv 2005.11401 y NeurIPS 33, pp. 9459-9474. La licencia de arXiv no es abierta: la usamos con crédito, como material de clase.</p>
+    <p>Minuto acumulado: 11 de 60.</p>
+  </aside>
+</section>
+
+<!-- 7. Una pregunta, sus fragmentos y su cita -->
+<section data-min="5" class="diapo-programa">
+  <span class="antetitulo">Parte 2 · RAG · Programa</span>
+  <h2>Una pregunta, sus fragmentos y su cita</h2>
+  <div class="programa" data-programa="rag-cita"></div>
+  <aside class="notes">
+    <p>Qué decir: el agente de soporte de FotoNube, con la documentación de su API. Es real: Claude Haiku 5.5, 2 de diciembre de 2026.</p>
+    <p>Clic 1: el agente decide buscar. Escribe su propia consulta: no copia la pregunta.</p>
+    <p>Clic 2: llegan los tres fragmentos más parecidos. La búsqueda es BM25, por palabras: corre en este computador, sin clave y sin embeddings.</p>
+    <p>Clic 3: la respuesta trae el dato, 60 fotos por minuto, y cita limites.md. El documento citado sí lo contiene.</p>
+    <p>Clic 4: otra pregunta. Ningún documento habla de editar videos. El agente dice que no lo sabe y no inventa.</p>
+    <p>Los fragmentos y sus puntajes salen de ejemplos/conocimiento_s6.py, con la misma consulta que escribió el agente.</p>
+    <p>Minuto acumulado: 16 de 60.</p>
+  </aside>
+</section>
+
+<!-- 8. RAG como herramienta -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · RAG: recuperar antes de generar</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="documentos"></div></div>
+  <h2>RAG como una herramienta más</h2>
+  <pre class="codigo-figura">@<span class="f">tool</span>
+<span class="k">def</span> <span class="f">buscar_documentos</span>(consulta: <span class="k">str</span>) -> <span class="k">str</span>:
+    <span class="s">"""Busca en la documentación de la API de FotoNube. Devuelve los fragmentos
+    más parecidos a la consulta, cada uno con el nombre de su documento."""</span>
+    <span class="k">return</span> formato(indice.buscar(consulta, k=<span class="n">3</span>))</pre>
+  <p class="mediano fragment surgir" style="margin-top:16px">El agente decide cuándo buscar y con qué consulta, como con las herramientas de la sesión 5.</p>
+  <aside class="notes">
+    <p>Qué decir: en un agente, RAG es una herramienta. Solo leamos el código: el laboratorio lo trae.</p>
+    <p>La descripción dice qué hace y qué devuelve, como en el bloque 5.1. El índice ya está construido.</p>
+    <p>Clic 1: el modelo decide si busca, cuántas veces y con qué palabras. En el ejemplo, buscó una vez por pregunta.</p>
+    <p>El código corre con las versiones del curso: ejemplos/figuras_s6.py.</p>
+    <p>Minuto acumulado: 17.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 9. El índice viene construido -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · RAG: recuperar antes de generar</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="documentos"></div></div>
+  <h2>El índice viene construido</h2>
+  <div class="columnas-3">
+    <div class="tarjeta"><h3>9 documentos</h3><p class="chico">La documentación ficticia de la API de FotoNube.</p></div>
+    <div class="tarjeta"><h3>28 fragmentos</h3><p class="chico">Un fragmento por párrafo, con su documento.</p></div>
+    <div class="tarjeta acento"><h3>BM25</h3><p class="chico">Una búsqueda por palabras, sin embeddings ni clave.</p></div>
+  </div>
+  <p class="mediano texto-suave fragment surgir" style="margin-top:20px">Cómo partir e indexar documentos, con chunking y embeddings, es de otra asignatura (Anexo F).</p>
+  <aside class="notes">
+    <p>Qué decir: los documentos se parten en fragmentos y se indexan antes. Aquí el índice ya viene hecho.</p>
+    <p>En el ejemplo, cada párrafo es un fragmento. BM25 puntúa cada fragmento por las palabras que comparte con la consulta (Robertson y Zaragoza, 2009).</p>
+    <p>Clic 1: el chunking (partir los documentos) y los embeddings (vectores que representan el significado) son de otra asignatura. Es Procesamiento de Lenguaje Natural (Anexo F).</p>
+    <p>Anthropic no ofrece un modelo de embeddings: su documentación nombra a Voyage AI como un proveedor. El curso no tiene clave de Google.</p>
+    <p>Minuto acumulado: 18.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 10. Cuántos fragmentos -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · RAG: recuperar antes de generar</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="documentos"></div></div>
+  <h2>¿Cuántos fragmentos?</h2>
+  <table class="tabla-datos" style="font-size:20px; max-width:860px">
+    <thead><tr><th>k: fragmentos por búsqueda</th><th>Tokens que entran (o200k_base)</th><th>Para la pregunta del token de acceso</th></tr></thead>
+    <tbody>
+      <tr class="fragment surgir"><td>1</td><td>29</td><td>Solo autenticacion.md: no ve el choque</td></tr>
+      <tr class="fragment surgir"><td>3</td><td>88</td><td>autenticacion.md y guia_rapida.md: ve el choque</td></tr>
+      <tr class="fragment surgir"><td>5</td><td>155</td><td>Más fragmentos, y otros que sobran</td></tr>
+    </tbody>
+  </table>
+  <p class="mediano fragment surgir" style="margin-top:16px">Más fragmentos traen más tokens y más distracción, como en el bloque 6.1. El 6B configura k.</p>
+  <aside class="notes">
+    <p>Qué decir: k es cuántos fragmentos trae cada búsqueda. Es un control de selección.</p>
+    <p>Clic 1: con k = 1, la pregunta del token solo trae autenticacion.md. El agente no ve que otro documento dice otra cosa.</p>
+    <p>Clic 2: con k = 3, trae también guia_rapida.md. Ahora puede señalar el choque.</p>
+    <p>Clic 3: con k = 5, entran fragmentos que no hacen falta.</p>
+    <p>Clic 4: es la regla del bloque 6.1 otra vez: lo que el paso necesita, no todo lo que tienes.</p>
+    <p>Tokens reales con o200k_base, de ejemplos/conocimiento_s6.py. Son documentos cortos: en un proyecto real, cada fragmento pesa más.</p>
+    <p>Minuto acumulado: 20 de 60.</p>
+  </aside>
+</section>
+
+<!-- 11. La cita y el choque -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · RAG: recuperar antes de generar</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="documentos"></div></div>
+  <h2>La cita y el choque</h2>
+  <div class="columnas" style="align-items:start">
+    <div class="tarjeta exito">
+      <h3>La cita</h3>
+      <p class="chico">La respuesta cita un documento que sí contiene el dato (Anexo J.3).</p>
+      <p class="chico texto-suave" style="margin-top:8px">«Una foto puede pesar como máximo 25 MB [subir_fotos.md].»</p>
+    </div>
+    <div class="tarjeta alerta fragment surgir">
+      <h3>El choque</h3>
+      <p class="chico">Si dos documentos se contradicen, la respuesta lo señala (Anexo J.5).</p>
+      <p class="chico texto-suave" style="margin-top:8px">«[autenticacion.md] indica que un token de acceso dura 60 minutos, mientras que [guia_rapida.md] dice que dura 24 horas.»</p>
+    </div>
+  </div>
+  <p class="marca-real en-diapositiva" style="margin:16px 0 0">Real · Claude Haiku 5.5 · 2026-12-02</p>
+  <aside class="notes">
+    <p>Qué decir: dos criterios que se comprueban sin otro modelo.</p>
+    <p>La cita: el documento citado debe contener el dato. Es una comprobación determinista del Anexo J.3.</p>
+    <p>Clic 1: el choque. La guía rápida es de la versión 3 de la API y dice 24 horas. La documentación vigente dice 60 minutos.</p>
+    <p>El agente lo señaló y no eligió uno sin avisar. Las instrucciones le pedían decirlo.</p>
+    <p>Las dos respuestas son reales. Ver ejemplos/datos/conocimiento_reales_s6.json.</p>
+    <p>Minuto acumulado: 22 de 60.</p>
+  </aside>
+</section>
+
+<!-- 12. Lo que midieron Li et al. -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · ¿RAG o contexto largo?</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana,documentos"></div></div>
+  <h2>¿RAG o contexto largo?</h2>
+  <p class="mediano">Li et al. (2024) compararon pasar el documento completo frente a pasar 5 fragmentos.</p>
+  <table class="tabla-datos" style="font-size:19px; margin-top:12px">
+    <thead><tr><th>Modelo (2024)</th><th>Contexto largo</th><th>RAG</th><th>Autoruta (Self-Route)</th><th>Tokens de la autoruta</th></tr></thead>
+    <tbody>
+      <tr><td>Gemini-1.5-Pro</td><td><b>49.70</b></td><td>37.33</td><td>46.41</td><td>38 %</td></tr>
+      <tr><td>GPT-4O</td><td>48.67</td><td>32.60</td><td><b>48.89</b></td><td>61 %</td></tr>
+      <tr><td>GPT-3.5-Turbo</td><td>32.07</td><td>30.33</td><td><b>35.32</b></td><td>39 %</td></tr>
+    </tbody>
+  </table>
+  <p class="mediano fragment surgir" style="margin-top:14px">El contexto largo rindió más en promedio. RAG usó solo el 17 % de sus tokens.</p>
+  <p class="credito">Li et al. (2024), <em>Retrieval Augmented Generation or Long-Context LLMs?</em> EMNLP 2024, Industry Track, pp. 881-893, tabla 1 y figura 1. <a href="https://aclanthology.org/2024.emnlp-industry.66/">aclanthology.org</a>. CC BY 4.0.</p>
+  <aside class="notes">
+    <p>Qué decir: un estudio que compara las dos opciones en nueve conjuntos de preguntas sobre documentos largos.</p>
+    <p>La tabla da el promedio de los nueve conjuntos. El contexto largo gana en promedio cuando el modelo tiene ventana suficiente.</p>
+    <p>Clic 1: pero RAG usó el 17 % de los tokens del contexto largo. Su cita: «RAG's significantly lower cost remains a distinct advantage».</p>
+    <p>La autoruta combina las dos: primero RAG; si el modelo dice que no puede responder, pasa al documento completo. Rinde casi como el contexto largo con mucho menos tokens.</p>
+    <p>Ojo: el texto del artículo usa promedios de 7 conjuntos y la tabla de 9. Aquí usamos la tabla.</p>
+    <p>Minuto acumulado: 24 de 60.</p>
+  </aside>
+</section>
+
+<!-- 13. La cuenta del costo -->
+<section data-min="2" class="diapo-programa">
+  <span class="antetitulo">Parte 3 · ¿RAG o contexto largo? · Programa</span>
+  <h2>La cuenta del costo</h2>
+  <div class="programa" data-programa="rag-vs-largo"></div>
+  <aside class="notes">
+    <p>Qué decir: la misma pregunta, con la documentación completa en cada llamada o con tres fragmentos.</p>
+    <p>Clic 1: con los 9 documentos del ejemplo, 759 tokens frente a 173. Son documentos muy cortos.</p>
+    <p>Clic 2: con 300 documentos del mismo tamaño, el contexto largo pasa de 22 000 tokens por llamada. RAG sigue en 173.</p>
+    <p>Clic 3: con 3 000, cada llamada pasa de 100 000 tokens y paga la tarifa larga.</p>
+    <p>Las filas de 300 y 3 000 están calculadas con el tamaño promedio de estos documentos. Precios del Anexo G.1, con 80 tokens de salida.</p>
+    <p>Minuto acumulado: 26 de 60.</p>
+  </aside>
+</section>
+
+<!-- 14. Advertencia de método -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · ¿RAG o contexto largo?</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana,documentos"></div></div>
+  <h2>Antes de generalizar</h2>
+  <div class="nota-metodo recuadro grande-metodo" style="max-width:980px">
+    <ul class="mediano">
+      <li>Son los modelos y las tareas de 2024: preguntas sobre libros y artículos largos.</li>
+      <li class="fragment surgir">Otros estudios no coinciden: con modelos más débiles, RAG igualó al contexto largo.</li>
+      <li class="fragment surgir">La respuesta depende del modelo, de la tarea y del costo. Se mide con los propios casos.</li>
+    </ul>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la advertencia de método, aparte de los resultados.</p>
+    <p>Clic 1: Xu et al. (2024) vieron que un modelo de 4 000 tokens con RAG rendía como uno de 16 000. Li et al. lo atribuyen a modelos más fuertes y contextos más largos.</p>
+    <p>Clic 2: LaRA (ICML 2025) probó 11 modelos y concluye que la elección depende de varios factores. Por eso la capa 5 mide con los casos del proyecto.</p>
+    <p>Minuto acumulado: 27 de 60.</p>
+  </aside>
+</section>
+
+<!-- 15. Corto y largo plazo -->
+<section>
+  <section data-min="2">
+    <div class="barra-parte"><span class="antetitulo">Parte 4 · La memoria del agente</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="memoria"></div></div>
+    <h2>Memoria de corto y de largo plazo</h2>
+    <div class="columnas" style="align-items:start">
+      <div class="tarjeta acento">
+        <h3>Corto plazo: una conversación</h3>
+        <p class="chico">El checkpointer guarda el estado de cada hilo, con su <code>thread_id</code>.</p>
+        <p class="chico texto-suave" style="margin-top:8px">Es el <code>InMemorySaver</code> del bloque 4.1.</p>
+      </div>
+      <div class="tarjeta fragment surgir" style="border-color:var(--t3)">
+        <h3 style="color:var(--t3)">Largo plazo: entre conversaciones</h3>
+        <p class="chico">Un store guarda datos ordenados por espacios: por ejemplo, uno por equipo.</p>
+        <p class="chico texto-suave" style="margin-top:8px"><code>InMemoryStore</code>, con un espacio como <code>("fotonube", "equipo_soporte")</code>.</p>
+      </div>
+    </div>
+    <p class="mediano texto-suave fragment surgir" style="margin-top:18px">Un hilo nuevo empieza vacío. Lo que está en el store, no.</p>
+    <aside class="notes">
+      <p>Qué decir: dos memorias distintas.</p>
+      <p>La de corto plazo es la conversación de un hilo. El checkpointer guarda una foto del estado en cada paso, con su thread_id. La viste en el bloque 4.1.</p>
+      <p>Clic 1: la de largo plazo vive en un store, separada por espacios. Una herramienta la lee y la escribe con ToolRuntime.</p>
+      <p>Clic 2: la documentación lo dice así: «Use a new thread_id to start with empty state». El store se comparte entre hilos.</p>
+      <p>InMemorySaver e InMemoryStore guardan en la memoria del computador: se pierden al cerrar el programa. Sirven para aprender y probar.</p>
+      <p>Fuente: documentación de LangChain, memoria de corto y de largo plazo.</p>
+      <p>Minuto acumulado: 29 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0">
+    <span class="antetitulo">Para consultar · La documentación</span>
+    <h2>La memoria, en la documentación de LangChain</h2>
+    <figure class="figura captura" style="max-width:900px; margin:0 auto">
+      <img src="assets/img/captura_langchain_memoria.jpg" alt="Captura de la página Memory overview de la documentación de LangChain, con la memoria de corto y de largo plazo">
+    </figure>
+    <p class="credito">Captura de <a href="https://docs.langchain.com/oss/python/concepts/memory">docs.langchain.com</a>, 2 de diciembre de 2026. Repositorio langchain-ai/docs, licencia MIT.</p>
+    <aside class="notes"><p>Diapositiva de consulta, sin tiempo de clase. El índice de la derecha trae los tres tipos de memoria y cuándo se escribe.</p></aside>
+  </section>
+</section>
+
+<!-- 16. Tres tipos de memoria -->
+<section data-min="2.5" class="diapo-programa">
+  <span class="antetitulo">Parte 4 · La memoria del agente · Animación</span>
+  <h2>Tres tipos de memoria</h2>
+  <div class="programa" data-programa="tipos-memoria"></div>
+  <aside class="notes">
+    <p>Qué decir: tres tipos de memoria, cada uno con un ejemplo de la mesa de soporte.</p>
+    <p>Clic 1, semántica: guarda hechos. Por ejemplo, la versión de la app que usa el equipo.</p>
+    <p>Clic 2, episódica: guarda lo que pasó, como un caso resuelto. Por ejemplo, cómo se cerró el ticket T-4127.</p>
+    <p>Clic 3, procedimental: guarda reglas o instrucciones. Por ejemplo, cómo se escribe una nota de cierre.</p>
+    <p>El origen está en la psicología. Tulving (1972) separó la memoria episódica de la semántica, y Cohen y Squire (1980), la procedimental.</p>
+    <p>CoALA (Sumers et al., 2024) los llevó a los agentes de lenguaje. La documentación de LangChain toma esa tabla.</p>
+    <p>Minuto acumulado: 31.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 17. Cuándo se escribe -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · La memoria del agente</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="memoria"></div></div>
+  <h2>¿Cuándo se escribe la memoria?</h2>
+  <div class="columnas" style="align-items:start">
+    <div class="tarjeta acento"><h3>Durante la conversación</h3><p class="chico">El agente decide guardar un dato con una herramienta, antes de responder. El dato queda disponible de inmediato.</p></div>
+    <div class="tarjeta acento-2"><h3>Después, en segundo plano</h3><p class="chico">Otro proceso revisa la conversación y actualiza la memoria. No demora la respuesta.</p></div>
+  </div>
+  <p class="credito">Chase (2024, 19 de octubre), <em>Memory for agents</em>, <a href="https://www.langchain.com/blog/memory-for-agents">langchain.com</a>. Documentación de LangChain, <a href="https://docs.langchain.com/oss/python/concepts/memory">Memory overview</a>.</p>
+  <aside class="notes">
+    <p>Qué decir: la documentación de LangChain distingue dos momentos: «in the hot path» y «in the background».</p>
+    <p>Durante la conversación: el dato está disponible enseguida, pero la respuesta tarda más. Harrison Chase dice que es lo que hace ChatGPT.</p>
+    <p>En segundo plano: no demora la respuesta, pero otros hilos no ven el dato hasta que se actualiza.</p>
+    <p>El ejemplo que sigue escribe durante la conversación.</p>
+    <p>Minuto acumulado: 32.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 18. La memoria entre conversaciones -->
+<section data-min="4" class="diapo-programa">
+  <span class="antetitulo">Parte 4 · La memoria del agente · Programa</span>
+  <h2>La memoria entre conversaciones</h2>
+  <div class="programa" data-programa="memoria-conversaciones"></div>
+  <aside class="notes">
+    <p>Qué decir: el mismo agente, en dos conversaciones. Es real: Claude Haiku 5.5, 2 de diciembre de 2026.</p>
+    <p>Clic 1: en la conversación 1, el equipo cuenta que trabaja con la versión 4.2 de la app.</p>
+    <p>Clic 2: el agente llama guardar_en_memoria. El dato queda en el store, en el espacio fotonube / equipo_soporte.</p>
+    <p>Clic 3: empieza la conversación 2, con otro thread_id. Su historia empieza vacía.</p>
+    <p>Clic 4: el agente lee la memoria, busca en versiones.md y responde con la versión 4.2. También avisa que existe la 4.2.1.</p>
+    <p>El código está en ejemplos/conocimiento_s6.py: dos herramientas con ToolRuntime, un InMemorySaver y un InMemoryStore.</p>
+    <p>Minuto acumulado: 36.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 19. Los riesgos -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · La memoria del agente</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="memoria"></div></div>
+  <h2>Los riesgos de la memoria</h2>
+  <div class="columnas-3">
+    <div class="tarjeta alerta fragment surgir"><h3>Datos personales</h3><p class="chico">La memoria no guarda datos personales: Anexo C.7 y Ley 1581 de 2012.</p></div>
+    <div class="tarjeta fragment surgir"><h3>Un dato fuera de lugar</h3><p class="chico">En el bloque 6.1, el agente tomó la versión del equipo como la del ticket.</p></div>
+    <div class="tarjeta fragment surgir"><h3>Memoria envenenada</h3><p class="chico">Alguien podría plantar un dato falso. Es tema de la sesión 7.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la memoria también trae riesgos.</p>
+    <p>Clic 1: nunca guardes datos personales. Guarda datos del trabajo, como la versión que usa un equipo.</p>
+    <p>Clic 2: un dato de memoria puede desviar una respuesta. Pasó de verdad. Al recortar la conversación, el agente usó la versión 4.2 del equipo en vez de la 4.2.1 del ticket.</p>
+    <p>Clic 3: si alguien logra que el agente guarde un dato falso, ese dato vuelve en cada conversación. Lo trata la sesión 7.</p>
+    <p>Minuto acumulado: 38 de 60.</p>
+  </aside>
+</section>
+
+<!-- 20. Notas externas -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · Aislar el contexto</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana,controles"></div></div>
+  <h2>Notas fuera de la ventana</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <div style="display:grid; gap:12px">
+      <p class="mediano">El agente escribe notas en un archivo, fuera de la ventana. Las relee cuando las necesita.</p>
+      <p class="mediano fragment surgir">Rajasekaran et al. (2025) lo llaman toma de notas estructurada (structured note-taking).</p>
+      <p class="mediano fragment surgir">Su ejemplo: Claude jugando Pokémon guarda sus metas y su progreso en notas.</p>
+    </div>
+    <pre class="codigo-figura" style="font-size:16px"><span class="c"># NOTAS.md del agente de soporte</span>
+- Ticket T-4127: error E-2041
+- Probado: borrar la caché
+- Falta: dividir el álbum A-7781</pre>
+  </div>
+  <p class="credito">Rajasekaran et al. (2025), <em>Effective context engineering for AI agents</em>, <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">anthropic.com</a>. La nota de ejemplo es ilustrativa.</p>
+  <aside class="notes">
+    <p>Qué decir: una forma de aislar el contexto. Lo que no cabe en la ventana se escribe afuera.</p>
+    <p>Clic 1: es una de las tres técnicas de la lectura del bloque 6.1 para tareas largas.</p>
+    <p>Clic 2: su cita: «the agent regularly writes notes persisted to memory outside of the context window».</p>
+    <p>La nota de la derecha es un ejemplo ilustrativo con el ticket de FotoNube.</p>
+    <p>Minuto acumulado: 40 de 60.</p>
+  </aside>
+</section>
+
+<!-- 21. Subagentes -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · Aislar el contexto</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="ventana,controles"></div></div>
+  <h2>Subagentes: cada uno con su ventana</h2>
+  <svg class="diagrama" viewBox="0 0 1100 280" role="img" aria-label="Un agente principal reparte dos tareas a dos subagentes; cada uno trabaja con su propia ventana y devuelve un resumen corto">
+    <defs><marker id="pt-sub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" class="relleno-tenue"/></marker></defs>
+    <g class="nodo acento"><rect x="40" y="100" width="260" height="80" rx="16"/><text x="170" y="128" text-anchor="middle" dominant-baseline="central" font-size="24" class="t-titulo">Agente principal</text><text x="170" y="158" text-anchor="middle" dominant-baseline="central" font-size="15" class="t-suave">recibe solo los resúmenes</text></g>
+    <g class="nodo"><rect x="560" y="20" width="300" height="80" rx="16"/><text x="710" y="48" text-anchor="middle" dominant-baseline="central" font-size="22" class="t-titulo">Subagente 1</text><text x="710" y="78" text-anchor="middle" dominant-baseline="central" font-size="15" class="t-suave">revisa 3 000 líneas del registro</text></g>
+    <g class="nodo"><rect x="560" y="180" width="300" height="80" rx="16"/><text x="710" y="208" text-anchor="middle" dominant-baseline="central" font-size="22" class="t-titulo">Subagente 2</text><text x="710" y="238" text-anchor="middle" dominant-baseline="central" font-size="15" class="t-suave">busca en la documentación</text></g>
+    <path d="M300 120 C 420 110, 450 60, 560 60" class="arista" marker-end="url(#pt-sub)"/>
+    <path d="M300 160 C 420 170, 450 220, 560 220" class="arista" marker-end="url(#pt-sub)"/>
+    <path d="M860 70 C 1010 70, 1010 140, 302 140" class="arista acento punteada" marker-end="url(#pt-sub)"/>
+    <path d="M860 210 C 1010 210, 1010 150, 302 150" class="arista acento punteada" marker-end="url(#pt-sub)"/>
+    <g class="chip chip-acento"><rect x="935" y="128" width="150" height="34" rx="17"/><text x="1010" y="145" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700">un resumen corto</text></g>
+  </svg>
+  <p class="mediano texto-suave" style="margin-top:8px">Cada subagente devuelve un resumen de unos 1 000 a 2 000 tokens. La sesión 7 estudia la orquestación.</p>
+  <aside class="notes">
+    <p>Qué decir: otra forma de aislar. Cada subagente trabaja con su propia ventana, limpia, y devuelve un resumen.</p>
+    <p>El agente principal no ve las 3 000 líneas del registro: solo el resumen del subagente.</p>
+    <p>La lectura del bloque 6.1 dice: «returns only a condensed, distilled summary of its work (often 1,000-2,000 tokens)».</p>
+    <p>Cómo se reparten las tareas entre agentes es la orquestación, de la sesión 7.</p>
+    <p>Minuto acumulado: 42 de 60.</p>
+  </aside>
+</section>
+
+<!-- 22. Las seis capas -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 6 · La capa 5, parte 2</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="documentos,memoria"></div></div>
+  <div class="columnas" style="align-items:center">
+    <div class="escena3d capas6-envoltura" aria-label="Seis capas del proyecto apiladas; la capa 5, el contexto, está iluminada">
+      <div class="capas6">
+        <div class="capa" style="--i:0; --c: var(--t1)"><div class="rotulo">1. El modelo</div></div>
+        <div class="capa" style="--i:1; --c: var(--t2)"><div class="rotulo">2. Las instrucciones</div></div>
+        <div class="capa" style="--i:2; --c: var(--t3)"><div class="rotulo">3. El ciclo del agente</div></div>
+        <div class="capa" style="--i:3; --c: var(--t4)"><div class="rotulo">4. Las herramientas</div></div>
+        <div class="capa encendida" style="--i:4; --c: var(--t5)"><div class="rotulo">5. El contexto</div></div>
+        <div class="capa" style="--i:5; --c: var(--t6)"><div class="rotulo">6. La orquestación</div></div>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:1.25em">La capa 5, parte 2</h2>
+      <ul class="mediano">
+        <li>En la parte 1 hiciste el inventario del contexto.</li>
+        <li class="fragment surgir">Hoy: las fuentes, la memoria, las pruebas y la entrega.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la capa 5 completa. Partes del inventario del bloque 6.1.</p>
+    <p>Clic 1: hoy agregas las fuentes de conocimiento, la memoria y sus pruebas.</p>
+    <p>Minuto acumulado: 43 de 60.</p>
+  </aside>
+</section>
+
+<!-- 23. Las fuentes y la memoria -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 6 · La capa 5, parte 2</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="documentos,memoria"></div></div>
+  <h2>Las fuentes y la memoria de tu agente</h2>
+  <ul class="mediano">
+    <li class="fragment surgir"><b>Las fuentes:</b> conecta el agente con sus documentos, con la búsqueda que publiquen los laboratorios.</li>
+    <li class="fragment surgir"><b>La cita:</b> cada respuesta con datos de un documento lo nombra.</li>
+    <li class="fragment surgir"><b>La memoria:</b> agrégala solo si el agente la necesita, con su espacio y sin datos personales.</li>
+  </ul>
+  <aside class="notes">
+    <p>Qué decir: la consigna de la parte 2, en tres piezas. Es una consigna, no una clase de evaluación: la evaluación vive en los laboratorios.</p>
+    <p>Clic 1: la búsqueda sale con los laboratorios 6A y 6B. Tus documentos son sintéticos o anonimizados.</p>
+    <p>Clic 2: la respuesta cita su documento, como en el ejemplo de hoy.</p>
+    <p>Clic 3: la memoria de largo plazo es opcional. Si la agregas, define su espacio y qué guarda.</p>
+    <p>Minuto acumulado: 45 de 60.</p>
+  </aside>
+</section>
+
+<!-- 24. Las pruebas de la capa 5 -->
+<section data-min="3" class="diapo-programa">
+  <span class="antetitulo">Parte 6 · La capa 5, parte 2 · Animación</span>
+  <h2>Las pruebas de la capa 5</h2>
+  <div class="programa" data-programa="pruebas-capa5"></div>
+  <aside class="notes">
+    <p>Qué decir: cuatro pruebas mínimas para la capa 5 (Anexo C.3).</p>
+    <p>Clic 1: la recuperación y la cita. Clic 2: la abstención cuando el dato no está.</p>
+    <p>Clic 3: el recuerdo entre conversaciones, si tu agente usa memoria. Clic 4: dos fuentes que se contradicen.</p>
+    <p>Clic 5: cada prueba va a la tabla de resultados, con las columnas del Anexo J.7. Los resultados de la cuadrícula son ilustrativos.</p>
+    <p>Minuto acumulado: 48 de 60.</p>
+  </aside>
+</section>
+
+<!-- 25. Cómo trabajar -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 6 · La capa 5, parte 2</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="documentos,memoria"></div></div>
+  <h2>Cómo trabajar</h2>
+  <div class="columnas" style="align-items:start">
+    <ul class="mediano">
+      <li class="fragment surgir">La clave del curso vive en un archivo <code>.env</code>. Nunca va en el código ni se publica (Anexo A.7).</li>
+      <li class="fragment surgir">Mientras desarrollan, graben las respuestas y trabajen con ellas (Anexo C.1).</li>
+    </ul>
+    <ul class="mediano">
+      <li class="fragment surgir">Documentos sintéticos o anonimizados, y una memoria sin datos personales (Anexo C.7).</li>
+      <li class="fragment surgir">El código puede partir de los laboratorios 6A y 6B, con vibe coding y con pruebas.</li>
+    </ul>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: las mismas reglas de las capas anteriores.</p>
+    <p>Clic 1: la clave nunca va en el código, ni en el chat de un asistente, ni en un repositorio.</p>
+    <p>Clic 2: grabar las respuestas ahorra crédito mientras prueban.</p>
+    <p>Clic 3: ningún documento ni recuerdo con datos personales.</p>
+    <p>Clic 4: el vibe coding (generar código describiéndolo a un asistente) está permitido, siempre con pruebas.</p>
+    <p>Minuto acumulado: 50 de 60.</p>
+  </aside>
+</section>
+
+<!-- 26. Qué entregas -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 6 · La capa 5, parte 2</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="documentos,memoria"></div></div>
+  <h2>Qué entregas</h2>
+  <div class="columnas" style="align-items:start">
+    <div>
+      <p class="mediano">La sección 5 de la ficha del agente y el código de la capa, con sus resultados.</p>
+      <p class="mediano" style="margin-top:12px">Se entrega al inicio del bloque 7.1. Vale el <b class="texto-acento">5 %</b> de la calificación.</p>
+    </div>
+    <div class="criterios-capa">
+      <div class="criterio fragment surgir" style="--w:40%"><span>Funciona según su criterio de éxito</span><b>40 %</b></div>
+      <div class="criterio fragment surgir" style="--w:40%"><span>Las pruebas están completas y corridas</span><b>40 %</b></div>
+      <div class="criterio fragment surgir" style="--w:20%"><span>La ficha está al día</span><b>20 %</b></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la entrega de la capa 5.</p>
+    <p>Clic 1 a 3: los criterios del Anexo D. Funciona, las pruebas están corridas y la ficha está al día.</p>
+    <p>Minuto acumulado: 52 de 60.</p>
+  </aside>
+</section>
+
+<!-- 27. Síntesis -->
+<section data-min="1.5" class="diapo-programa">
+  <span class="antetitulo">Cierre</span>
+  <h2>La sesión 6 en tres ideas</h2>
+  <div class="programa" data-programa="mapa-sintesis" style="max-width:860px"></div>
+  <div class="columnas-3 ideas-cierre">
+    <div class="tarjeta acento fragment surgir"><h3>Seleccionar</h3><p class="chico">Trae lo que el paso necesita, con su fuente.</p></div>
+    <div class="tarjeta acento-2 fragment surgir"><h3>Citar o abstenerse</h3><p class="chico">Si el dato no está, el agente lo dice.</p></div>
+    <div class="tarjeta alerta fragment surgir"><h3>Recordar con cuidado</h3><p class="chico">Solo datos del trabajo, nunca personales.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la sesión completa, sobre el mapa.</p>
+    <p>Clic 1 a 3: seleccionar, citar o abstenerse, y recordar con cuidado.</p>
+    <p>Minuto acumulado: 53.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 28. La lectura del bloque 7.1 -->
+<section data-min="0.5">
+  <span class="antetitulo">Cierre · La lectura del bloque 7.1</span>
+  <h2>Para el bloque 7.1</h2>
+  <p class="mediano">Greshake et al. (2023). <em>Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection</em>. AISec '23.</p>
+  <p class="mediano texto-suave" style="margin-top:12px">Sus preguntas guía están en el trabajo independiente de este bloque.</p>
+  <p class="credito"><a href="https://arxiv.org/abs/2302.12173">arxiv.org/abs/2302.12173</a></p>
+  <aside class="notes">
+    <p>Qué decir: la lectura del bloque 7.1. Para el club bastan las páginas 1 a 13.</p>
+    <p>No adelantes sus ideas: el bloque 7.1 la discute, y la explicación llega en el 7.2.</p>
+    <p>Minuto acumulado: 54 de 60.</p>
+  </aside>
+</section>
+
+<!-- 29. Anuncio del Laboratorio 6B -->
+<section data-min="1">
+  <span class="antetitulo">Después del club · 60 minutos en clase</span>
+  <h2>Laboratorio 6B: documentos propios y memoria</h2>
+  <div class="anuncio-lab">
+    <ul>
+      <li><b>Practicas</b> que un agente responda con documentos propios, cite su fuente y recuerde datos entre conversaciones.</li>
+      <li><b>Configuras</b> cuántos fragmentos recupera, si la memoria de largo plazo está activa y qué guarda.</li>
+      <li><b>Mides</b> las recuperaciones, las citas, las abstenciones y los recuerdos correctos.</li>
+    </ul>
+    <div class="tarjeta acento">
+      <p class="mediano">No escribes código a mano: lees, ejecutas y configuras.</p>
+      <p class="mediano" style="margin-top:10px">El índice de los documentos viene construido: el notebook no muestra cómo se parte ni cómo se indexa un documento.</p>
+      <p class="chico texto-suave" style="margin-top:10px">Sin clave, usa respuestas grabadas; con la clave del curso, corre en vivo. Trae sus pruebas de funcionamiento y de robustez.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: después del club, el laboratorio. Dura 60 minutos en clase.</p>
+    <p>Es la práctica de las partes 2 y 4: buscar, citar, abstenerse y recordar.</p>
+    <p>No muestres resultados: el laboratorio se hace en clase.</p>
+    <p>Fuente: Anexo B, Laboratorio 6B.</p>
+    <p>Minuto acumulado: 55 de 60.</p>
+  </aside>
+</section>
+
+<!-- 30. Club de lectura -->
+<section>
+  <section data-min="5">
+    <span class="antetitulo">Club de lectura · 5 minutos</span>
+    <h2>Club de lectura: LangChain (2025)</h2>
+    <p class="chico texto-suave" style="margin:-6px 0 12px"><em>Context Engineering</em>. LangChain, 2 de julio de 2025. <a href="https://www.langchain.com/blog/context-engineering-for-agents">langchain.com/blog/context-engineering-for-agents</a></p>
+    <ol class="preguntas-club">
+      <li><b>Una estrategia para el paso más pesado.</b> Elige el paso de tu agente que más tokens lleva. ¿Cuál de las cuatro estrategias de la lectura usarías ahí, y qué dejaría de entrar al contexto?</li>
+      <li><b>Lo que tu agente escribe.</b> La lectura separa las notas de una sesión de las memorias entre sesiones. ¿Qué escribiría tu agente en cada una, y qué prueba mostraría que las usa bien?</li>
+    </ol>
+    <p class="mediano texto-acento" style="margin-top:14px">Después del club: Laboratorio 6B.</p>
+    <aside class="notes">
+      <p>Pregunta 1. Secciones «Write Context», «Select Context», «Compressing Context» e «Isolating Context».</p>
+      <p>Conexión con el Laboratorio 6A: allí viste los tokens de cada paso y lo que pasa al comprimir. ¿Qué paso de tu agente se parece al de la búsqueda amplia?</p>
+      <p>Pregunta 2. Sección «Write Context», con sus apartados «Scratchpads» y «Memories».</p>
+      <p>Conexión con el Laboratorio 6A: un resumen perdió los datos clave. ¿Qué nota habría evitado esa pérdida?</p>
+      <p>No respondas las preguntas: la respuesta es de los estudiantes. Las publicó el trabajo independiente del bloque 6.1.</p>
+      <p>Cierra con la transición: «Ahora le das documentos y memoria a un agente, en el Laboratorio 6B».</p>
+      <p>Minuto acumulado: 60 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0">
+    <span class="antetitulo">Para profundizar</span>
+    <h2>Referencias</h2>
+    <div class="referencias compactas">
+      <p>LangChain (2025, 2 de julio). <em>Context Engineering</em>. <a href="https://www.langchain.com/blog/context-engineering-for-agents">langchain.com</a>. Adapta a Martin, L. (2025, 23 de junio), <a href="https://rlancemartin.github.io/2025/06/23/context_engineering/">rlancemartin.github.io</a></p>
+      <p>Lewis, P. et al. (2020). <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em>. NeurIPS 33, pp. 9459-9474. <a href="https://arxiv.org/abs/2005.11401">arxiv.org</a></p>
+      <p>Li, Z. et al. (2024). <em>Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach</em>. EMNLP 2024, Industry Track, pp. 881-893. <a href="https://aclanthology.org/2024.emnlp-industry.66/">aclanthology.org</a></p>
+      <p>Sumers, T. R., Yao, S., Narasimhan, K. y Griffiths, T. L. (2024). <em>Cognitive Architectures for Language Agents</em>. TMLR. <a href="https://arxiv.org/abs/2309.02427">arxiv.org</a></p>
+      <p>Chase, H. (2024, 19 de octubre). <em>Memory for agents</em>. LangChain. <a href="https://www.langchain.com/blog/memory-for-agents">langchain.com</a></p>
+      <p>Rajasekaran, P. et al. (2025, 29 de septiembre). <em>Effective context engineering for AI agents</em>. Anthropic. <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">anthropic.com</a></p>
+      <p>Robertson, S. y Zaragoza, H. (2009). <em>The Probabilistic Relevance Framework: BM25 and Beyond</em>. <a href="https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf">PDF del autor</a></p>
+      <p>Greshake, K. et al. (2023). <em>Not What You've Signed Up For</em>. AISec '23. <a href="https://arxiv.org/abs/2302.12173">arxiv.org</a></p>
+      <p>LangChain, documentación. <a href="https://docs.langchain.com/oss/python/concepts/memory">Memoria</a> · <a href="https://docs.langchain.com/oss/python/langchain/long-term-memory">Memoria de largo plazo</a> · <a href="https://docs.langchain.com/oss/python/langgraph/checkpointers">Checkpointers</a></p>
+      <p>Anthropic, documentación. <a href="https://platform.claude.com/docs/en/build-with-claude/embeddings">Embeddings</a> · DeepLearning.AI, <a href="https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph">Long-Term Agentic Memory with LangGraph</a></p>
+    </div>
+    <aside class="notes"><p>Referencias del bloque, sin tiempo de clase. Consulta: 2 de diciembre de 2026.</p></aside>
+  </section>
+</section>
+
+</div>
+</div>
+<script src="assets/vendor/reveal.js-6.0.2/reveal.js"></script>
+<script src="assets/vendor/reveal.js-6.0.2/plugin/notes.js"></script>
+<script src="assets/vendor/react-18.3.1/react.production.min.js"></script>
+<script src="assets/vendor/react-18.3.1/react-dom.production.min.js"></script>
+<script src="assets/vendor/gpt-tokenizer-4.1.2/o200k_base.js"></script>
+<script src="assets/js/programas.js"></script>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>

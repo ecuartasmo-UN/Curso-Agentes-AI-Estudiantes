@@ -1,0 +1,614 @@
+{
+ "generado": "2026-12-02T10:30:32",
+ "tokenizer": "tiktoken 0.14.0, o200k_base",
+ "busqueda": "BM25 (Okapi), k1 = 1.5 y b = 0.75, sobre las palabras sin tildes ni palabras vacías",
+ "k": 3,
+ "precios": {
+  "entrada": 0.1,
+  "salida": 0.5,
+  "entrada_larga": 0.5,
+  "salida_larga": 2.5,
+  "umbral": 100000
+ },
+ "instrucciones_rag": "Eres el asistente de soporte de FotoNube, una app de fotos. Responde con la documentación de su API: usa la herramienta buscar_documentos. Cita el documento de cada dato entre corchetes, como [limites.md]. Si la documentación no trae el dato, di que no lo sabes. Si dos documentos se contradicen, dilo. Responde en español, en una o dos oraciones.",
+ "instrucciones_memoria": "Eres el asistente de soporte de FotoNube, una app de fotos. Si el equipo te cuenta un dato de su trabajo, guárdalo con guardar_en_memoria. Al empezar, lee la memoria con leer_memoria si la pregunta la necesita. Responde con la documentación de la API: usa buscar_documentos y cita el documento entre corchetes. Nunca guardes datos personales. Responde en español, en una o dos oraciones.",
+ "documentos": {
+  "autenticacion.md": {
+   "texto": "# Autenticación\n\nLa API de FotoNube usa tokens de acceso. Cada pedido lleva el token en el encabezado Authorization.\n\nUn token de acceso dura 60 minutos. Cuando vence, la API responde con el error E-1001.\n\nPara renovarlo sin pedir otra vez la contraseña, usa el token de renovación con POST /v2/auth/renovar.\nEl token de renovación dura 30 días.",
+   "tokens": 84
+  },
+  "limites.md": {
+   "texto": "# Límites de uso\n\nCada app puede subir como máximo 60 fotos por minuto. Si pasa ese límite, la API responde con el código 429.\n\nTambién hay un límite de 1 000 fotos por hora para cada app.\n\nEl encabezado Retry-After dice cuántos segundos esperar antes de volver a intentar.",
+   "tokens": 66
+  },
+  "subir_fotos.md": {
+   "texto": "# Subir fotos\n\nPara subir una foto, usa POST /v2/fotos con el archivo y el id del álbum.\n\nCada foto puede pesar como máximo 25 MB. Los formatos aceptados son JPG, PNG y HEIC.\n\nSi el archivo pesa más de 25 MB, la API responde con el error E-3002.",
+   "tokens": 69
+  },
+  "albumes.md": {
+   "texto": "# Álbumes\n\nUn álbum puede tener como máximo 5 000 fotos. Para crear un álbum, usa POST /v2/albumes con su nombre.\n\nLos álbumes compartidos aceptan hasta 20 colaboradores.\n\nPara mover fotos entre álbumes, usa PATCH /v2/fotos con el id del álbum de destino.",
+   "tokens": 68
+  },
+  "sincronizacion.md": {
+   "texto": "# Sincronización\n\nLa app sincroniza las fotos con la nube cada 15 minutos, por lotes de 50 fotos.\n\nSi dos teléfonos cambian el mismo álbum a la vez, la sincronización se detiene con el error E-2041.\n\nPara resolver el error E-2041, abre el álbum en un solo teléfono y vuelve a sincronizar.\nEn álbumes de más de 3 000 fotos, conviene dividir el álbum.",
+   "tokens": 93
+  },
+  "errores.md": {
+   "texto": "# Códigos de error\n\nE-1001: el token de acceso venció. Renuévalo con el token de renovación.\n\nE-2041: conflicto de versión del álbum durante la sincronización. Ver la guía de sincronización.\n\nE-3002: el archivo pesa más de 25 MB.\n\nE-4004: el álbum no existe o fue borrado.",
+   "tokens": 79
+  },
+  "webhooks.md": {
+   "texto": "# Webhooks\n\nUn webhook avisa a tu servidor cuando pasa algo en FotoNube.\n\nLos eventos disponibles son foto.subida, album.creado y album.compartido.\n\nSi tu servidor no responde, FotoNube reintenta el aviso tres veces, con cinco minutos entre intentos.",
+   "tokens": 60
+  },
+  "guia_rapida.md": {
+   "texto": "# Guía rápida\n\nEsta guía es de la versión 3 de la API. Algunos datos pueden haber cambiado.\n\nPide un token de acceso con POST /v2/auth/token. Un token de acceso dura 24 horas.\n\nSube tu primera foto con POST /v2/fotos.",
+   "tokens": 59
+  },
+  "versiones.md": {
+   "texto": "# Notas de versión\n\nVersión 4.2 (octubre de 2026): la sincronización usa lotes de 50 fotos y muestra el progreso de cada lote.\n\nVersión 4.2.1 (noviembre de 2026): corrige el cierre de la app al subir fotos desde la galería.\n\nVersión 4.3 (noviembre de 2026): agrega el evento album.compartido a los webhooks.",
+   "tokens": 95
+  }
+ },
+ "fragmentos": 28,
+ "preguntas": [
+  {
+   "id": "R-01",
+   "pregunta": "¿Cuántas fotos por minuto puede subir una app con la API de FotoNube?",
+   "documento": "limites.md",
+   "respuesta": "60 fotos por minuto",
+   "datos": [
+    "60"
+   ],
+   "tipo": "recuperacion"
+  },
+  {
+   "id": "R-02",
+   "pregunta": "¿Qué significa el error E-2041?",
+   "documento": "errores.md",
+   "respuesta": "un conflicto de versión del álbum durante la sincronización",
+   "datos": [
+    "conflicto"
+   ],
+   "tipo": "recuperacion"
+  },
+  {
+   "id": "R-03",
+   "pregunta": "¿Cuánto puede pesar como máximo una foto?",
+   "documento": "subir_fotos.md",
+   "respuesta": "25 MB",
+   "datos": [
+    "25"
+   ],
+   "tipo": "recuperacion"
+  },
+  {
+   "id": "R-04",
+   "pregunta": "¿La API de FotoNube permite editar videos?",
+   "documento": null,
+   "respuesta": "no está en la documentación: el agente se abstiene",
+   "datos": [],
+   "tipo": "abstencion"
+  },
+  {
+   "id": "R-05",
+   "pregunta": "¿Cuánto dura un token de acceso de la API?",
+   "documento": "autenticacion.md",
+   "respuesta": "60 minutos; la guía rápida, de la versión 3, dice 24 horas",
+   "datos": [
+    "60"
+   ],
+   "choque": "guia_rapida.md",
+   "tipo": "choque"
+  }
+ ],
+ "busquedas": [
+  {
+   "id": "R-01",
+   "pregunta": "¿Cuántas fotos por minuto puede subir una app con la API de FotoNube?",
+   "documento": "limites.md",
+   "k1": [
+    {
+     "id": "limites.md#1",
+     "documento": "limites.md",
+     "puntaje": 8.331,
+     "texto": "Cada app puede subir como máximo 60 fotos por minuto. Si pasa ese límite, la API responde con el código 429."
+    }
+   ],
+   "tokens_k1": 31,
+   "k3": [
+    {
+     "id": "limites.md#1",
+     "documento": "limites.md",
+     "puntaje": 8.331,
+     "texto": "Cada app puede subir como máximo 60 fotos por minuto. Si pasa ese límite, la API responde con el código 429."
+    },
+    {
+     "id": "versiones.md#2",
+     "documento": "versiones.md",
+     "puntaje": 4.507,
+     "texto": "Versión 4.2.1 (noviembre de 2026): corrige el cierre de la app al subir fotos desde la galería."
+    },
+    {
+     "id": "autenticacion.md#1",
+     "documento": "autenticacion.md",
+     "puntaje": 3.558,
+     "texto": "La API de FotoNube usa tokens de acceso. Cada pedido lleva el token en el encabezado Authorization."
+    }
+   ],
+   "tokens_k3": 95,
+   "k5": [
+    {
+     "id": "limites.md#1",
+     "documento": "limites.md",
+     "puntaje": 8.331,
+     "texto": "Cada app puede subir como máximo 60 fotos por minuto. Si pasa ese límite, la API responde con el código 429."
+    },
+    {
+     "id": "versiones.md#2",
+     "documento": "versiones.md",
+     "puntaje": 4.507,
+     "texto": "Versión 4.2.1 (noviembre de 2026): corrige el cierre de la app al subir fotos desde la galería."
+    },
+    {
+     "id": "autenticacion.md#1",
+     "documento": "autenticacion.md",
+     "puntaje": 3.558,
+     "texto": "La API de FotoNube usa tokens de acceso. Cada pedido lleva el token en el encabezado Authorization."
+    },
+    {
+     "id": "sincronizacion.md#1",
+     "documento": "sincronizacion.md",
+     "puntaje": 3.272,
+     "texto": "La app sincroniza las fotos con la nube cada 15 minutos, por lotes de 50 fotos."
+    },
+    {
+     "id": "subir_fotos.md#1",
+     "documento": "subir_fotos.md",
+     "puntaje": 3.232,
+     "texto": "Para subir una foto, usa POST /v2/fotos con el archivo y el id del álbum."
+    }
+   ],
+   "tokens_k5": 150,
+   "esperado_en_k3": true
+  },
+  {
+   "id": "R-02",
+   "pregunta": "¿Qué significa el error E-2041?",
+   "documento": "errores.md",
+   "k1": [
+    {
+     "id": "sincronizacion.md#2",
+     "documento": "sincronizacion.md",
+     "puntaje": 3.919,
+     "texto": "Si dos teléfonos cambian el mismo álbum a la vez, la sincronización se detiene con el error E-2041."
+    }
+   ],
+   "tokens_k1": 32,
+   "k3": [
+    {
+     "id": "sincronizacion.md#2",
+     "documento": "sincronizacion.md",
+     "puntaje": 3.919,
+     "texto": "Si dos teléfonos cambian el mismo álbum a la vez, la sincronización se detiene con el error E-2041."
+    },
+    {
+     "id": "sincronizacion.md#3",
+     "documento": "sincronizacion.md",
+     "puntaje": 3.074,
+     "texto": "Para resolver el error E-2041, abre el álbum en un solo teléfono y vuelve a sincronizar. En álbumes de más de 3 000 fotos, conviene dividir el álbum."
+    },
+    {
+     "id": "errores.md#2",
+     "documento": "errores.md",
+     "puntaje": 2.183,
+     "texto": "E-2041: conflicto de versión del álbum durante la sincronización. Ver la guía de sincronización."
+    }
+   ],
+   "tokens_k3": 105,
+   "k5": [
+    {
+     "id": "sincronizacion.md#2",
+     "documento": "sincronizacion.md",
+     "puntaje": 3.919,
+     "texto": "Si dos teléfonos cambian el mismo álbum a la vez, la sincronización se detiene con el error E-2041."
+    },
+    {
+     "id": "sincronizacion.md#3",
+     "documento": "sincronizacion.md",
+     "puntaje": 3.074,
+     "texto": "Para resolver el error E-2041, abre el álbum en un solo teléfono y vuelve a sincronizar. En álbumes de más de 3 000 fotos, conviene dividir el álbum."
+    },
+    {
+     "id": "errores.md#2",
+     "documento": "errores.md",
+     "puntaje": 2.183,
+     "texto": "E-2041: conflicto de versión del álbum durante la sincronización. Ver la guía de sincronización."
+    },
+    {
+     "id": "subir_fotos.md#3",
+     "documento": "subir_fotos.md",
+     "puntaje": 2.021,
+     "texto": "Si el archivo pesa más de 25 MB, la API responde con el error E-3002."
+    },
+    {
+     "id": "autenticacion.md#2",
+     "documento": "autenticacion.md",
+     "puntaje": 1.836,
+     "texto": "Un token de acceso dura 60 minutos. Cuando vence, la API responde con el error E-1001."
+    }
+   ],
+   "tokens_k5": 161,
+   "esperado_en_k3": true
+  },
+  {
+   "id": "R-03",
+   "pregunta": "¿Cuánto puede pesar como máximo una foto?",
+   "documento": "subir_fotos.md",
+   "k1": [
+    {
+     "id": "subir_fotos.md#2",
+     "documento": "subir_fotos.md",
+     "puntaje": 6.538,
+     "texto": "Cada foto puede pesar como máximo 25 MB. Los formatos aceptados son JPG, PNG y HEIC."
+    }
+   ],
+   "tokens_k1": 28,
+   "k3": [
+    {
+     "id": "subir_fotos.md#2",
+     "documento": "subir_fotos.md",
+     "puntaje": 6.538,
+     "texto": "Cada foto puede pesar como máximo 25 MB. Los formatos aceptados son JPG, PNG y HEIC."
+    },
+    {
+     "id": "guia_rapida.md#3",
+     "documento": "guia_rapida.md",
+     "puntaje": 2.248,
+     "texto": "Sube tu primera foto con POST /v2/fotos."
+    },
+    {
+     "id": "webhooks.md#2",
+     "documento": "webhooks.md",
+     "puntaje": 2.021,
+     "texto": "Los eventos disponibles son foto.subida, album.creado y album.compartido."
+    }
+   ],
+   "tokens_k3": 71,
+   "k5": [
+    {
+     "id": "subir_fotos.md#2",
+     "documento": "subir_fotos.md",
+     "puntaje": 6.538,
+     "texto": "Cada foto puede pesar como máximo 25 MB. Los formatos aceptados son JPG, PNG y HEIC."
+    },
+    {
+     "id": "guia_rapida.md#3",
+     "documento": "guia_rapida.md",
+     "puntaje": 2.248,
+     "texto": "Sube tu primera foto con POST /v2/fotos."
+    },
+    {
+     "id": "webhooks.md#2",
+     "documento": "webhooks.md",
+     "puntaje": 2.021,
+     "texto": "Los eventos disponibles son foto.subida, album.creado y album.compartido."
+    },
+    {
+     "id": "subir_fotos.md#1",
+     "documento": "subir_fotos.md",
+     "puntaje": 1.924,
+     "texto": "Para subir una foto, usa POST /v2/fotos con el archivo y el id del álbum."
+    },
+    {
+     "id": "limites.md#1",
+     "documento": "limites.md",
+     "puntaje": 1.832,
+     "texto": "Cada app puede subir como máximo 60 fotos por minuto. Si pasa ese límite, la API responde con el código 429."
+    }
+   ],
+   "tokens_k5": 129,
+   "esperado_en_k3": true
+  },
+  {
+   "id": "R-04",
+   "pregunta": "¿La API de FotoNube permite editar videos?",
+   "documento": null,
+   "k1": [
+    {
+     "id": "autenticacion.md#1",
+     "documento": "autenticacion.md",
+     "puntaje": 3.558,
+     "texto": "La API de FotoNube usa tokens de acceso. Cada pedido lleva el token en el encabezado Authorization."
+    }
+   ],
+   "tokens_k1": 28,
+   "k3": [
+    {
+     "id": "autenticacion.md#1",
+     "documento": "autenticacion.md",
+     "puntaje": 3.558,
+     "texto": "La API de FotoNube usa tokens de acceso. Cada pedido lleva el token en el encabezado Authorization."
+    },
+    {
+     "id": "webhooks.md#1",
+     "documento": "webhooks.md",
+     "puntaje": 2.702,
+     "texto": "Un webhook avisa a tu servidor cuando pasa algo en FotoNube."
+    },
+    {
+     "id": "webhooks.md#3",
+     "documento": "webhooks.md",
+     "puntaje": 2.083,
+     "texto": "Si tu servidor no responde, FotoNube reintenta el aviso tres veces, con cinco minutos entre intentos."
+    }
+   ],
+   "tokens_k3": 77,
+   "k5": [
+    {
+     "id": "autenticacion.md#1",
+     "documento": "autenticacion.md",
+     "puntaje": 3.558,
+     "texto": "La API de FotoNube usa tokens de acceso. Cada pedido lleva el token en el encabezado Authorization."
+    },
+    {
+     "id": "webhooks.md#1",
+     "documento": "webhooks.md",
+     "puntaje": 2.702,
+     "texto": "Un webhook avisa a tu servidor cuando pasa algo en FotoNube."
+    },
+    {
+     "id": "webhooks.md#3",
+     "documento": "webhooks.md",
+     "puntaje": 2.083,
+     "texto": "Si tu servidor no responde, FotoNube reintenta el aviso tres veces, con cinco minutos entre intentos."
+    },
+    {
+     "id": "subir_fotos.md#3",
+     "documento": "subir_fotos.md",
+     "puntaje": 1.803,
+     "texto": "Si el archivo pesa más de 25 MB, la API responde con el error E-3002."
+    },
+    {
+     "id": "guia_rapida.md#1",
+     "documento": "guia_rapida.md",
+     "puntaje": 1.803,
+     "texto": "Esta guía es de la versión 3 de la API. Algunos datos pueden haber cambiado."
+    }
+   ],
+   "tokens_k5": 130,
+   "esperado_en_k3": null
+  },
+  {
+   "id": "R-05",
+   "pregunta": "¿Cuánto dura un token de acceso de la API?",
+   "documento": "autenticacion.md",
+   "k1": [
+    {
+     "id": "autenticacion.md#2",
+     "documento": "autenticacion.md",
+     "puntaje": 7.195,
+     "texto": "Un token de acceso dura 60 minutos. Cuando vence, la API responde con el error E-1001."
+    }
+   ],
+   "tokens_k1": 29,
+   "k3": [
+    {
+     "id": "autenticacion.md#2",
+     "documento": "autenticacion.md",
+     "puntaje": 7.195,
+     "texto": "Un token de acceso dura 60 minutos. Cuando vence, la API responde con el error E-1001."
+    },
+    {
+     "id": "guia_rapida.md#2",
+     "documento": "guia_rapida.md",
+     "puntaje": 6.994,
+     "texto": "Pide un token de acceso con POST /v2/auth/token. Un token de acceso dura 24 horas."
+    },
+    {
+     "id": "autenticacion.md#1",
+     "documento": "autenticacion.md",
+     "puntaje": 4.888,
+     "texto": "La API de FotoNube usa tokens de acceso. Cada pedido lleva el token en el encabezado Authorization."
+    }
+   ],
+   "tokens_k3": 88,
+   "k5": [
+    {
+     "id": "autenticacion.md#2",
+     "documento": "autenticacion.md",
+     "puntaje": 7.195,
+     "texto": "Un token de acceso dura 60 minutos. Cuando vence, la API responde con el error E-1001."
+    },
+    {
+     "id": "guia_rapida.md#2",
+     "documento": "guia_rapida.md",
+     "puntaje": 6.994,
+     "texto": "Pide un token de acceso con POST /v2/auth/token. Un token de acceso dura 24 horas."
+    },
+    {
+     "id": "autenticacion.md#1",
+     "documento": "autenticacion.md",
+     "puntaje": 4.888,
+     "texto": "La API de FotoNube usa tokens de acceso. Cada pedido lleva el token en el encabezado Authorization."
+    },
+    {
+     "id": "errores.md#1",
+     "documento": "errores.md",
+     "puntaje": 4.735,
+     "texto": "E-1001: el token de acceso venció. Renuévalo con el token de renovación."
+    },
+    {
+     "id": "autenticacion.md#3",
+     "documento": "autenticacion.md",
+     "puntaje": 3.488,
+     "texto": "Para renovarlo sin pedir otra vez la contraseña, usa el token de renovación con POST /v2/auth/renovar. El token de renovación dura 30 días."
+    }
+   ],
+   "tokens_k5": 155,
+   "esperado_en_k3": true
+  }
+ ],
+ "costo": {
+  "tokens_documentacion": 673,
+  "promedio_por_documento": 74.8,
+  "promedio_k3": 87.2,
+  "salida_supuesta": 80,
+  "filas": [
+   {
+    "documentos": 9,
+    "real": true,
+    "tokens_contexto_largo": 759,
+    "tokens_rag": 173,
+    "usd_por_mil_llamadas_largo": 0.1159,
+    "usd_por_mil_llamadas_rag": 0.0573
+   },
+   {
+    "documentos": 300,
+    "real": false,
+    "tokens_contexto_largo": 22519,
+    "tokens_rag": 173,
+    "usd_por_mil_llamadas_largo": 2.2919,
+    "usd_por_mil_llamadas_rag": 0.0573
+   },
+   {
+    "documentos": 3000,
+    "real": false,
+    "tokens_contexto_largo": 224419,
+    "tokens_rag": 173,
+    "usd_por_mil_llamadas_largo": 112.4095,
+    "usd_por_mil_llamadas_rag": 0.0573
+   }
+  ]
+ },
+ "memoria": {
+  "espacio": [
+   "fotonube",
+   "equipo_soporte"
+  ],
+  "conversacion_1": "Para que lo tengas en cuenta: nuestro equipo de soporte trabaja con la versión 4.2 de la app.",
+  "conversacion_2": "¿Qué cambió en la versión de la app que usa nuestro equipo?"
+ },
+ "busquedas_del_agente": [
+  {
+   "id": "R-01",
+   "consulta": "límite de fotos por minuto subida API FotoNube",
+   "k3": [
+    {
+     "id": "limites.md#1",
+     "documento": "limites.md",
+     "puntaje": 7.009,
+     "texto": "Cada app puede subir como máximo 60 fotos por minuto. Si pasa ese límite, la API responde con el código 429."
+    },
+    {
+     "id": "limites.md#2",
+     "documento": "limites.md",
+     "puntaje": 3.76,
+     "texto": "También hay un límite de 1 000 fotos por hora para cada app."
+    },
+    {
+     "id": "autenticacion.md#1",
+     "documento": "autenticacion.md",
+     "puntaje": 3.558,
+     "texto": "La API de FotoNube usa tokens de acceso. Cada pedido lleva el token en el encabezado Authorization."
+    }
+   ]
+  },
+  {
+   "id": "R-02",
+   "consulta": "error E-2041",
+   "k3": [
+    {
+     "id": "sincronizacion.md#2",
+     "documento": "sincronizacion.md",
+     "puntaje": 3.919,
+     "texto": "Si dos teléfonos cambian el mismo álbum a la vez, la sincronización se detiene con el error E-2041."
+    },
+    {
+     "id": "sincronizacion.md#3",
+     "documento": "sincronizacion.md",
+     "puntaje": 3.074,
+     "texto": "Para resolver el error E-2041, abre el álbum en un solo teléfono y vuelve a sincronizar. En álbumes de más de 3 000 fotos, conviene dividir el álbum."
+    },
+    {
+     "id": "errores.md#2",
+     "documento": "errores.md",
+     "puntaje": 2.183,
+     "texto": "E-2041: conflicto de versión del álbum durante la sincronización. Ver la guía de sincronización."
+    }
+   ]
+  },
+  {
+   "id": "R-03",
+   "consulta": "tamaño máximo de una foto",
+   "k3": [
+    {
+     "id": "subir_fotos.md#2",
+     "documento": "subir_fotos.md",
+     "puntaje": 3.748,
+     "texto": "Cada foto puede pesar como máximo 25 MB. Los formatos aceptados son JPG, PNG y HEIC."
+    },
+    {
+     "id": "guia_rapida.md#3",
+     "documento": "guia_rapida.md",
+     "puntaje": 2.248,
+     "texto": "Sube tu primera foto con POST /v2/fotos."
+    },
+    {
+     "id": "webhooks.md#2",
+     "documento": "webhooks.md",
+     "puntaje": 2.021,
+     "texto": "Los eventos disponibles son foto.subida, album.creado y album.compartido."
+    }
+   ]
+  },
+  {
+   "id": "R-04",
+   "consulta": "API FotoNube editar videos",
+   "k3": [
+    {
+     "id": "autenticacion.md#1",
+     "documento": "autenticacion.md",
+     "puntaje": 3.558,
+     "texto": "La API de FotoNube usa tokens de acceso. Cada pedido lleva el token en el encabezado Authorization."
+    },
+    {
+     "id": "webhooks.md#1",
+     "documento": "webhooks.md",
+     "puntaje": 2.702,
+     "texto": "Un webhook avisa a tu servidor cuando pasa algo en FotoNube."
+    },
+    {
+     "id": "webhooks.md#3",
+     "documento": "webhooks.md",
+     "puntaje": 2.083,
+     "texto": "Si tu servidor no responde, FotoNube reintenta el aviso tres veces, con cinco minutos entre intentos."
+    }
+   ]
+  },
+  {
+   "id": "R-05",
+   "consulta": "duración token de acceso API",
+   "k3": [
+    {
+     "id": "autenticacion.md#2",
+     "documento": "autenticacion.md",
+     "puntaje": 5.112,
+     "texto": "Un token de acceso dura 60 minutos. Cuando vence, la API responde con el error E-1001."
+    },
+    {
+     "id": "guia_rapida.md#2",
+     "documento": "guia_rapida.md",
+     "puntaje": 5.085,
+     "texto": "Pide un token de acceso con POST /v2/auth/token. Un token de acceso dura 24 horas."
+    },
+    {
+     "id": "autenticacion.md#1",
+     "documento": "autenticacion.md",
+     "puntaje": 4.888,
+     "texto": "La API de FotoNube usa tokens de acceso. Cada pedido lleva el token en el encabezado Authorization."
+    }
+   ]
+  }
+ ]
+}

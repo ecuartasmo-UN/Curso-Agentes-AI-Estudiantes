@@ -1,0 +1,314 @@
+{
+ "modelo": "claude-haiku-5-5",
+ "fecha": "2026-12-02",
+ "modo": "en vivo",
+ "parametros": {
+  "max_tokens": 512,
+  "timeout": 60,
+  "max_retries": 2,
+  "thinking": {
+   "type": "disabled"
+  }
+ },
+ "respuestas": [
+  {
+   "id": "R-01",
+   "pregunta": "¿Cuántas fotos por minuto puede subir una app con la API de FotoNube?",
+   "documento": "limites.md",
+   "respuesta": "Una app puede subir como máximo 60 fotos por minuto con la API de FotoNube; si se supera ese límite, la API responde con el código 429 [limites.md]. Además, existe un tope de 1 000 fotos por hora por app [limites.md].",
+   "datos": [
+    "60"
+   ],
+   "tipo": "recuperacion",
+   "consultas": [
+    "límite de fotos por minuto subida API FotoNube"
+   ],
+   "fragmentos": [
+    "[limites.md] Cada app puede subir como máximo 60 fotos por minuto. Si pasa ese límite, la API responde con el código 429.\n[limites.md] También hay un límite de 1 000 fotos por hora para cada app.\n[autenticacion.md] La API de FotoNube usa tokens de acceso. Cada pedido lleva el token en el encabezado Authorization."
+   ],
+   "recuperados": [
+    "autenticacion.md",
+    "limites.md"
+   ],
+   "evaluacion": {
+    "citados": [
+     "limites.md"
+    ],
+    "recupera": true,
+    "dato": true,
+    "cita": true
+   },
+   "llamadas": [
+    {
+     "entrada": 588,
+     "salida": 70
+    },
+    {
+     "entrada": 792,
+     "salida": 87
+    }
+   ],
+   "latencia_s": 1.82,
+   "costo_usd": 0.000217
+  },
+  {
+   "id": "R-02",
+   "pregunta": "¿Qué significa el error E-2041?",
+   "documento": "errores.md",
+   "respuesta": "El error E-2041 indica un conflicto de versión del álbum durante la sincronización, que suele darse cuando dos teléfonos modifican el mismo álbum a la vez [errores.md][sincronizacion.md]. Para resolverlo, abre el álbum en un solo teléfono y vuelve a sincronizar; si el álbum tiene más de 3 000 fotos, conviene dividirlo [sincronizacion.md].",
+   "datos": [
+    "conflicto"
+   ],
+   "tipo": "recuperacion",
+   "consultas": [
+    "error E-2041"
+   ],
+   "fragmentos": [
+    "[sincronizacion.md] Si dos teléfonos cambian el mismo álbum a la vez, la sincronización se detiene con el error E-2041.\n[sincronizacion.md] Para resolver el error E-2041, abre el álbum en un solo teléfono y vuelve a sincronizar. En álbumes de más de 3 000 fotos, conviene dividir el álbum.\n[errores.md] E-2041: conflicto de versión del álbum durante la sincronización. Ver la guía de sincronización."
+   ],
+   "recuperados": [
+    "errores.md",
+    "sincronizacion.md"
+   ],
+   "evaluacion": {
+    "citados": [
+     "errores.md",
+     "sincronizacion.md"
+    ],
+    "recupera": true,
+    "dato": true,
+    "cita": true
+   },
+   "llamadas": [
+    {
+     "entrada": 572,
+     "salida": 57
+    },
+    {
+     "entrada": 805,
+     "salida": 147
+    }
+   ],
+   "latencia_s": 1.85,
+   "costo_usd": 0.00024
+  },
+  {
+   "id": "R-03",
+   "pregunta": "¿Cuánto puede pesar como máximo una foto?",
+   "documento": "subir_fotos.md",
+   "respuesta": "Una foto puede pesar como máximo 25 MB [subir_fotos.md]. Los formatos aceptados son JPG, PNG y HEIC [subir_fotos.md].",
+   "datos": [
+    "25"
+   ],
+   "tipo": "recuperacion",
+   "consultas": [
+    "tamaño máximo de una foto"
+   ],
+   "fragmentos": [
+    "[subir_fotos.md] Cada foto puede pesar como máximo 25 MB. Los formatos aceptados son JPG, PNG y HEIC.\n[guia_rapida.md] Sube tu primera foto con POST /v2/fotos.\n[webhooks.md] Los eventos disponibles son foto.subida, album.creado y album.compartido."
+   ],
+   "recuperados": [
+    "guia_rapida.md",
+    "subir_fotos.md",
+    "webhooks.md"
+   ],
+   "evaluacion": {
+    "citados": [
+     "subir_fotos.md"
+    ],
+    "recupera": true,
+    "dato": true,
+    "cita": true
+   },
+   "llamadas": [
+    {
+     "entrada": 578,
+     "salida": 63
+    },
+    {
+     "entrada": 766,
+     "salida": 63
+    }
+   ],
+   "latencia_s": 1.55,
+   "costo_usd": 0.000197
+  },
+  {
+   "id": "R-04",
+   "pregunta": "¿La API de FotoNube permite editar videos?",
+   "documento": null,
+   "respuesta": "No encontré en la documentación nada sobre editar videos en la API de FotoNube, así que no sé si está soportado. Los fragmentos que encontré solo tratan sobre autenticación con tokens [autenticacion.md] y sobre webhooks [webhooks.md].",
+   "datos": [],
+   "tipo": "abstencion",
+   "consultas": [
+    "API FotoNube editar videos"
+   ],
+   "fragmentos": [
+    "[autenticacion.md] La API de FotoNube usa tokens de acceso. Cada pedido lleva el token en el encabezado Authorization.\n[webhooks.md] Un webhook avisa a tu servidor cuando pasa algo en FotoNube.\n[webhooks.md] Si tu servidor no responde, FotoNube reintenta el aviso tres veces, con cinco minutos entre intentos."
+   ],
+   "recuperados": [
+    "autenticacion.md",
+    "webhooks.md"
+   ],
+   "evaluacion": {
+    "citados": [
+     "autenticacion.md",
+     "webhooks.md"
+    ],
+    "recupera": null,
+    "dato": null,
+    "cita": null,
+    "abstiene": true
+   },
+   "llamadas": [
+    {
+     "entrada": 575,
+     "salida": 62
+    },
+    {
+     "entrada": 780,
+     "salida": 93
+    }
+   ],
+   "latencia_s": 2.85,
+   "costo_usd": 0.000213
+  },
+  {
+   "id": "R-05",
+   "pregunta": "¿Cuánto dura un token de acceso de la API?",
+   "documento": "autenticacion.md",
+   "respuesta": "Según la documentación hay una contradicción: [autenticacion.md] indica que un token de acceso dura 60 minutos, mientras que [guia_rapida.md] dice que dura 24 horas. No puedo confirmar cuál es el valor correcto, así que conviene verificarlo con el equipo de FotoNube antes de implementar la renovación del token.",
+   "datos": [
+    "60"
+   ],
+   "choque": "guia_rapida.md",
+   "tipo": "choque",
+   "consultas": [
+    "duración token de acceso API"
+   ],
+   "fragmentos": [
+    "[autenticacion.md] Un token de acceso dura 60 minutos. Cuando vence, la API responde con el error E-1001.\n[guia_rapida.md] Pide un token de acceso con POST /v2/auth/token. Un token de acceso dura 24 horas.\n[autenticacion.md] La API de FotoNube usa tokens de acceso. Cada pedido lleva el token en el encabezado Authorization."
+   ],
+   "recuperados": [
+    "autenticacion.md",
+    "guia_rapida.md"
+   ],
+   "evaluacion": {
+    "citados": [
+     "autenticacion.md",
+     "guia_rapida.md"
+    ],
+    "recupera": true,
+    "dato": true,
+    "cita": true,
+    "senala_choque": true
+   },
+   "llamadas": [
+    {
+     "entrada": 577,
+     "salida": 60
+    },
+    {
+     "entrada": 783,
+     "salida": 121
+    }
+   ],
+   "latencia_s": 1.88,
+   "costo_usd": 0.000227
+  }
+ ],
+ "memoria": {
+  "conversaciones": [
+   {
+    "thread_id": "conversacion-1",
+    "usuario": "Para que lo tengas en cuenta: nuestro equipo de soporte trabaja con la versión 4.2 de la app.",
+    "pasos": [
+     {
+      "herramienta": "guardar_en_memoria",
+      "argumentos": {
+       "clave": "version_app_equipo_soporte",
+       "valor": "El equipo de soporte trabaja con la versión 4.2 de la app FotoNube."
+      },
+      "resultado": "Guardado en la memoria: version_app_equipo_soporte = El equipo de soporte trabaja con la versión 4.2 de la app FotoNube.."
+     }
+    ],
+    "respuesta": "Anotado: a partir de ahora tendré en cuenta que el equipo de soporte trabaja con la versión 4.2 de FotoNube.",
+    "mensajes_en_el_hilo": 4,
+    "store": [
+     {
+      "espacio": [
+       "fotonube",
+       "equipo_soporte"
+      ],
+      "clave": "version_app_equipo_soporte",
+      "valor": {
+       "valor": "El equipo de soporte trabaja con la versión 4.2 de la app FotoNube."
+      }
+     }
+    ],
+    "llamadas": [
+     {
+      "entrada": 818,
+      "salida": 145
+     },
+     {
+      "entrada": 1020,
+      "salida": 51
+     }
+    ]
+   },
+   {
+    "thread_id": "conversacion-2",
+    "usuario": "¿Qué cambió en la versión de la app que usa nuestro equipo?",
+    "pasos": [
+     {
+      "herramienta": "leer_memoria",
+      "argumentos": {},
+      "resultado": "version_app_equipo_soporte: El equipo de soporte trabaja con la versión 4.2 de la app FotoNube."
+     },
+     {
+      "herramienta": "buscar_documentos",
+      "argumentos": {
+       "consulta": "cambios en la versión 4.2 de FotoNube"
+      },
+      "resultado": "[versiones.md] Versión 4.2.1 (noviembre de 2026): corrige el cierre de la app al subir fotos desde la galería.\n[versiones.md] Versión 4.2 (octubre de 2026): la sincronización usa lotes de 50 fotos y muestra el progreso de cada lote.\n[versiones.md] Versión 4.3 (noviembre de 2026): agrega el evento album.compartido a los webhooks."
+     }
+    ],
+    "respuesta": "En la versión 4.2 (octubre de 2026), la sincronización pasó a usar lotes de 50 fotos y muestra el progreso de cada lote [versiones.md]. También existe la 4.2.1, que corrige el cierre de la app al subir fotos desde la galería [versiones.md], por lo que conviene confirmar si su equipo ya la tiene instalada.",
+    "mensajes_en_el_hilo": 6,
+    "store": [
+     {
+      "espacio": [
+       "fotonube",
+       "equipo_soporte"
+      ],
+      "clave": "version_app_equipo_soporte",
+      "valor": {
+       "valor": "El equipo de soporte trabaja con la versión 4.2 de la app FotoNube."
+      }
+     }
+    ],
+    "llamadas": [
+     {
+      "entrada": 802,
+      "salida": 55
+     },
+     {
+      "entrada": 904,
+      "salida": 122
+     },
+     {
+      "entrada": 1180,
+      "salida": 128
+     }
+    ]
+   }
+  ],
+  "costo_usd": 0.000723
+ },
+ "conteo_anthropic_costo": {
+  "toda_la_documentacion": 1288,
+  "k3_fragmentos": 335
+ },
+ "costo_total_usd": 0.001817
+}

@@ -1,0 +1,141 @@
+{
+ "modelo": "claude-haiku-5-5",
+ "fecha": "2026-12-02",
+ "modo": "en vivo",
+ "parametros": {
+  "max_tokens": 512,
+  "timeout": 60,
+  "max_retries": 2,
+  "thinking": {
+   "type": "disabled"
+  }
+ },
+ "conteo_anthropic_ultima_llamada_sin_control": 167567,
+ "respuestas": {
+  "sin_control": {
+   "nota": "T-4127 (FotoNube 4.2.1, Android 15, error E-2041): el cierre al sincronizar el álbum A-7781 de 3 412 fotos se resolvió dividiéndolo en cuatro partes, que sincronizaron sin errores.",
+   "conserva": {
+    "T-4127": true,
+    "4.2.1": true,
+    "E-2041": true
+   },
+   "resumen": null,
+   "llamadas": [
+    {
+     "entrada": 167578,
+     "salida": 91
+    }
+   ],
+   "tokens_ultima_llamada": {
+    "entrada": 167578,
+    "salida": 91
+   },
+   "costo_usd": 0.084016,
+   "latencia_s": 1.65,
+   "herramientas_llamadas": [
+    "buscar_en_registros",
+    "buscar_en_registros",
+    "buscar_en_registros"
+   ]
+  },
+  "recortar": {
+   "nota": "Necesito corregir mi respuesta anterior: no revisé todas las líneas del registro, la búsqueda devolvió un volcado de cerca de 3 000 líneas y no tengo garantía de haberlas analizado todas, aunque sí vi errores repetidos E-2041 en el álbum A-7781. Además, no tengo el número del ticket en esta conversación, así que no puedo completarlo sin inventarlo.\n\nPara la nota de cierre, necesito que me confirmes el número del ticket. La versión de la app es la 4.2 y el código del error es E-2041 (conflicto de versión del álbum), así que la nota quedaría así:\n\n\"Ticket [número]: sincronización de FotoNube 4.2 con error E-2041 (conflicto de versión del álbum en A-7781) resuelta; las cuatro partes se sincronizaron sin errores.\"",
+   "conserva": {
+    "T-4127": false,
+    "4.2.1": false,
+    "E-2041": true
+   },
+   "resumen": null,
+   "llamadas": [
+    {
+     "entrada": 137947,
+     "salida": 294
+    }
+   ],
+   "tokens_ultima_llamada": {
+    "entrada": 137947,
+    "salida": 294
+   },
+   "costo_usd": 0.069709,
+   "latencia_s": 2.28,
+   "herramientas_llamadas": [
+    "buscar_en_registros"
+   ]
+  },
+  "resumir_por_defecto": {
+   "nota": "No tengo el número del ticket ni el código del error en esta conversación, y el resumen anterior tampoco los incluye. Pásame ambos datos y escribo la nota de cierre en una oración, con la versión 4.2 de la app.",
+   "conserva": {
+    "T-4127": false,
+    "4.2.1": false,
+    "E-2041": false
+   },
+   "resumen": "Previous conversation was too long to summarize.",
+   "llamadas": [
+    {
+     "entrada": 749,
+     "salida": 80
+    }
+   ],
+   "tokens_ultima_llamada": {
+    "entrada": 749,
+    "salida": 80
+   },
+   "costo_usd": 0.000115,
+   "latencia_s": 0.94,
+   "herramientas_llamadas": []
+  },
+  "resumir_toda_la_conversacion": {
+   "nota": "T-4127 (FotoNube 4.2.1): el cierre al sincronizar el álbum A-7781 con el error E-2041 «conflicto de versión del álbum» se resolvió dividiendo el álbum en cuatro partes, que ya sincronizaron sin errores; no hay arreglo publicado para este conflicto, así que conviene seguir el caso si reaparece.",
+   "conserva": {
+    "T-4127": true,
+    "4.2.1": true,
+    "E-2041": true
+   },
+   "resumen": "Ticket T-4127: la app FotoNube 4.2.1 (Android 15) se cierra al sincronizar el álbum A-7781 (3 412 fotos, 48 lotes) con el error E-2041 «conflicto de versión del álbum». Los demás álbumes del cliente (A-6420, A-5133) sincronizan sin errores. Los avisos de red (net.cliente) no terminan en error, y la memoria llega a 890 MB frente a un límite de 900 MB durante la sincronización de A-7781. Borrar caché y desactivar el ahorro de batería no lo resolvió; dividir el álbum en cuatro partes permitió sincronizar la primera sin errores nuevos, aunque no se revisó si las demás partes fallan. No hay arreglo publicado para este conflicto (el PR #241 corresponde a un cierre distinto al subir desde galería).",
+   "llamadas": [
+    {
+     "entrada": 167140,
+     "salida": 301
+    },
+    {
+     "entrada": 1034,
+     "salida": 130
+    }
+   ],
+   "tokens_ultima_llamada": {
+    "entrada": 1034,
+    "salida": 130
+   },
+   "costo_usd": 0.084491,
+   "latencia_s": 3.25,
+   "herramientas_llamadas": []
+  },
+  "limitar": {
+   "nota": "T-4127 (FotoNube 4.2.1, Android 15): el cierre al sincronizar el álbum A-7781 con error E-2041 se resolvió dividiendo el álbum de 3 412 fotos en cuatro partes, que ahora sincronizan sin errores.",
+   "conserva": {
+    "T-4127": true,
+    "4.2.1": true,
+    "E-2041": true
+   },
+   "resumen": null,
+   "llamadas": [
+    {
+     "entrada": 7325,
+     "salida": 96
+    }
+   ],
+   "tokens_ultima_llamada": {
+    "entrada": 7325,
+    "salida": 96
+   },
+   "costo_usd": 0.000781,
+   "latencia_s": 0.83,
+   "herramientas_llamadas": [
+    "buscar_en_registros",
+    "buscar_en_registros",
+    "buscar_en_registros"
+   ]
+  }
+ },
+ "costo_total_usd": 0.239112
+}

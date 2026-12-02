@@ -13,6 +13,7 @@ Aquí están las presentaciones, los documentos y los laboratorios de cada sesi�
 | [`sesion-3/`](sesion-3/) | Prompting y uso de APIs | Las presentaciones de los bloques 3.1 y 3.2, la ficha, el trabajo independiente y los laboratorios 3A y 3B |
 | [`sesion-4/`](sesion-4/) | De los LLMs a los agentes | Las presentaciones de los bloques 4.1 y 4.2, la ficha, el trabajo independiente, los programas, los laboratorios 4A y 4B y la plantilla de la capa 3 |
 | [`sesion-5/`](sesion-5/) | Uso de herramientas | Las presentaciones de los bloques 5.1 y 5.2, la ficha, el trabajo independiente, los programas y los laboratorios 5A y 5B |
+| [`sesion-6/`](sesion-6/) | Context engineering: conocimiento y memoria | Las presentaciones de los bloques 6.1 y 6.2, la ficha, el trabajo independiente y los programas. Los laboratorios 6A y 6B se publican con sus notebooks |
 
 ## Cómo ver las presentaciones
 
@@ -97,6 +98,15 @@ Cada laboratorio es una carpeta con un notebook de Jupyter. Su `LEEME.md` explic
 
 - [Laboratorio 5A: la descripción decide](sesion-5/labs/lab_5A_la_descripcion_decide/): cómo la definición de dos herramientas parecidas cambia lo que decide el agente de FotoNube.
 - [Laboratorio 5B: un agente conectado por MCP](sesion-5/labs/lab_5B_un_agente_conectado_por_mcp/): la mesa de ayuda de FotoNube como servidor MCP local, y los permisos del agente según el riesgo.
+
+## Documentos de la sesión 6
+
+- [Ficha del agente en Word](sesion-6/ficha_del_agente.docx): la ficha del proyecto, ahora con la sección 5, el contexto.
+- [Ficha del agente en Markdown](sesion-6/ficha_del_agente.md): la misma ficha, con una guía por campo.
+- [Trabajo independiente del bloque 6.1](sesion-6/trabajo_independiente_bloque1.md): el Laboratorio 6A, la capa 5 parte 1 y la lectura del bloque 6.2.
+- [Trabajo independiente del bloque 6.2](sesion-6/trabajo_independiente_bloque2.md): el Laboratorio 6B, la capa 5 completa y la lectura del bloque 7.1.
+
+Los laboratorios 6A y 6B se publican con sus notebooks.
 
 Para trabajar un laboratorio en tu computador, descarga el repositorio completo (**Code** → **Download ZIP**) y abre la carpeta del laboratorio en VS Code.
 

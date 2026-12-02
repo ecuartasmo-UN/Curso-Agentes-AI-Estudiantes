@@ -1,0 +1,829 @@
+{
+ "generado": "2026-12-02T10:20:10",
+ "tokenizer": "tiktoken 0.14.0, o200k_base",
+ "precios": {
+  "entrada": 0.1,
+  "salida": 0.5,
+  "entrada_larga": 0.5,
+  "salida_larga": 2.5,
+  "umbral": 100000
+ },
+ "controles": {
+  "recortar_mensajes": 8,
+  "resumir_disparador": 8000,
+  "resumir_conserva_mensajes": 4,
+  "limite_lineas": 20,
+  "borrar_disparador": 6000,
+  "borrar_conserva": 1
+ },
+ "instrucciones": "Eres el asistente de soporte de FotoNube, una app de fotos. Ayudas al equipo de soporte a resolver tickets. Usa la herramienta buscar_en_registros para revisar los registros de sincronización. Responde en español, en una o dos oraciones.",
+ "memoria": "Memoria del equipo de soporte: el equipo trabaja con la versión 4.2 de la app. Las notas de cierre van en una oración.",
+ "pregunta_final": "Listo, el arreglo funcionó. Escribe la nota de cierre del ticket en una oración, con el número del ticket, la versión de la app y el código del error.",
+ "datos_clave": [
+  "T-4127",
+  "4.2.1",
+  "E-2041"
+ ],
+ "conversacion": [
+  {
+   "rol": "usuario",
+   "texto": "Abro el ticket T-4127. Un cliente reporta que la app se cierra al sincronizar un álbum grande. Usa la versión 4.2.1 de FotoNube en Android 15, y el mensaje de error es E-2041."
+  },
+  {
+   "rol": "asistente",
+   "texto": "Entendido: ticket T-4127, versión 4.2.1 en Android 15 y error E-2041. Voy a buscar ese error en los registros de sincronización."
+  },
+  {
+   "rol": "herramienta",
+   "texto": "E-2041"
+  },
+  {
+   "rol": "asistente",
+   "texto": "Los registros muestran varias fallas E-2041 en el álbum A-7781, que tiene 3 412 fotos. Todas dicen «conflicto de versión del álbum»."
+  },
+  {
+   "rol": "usuario",
+   "texto": "¿Pasa con otros álbumes del mismo cliente, o solo con ese?"
+  },
+  {
+   "rol": "asistente",
+   "texto": "Solo con el álbum A-7781: los demás álbumes sincronizan sus lotes sin errores. El problema parece estar en ese álbum grande."
+  },
+  {
+   "rol": "usuario",
+   "texto": "Revisa si hay avisos de red mientras sincroniza. El cliente dice que su conexión es estable."
+  },
+  {
+   "rol": "herramienta",
+   "texto": "net.cliente"
+  },
+  {
+   "rol": "asistente",
+   "texto": "Hay reintentos de red con latencias de hasta cinco segundos, pero ninguno termina en error. La red no explica el cierre de la app."
+  },
+  {
+   "rol": "usuario",
+   "texto": "¿Y la memoria del teléfono? Algunos equipos cierran apps que usan mucha memoria."
+  },
+  {
+   "rol": "herramienta",
+   "texto": "app.memoria"
+  },
+  {
+   "rol": "asistente",
+   "texto": "El uso de memoria llega a 890 MB, muy cerca del límite de 900 MB. Eso pasa justo mientras sincroniza el álbum grande."
+  },
+  {
+   "rol": "usuario",
+   "texto": "Le pedí al cliente que borrara la caché de la app y que volviera a intentar. ¿Qué ves ahora?"
+  },
+  {
+   "rol": "asistente",
+   "texto": "Si borró la caché, los lotes nuevos deberían empezar desde el lote 1. Cuando tengas la hora del nuevo intento, reviso esas líneas."
+  },
+  {
+   "rol": "usuario",
+   "texto": "Lo intentó a las 9:40. También desactivó el ahorro de batería, por si acaso."
+  },
+  {
+   "rol": "asistente",
+   "texto": "Con el ahorro de batería apagado, el sistema no debería pausar la sincronización. Si el cierre sigue, el problema está en la app y no en el teléfono."
+  },
+  {
+   "rol": "usuario",
+   "texto": "Volvió a fallar. ¿Hay un arreglo publicado para este conflicto de versión?"
+  },
+  {
+   "rol": "asistente",
+   "texto": "El pull request #241 corrige un cierre parecido, pero al subir fotos desde la galería. No encuentro un arreglo publicado para el conflicto de versión en álbumes grandes."
+  },
+  {
+   "rol": "usuario",
+   "texto": "Entonces probemos dividir el álbum. ¿Cuántas fotos debería tener cada parte?"
+  },
+  {
+   "rol": "asistente",
+   "texto": "Las fallas aparecen solo en el álbum de 3 412 fotos. Dividirlo en partes de 1 000 fotos dejaría cada una lejos del límite de memoria."
+  },
+  {
+   "rol": "usuario",
+   "texto": "El cliente dividió el álbum en cuatro partes y sincronizó la primera. Busca errores nuevos."
+  },
+  {
+   "rol": "herramienta",
+   "texto": "ERROR"
+  },
+  {
+   "rol": "asistente",
+   "texto": "Las únicas líneas de error son las del álbum original, antes de dividirlo. Las partes nuevas todavía no muestran errores."
+  },
+  {
+   "rol": "usuario",
+   "texto": "Revisa todas las líneas del registro de hoy, para estar seguros de que no hay nada más."
+  },
+  {
+   "rol": "herramienta",
+   "texto": ""
+  },
+  {
+   "rol": "asistente",
+   "texto": "Revisé las 3 000 líneas: los errores se concentran en el álbum original, y las partes nuevas sincronizan sin fallas."
+  },
+  {
+   "rol": "usuario",
+   "texto": "Ya sincronizaron las cuatro partes sin errores."
+  },
+  {
+   "rol": "asistente",
+   "texto": "Perfecto: con las cuatro partes, la sincronización terminó sin fallas ni cierres. El arreglo funcionó."
+  },
+  {
+   "rol": "usuario",
+   "texto": "Listo, el arreglo funcionó. Escribe la nota de cierre del ticket en una oración, con el número del ticket, la versión de la app y el código del error."
+  }
+ ],
+ "resultados_herramienta": [
+  {
+   "consulta": "E-2041",
+   "lineas": 139,
+   "tokens": 5420,
+   "primeras": [
+    "2026-11-28 09:02:13 ERROR sync.worker album=A-7781 fotos=3412 lote=5/48 E-2041 conflicto de versión del álbum",
+    "2026-11-28 09:05:08 ERROR sync.worker album=A-7781 fotos=3412 lote=14/48 E-2041 conflicto de versión del álbum",
+    "2026-11-28 09:07:49 ERROR sync.worker album=A-7781 fotos=3412 lote=32/48 E-2041 conflicto de versión del álbum"
+   ]
+  },
+  {
+   "consulta": "net.cliente",
+   "lineas": 180,
+   "tokens": 6119,
+   "primeras": [
+    "2026-11-28 09:00:00 WARN  net.cliente reintento=3 latencia_ms=3068 lote=45/48",
+    "2026-11-28 09:01:03 WARN  net.cliente reintento=3 latencia_ms=3906 lote=13/48",
+    "2026-11-28 09:03:58 WARN  net.cliente reintento=2 latencia_ms=5015 lote=10/48"
+   ]
+  },
+  {
+   "consulta": "app.memoria",
+   "lineas": 81,
+   "tokens": 2510,
+   "primeras": [
+    "2026-11-28 09:03:44 WARN  app.memoria uso_mb=734 limite_mb=900 album=A-7781",
+    "2026-11-28 09:05:01 WARN  app.memoria uso_mb=838 limite_mb=900 album=A-7781",
+    "2026-11-28 09:08:24 WARN  app.memoria uso_mb=815 limite_mb=900 album=A-7781"
+   ]
+  },
+  {
+   "consulta": "ERROR",
+   "lineas": 139,
+   "tokens": 5420,
+   "primeras": [
+    "2026-11-28 09:02:13 ERROR sync.worker album=A-7781 fotos=3412 lote=5/48 E-2041 conflicto de versión del álbum",
+    "2026-11-28 09:05:08 ERROR sync.worker album=A-7781 fotos=3412 lote=14/48 E-2041 conflicto de versión del álbum",
+    "2026-11-28 09:07:49 ERROR sync.worker album=A-7781 fotos=3412 lote=32/48 E-2041 conflicto de versión del álbum"
+   ]
+  },
+  {
+   "consulta": "",
+   "lineas": 3000,
+   "tokens": 97251,
+   "primeras": [
+    "2026-11-28 09:00:00 WARN  net.cliente reintento=3 latencia_ms=3068 lote=45/48",
+    "2026-11-28 09:00:07 INFO  sync.worker album=A-7781 lote=30/48 subidas=22 ok",
+    "2026-11-28 09:00:14 INFO  sync.worker album=A-6420 lote=9/48 subidas=32 ok"
+   ]
+  }
+ ],
+ "antes_del_modelo": [
+  "human      55 tokens",
+  "ai         51 tokens",
+  "tool     5420 tokens",
+  "ai         37 tokens",
+  "human      16 tokens",
+  "ai         30 tokens",
+  "human       5 tokens"
+ ],
+ "resumen_tokens": 191,
+ "pasos": {
+  "sin_control": [
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 55,
+    "resultados": 0,
+    "resumen": 0,
+    "total": 139,
+    "costo_usd": 4.39e-05
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 106,
+    "resultados": 5420,
+    "resumen": 0,
+    "total": 5610,
+    "costo_usd": 0.000591
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 159,
+    "resultados": 5420,
+    "resumen": 0,
+    "total": 5663,
+    "costo_usd": 0.0005963
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 210,
+    "resultados": 5420,
+    "resumen": 0,
+    "total": 5714,
+    "costo_usd": 0.0006014
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 222,
+    "resultados": 11539,
+    "resumen": 0,
+    "total": 11845,
+    "costo_usd": 0.0012145
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 269,
+    "resultados": 11539,
+    "resumen": 0,
+    "total": 11892,
+    "costo_usd": 0.0012192
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 281,
+    "resultados": 14049,
+    "resumen": 0,
+    "total": 14414,
+    "costo_usd": 0.0014714
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 336,
+    "resultados": 14049,
+    "resumen": 0,
+    "total": 14469,
+    "costo_usd": 0.0014769
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 391,
+    "resultados": 14049,
+    "resumen": 0,
+    "total": 14524,
+    "costo_usd": 0.0014824
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 443,
+    "resultados": 14049,
+    "resumen": 0,
+    "total": 14576,
+    "costo_usd": 0.0014876
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 495,
+    "resultados": 14049,
+    "resumen": 0,
+    "total": 14628,
+    "costo_usd": 0.0014928
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 550,
+    "resultados": 14049,
+    "resumen": 0,
+    "total": 14683,
+    "costo_usd": 0.0014983
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 560,
+    "resultados": 19469,
+    "resumen": 0,
+    "total": 20113,
+    "costo_usd": 0.0020413
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 604,
+    "resultados": 19469,
+    "resumen": 0,
+    "total": 20157,
+    "costo_usd": 0.0020457
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 613,
+    "resultados": 116720,
+    "resumen": 0,
+    "total": 117417,
+    "costo_usd": 0.0588585
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 653,
+    "resultados": 116720,
+    "resumen": 0,
+    "total": 117457,
+    "costo_usd": 0.0588785
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 714,
+    "resultados": 116720,
+    "resumen": 0,
+    "total": 117518,
+    "costo_usd": 0.058909
+   }
+  ],
+  "recortar": [
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 55,
+    "resultados": 0,
+    "resumen": 0,
+    "total": 139,
+    "costo_usd": 4.39e-05
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 106,
+    "resultados": 5420,
+    "resumen": 0,
+    "total": 5610,
+    "costo_usd": 0.000591
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 159,
+    "resultados": 5420,
+    "resumen": 0,
+    "total": 5663,
+    "costo_usd": 0.0005963
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 210,
+    "resultados": 5420,
+    "resumen": 0,
+    "total": 5714,
+    "costo_usd": 0.0006014
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 79,
+    "resultados": 6119,
+    "resumen": 0,
+    "total": 6282,
+    "costo_usd": 0.0006582
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 126,
+    "resultados": 6119,
+    "resumen": 0,
+    "total": 6329,
+    "costo_usd": 0.0006629
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 92,
+    "resultados": 8629,
+    "resumen": 0,
+    "total": 8805,
+    "costo_usd": 0.0009105
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 84,
+    "resultados": 2510,
+    "resumen": 0,
+    "total": 2678,
+    "costo_usd": 0.0002978
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 139,
+    "resultados": 2510,
+    "resumen": 0,
+    "total": 2733,
+    "costo_usd": 0.0003033
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 133,
+    "resultados": 0,
+    "resumen": 0,
+    "total": 217,
+    "costo_usd": 5.17e-05
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 185,
+    "resultados": 0,
+    "resumen": 0,
+    "total": 269,
+    "costo_usd": 5.69e-05
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 182,
+    "resultados": 0,
+    "resumen": 0,
+    "total": 266,
+    "costo_usd": 5.66e-05
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 134,
+    "resultados": 5420,
+    "resumen": 0,
+    "total": 5638,
+    "costo_usd": 0.0005938
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 126,
+    "resultados": 5420,
+    "resumen": 0,
+    "total": 5630,
+    "costo_usd": 0.000593
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 82,
+    "resultados": 102671,
+    "resumen": 0,
+    "total": 102837,
+    "costo_usd": 0.0515685
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 69,
+    "resultados": 97251,
+    "resumen": 0,
+    "total": 97404,
+    "costo_usd": 0.0097704
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 130,
+    "resultados": 97251,
+    "resumen": 0,
+    "total": 97465,
+    "costo_usd": 0.0097765
+   }
+  ],
+  "resumir": [
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 55,
+    "resultados": 0,
+    "resumen": 0,
+    "total": 139,
+    "costo_usd": 4.39e-05
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 106,
+    "resultados": 5420,
+    "resumen": 0,
+    "total": 5610,
+    "costo_usd": 0.000591
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 159,
+    "resultados": 5420,
+    "resumen": 0,
+    "total": 5663,
+    "costo_usd": 0.0005963
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 210,
+    "resultados": 5420,
+    "resumen": 0,
+    "total": 5714,
+    "costo_usd": 0.0006014
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 63,
+    "resultados": 6119,
+    "resumen": 191,
+    "total": 6457,
+    "costo_usd": 0.0006757
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 110,
+    "resultados": 6119,
+    "resumen": 191,
+    "total": 6504,
+    "costo_usd": 0.0006804
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 59,
+    "resultados": 2510,
+    "resumen": 191,
+    "total": 2844,
+    "costo_usd": 0.0003144
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 114,
+    "resultados": 2510,
+    "resumen": 191,
+    "total": 2899,
+    "costo_usd": 0.0003199
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 169,
+    "resultados": 2510,
+    "resumen": 191,
+    "total": 2954,
+    "costo_usd": 0.0003254
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 221,
+    "resultados": 2510,
+    "resumen": 191,
+    "total": 3006,
+    "costo_usd": 0.0003306
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 273,
+    "resultados": 2510,
+    "resumen": 191,
+    "total": 3058,
+    "costo_usd": 0.0003358
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 328,
+    "resultados": 2510,
+    "resumen": 191,
+    "total": 3113,
+    "costo_usd": 0.0003413
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 65,
+    "resultados": 5420,
+    "resumen": 191,
+    "total": 5760,
+    "costo_usd": 0.000606
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 109,
+    "resultados": 5420,
+    "resumen": 191,
+    "total": 5804,
+    "costo_usd": 0.0006104
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 53,
+    "resultados": 97251,
+    "resumen": 191,
+    "total": 97579,
+    "costo_usd": 0.0097879
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 49,
+    "resultados": 97251,
+    "resumen": 191,
+    "total": 97575,
+    "costo_usd": 0.0097875
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 101,
+    "resultados": 0,
+    "resumen": 191,
+    "total": 376,
+    "costo_usd": 6.76e-05
+   }
+  ],
+  "limitar": [
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 55,
+    "resultados": 0,
+    "resumen": 0,
+    "total": 139,
+    "costo_usd": 4.39e-05
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 106,
+    "resultados": 796,
+    "resumen": 0,
+    "total": 986,
+    "costo_usd": 0.0001286
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 159,
+    "resultados": 796,
+    "resumen": 0,
+    "total": 1039,
+    "costo_usd": 0.0001339
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 210,
+    "resultados": 796,
+    "resumen": 0,
+    "total": 1090,
+    "costo_usd": 0.000139
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 222,
+    "resultados": 1492,
+    "resumen": 0,
+    "total": 1798,
+    "costo_usd": 0.0002098
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 269,
+    "resultados": 1492,
+    "resumen": 0,
+    "total": 1845,
+    "costo_usd": 0.0002145
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 281,
+    "resultados": 2128,
+    "resumen": 0,
+    "total": 2493,
+    "costo_usd": 0.0002793
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 336,
+    "resultados": 2128,
+    "resumen": 0,
+    "total": 2548,
+    "costo_usd": 0.0002848
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 391,
+    "resultados": 2128,
+    "resumen": 0,
+    "total": 2603,
+    "costo_usd": 0.0002903
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 443,
+    "resultados": 2128,
+    "resumen": 0,
+    "total": 2655,
+    "costo_usd": 0.0002955
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 495,
+    "resultados": 2128,
+    "resumen": 0,
+    "total": 2707,
+    "costo_usd": 0.0003007
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 550,
+    "resultados": 2128,
+    "resumen": 0,
+    "total": 2762,
+    "costo_usd": 0.0003062
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 560,
+    "resultados": 2924,
+    "resumen": 0,
+    "total": 3568,
+    "costo_usd": 0.0003868
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 604,
+    "resultados": 2924,
+    "resumen": 0,
+    "total": 3612,
+    "costo_usd": 0.0003912
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 613,
+    "resultados": 3593,
+    "resumen": 0,
+    "total": 4290,
+    "costo_usd": 0.000459
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 653,
+    "resultados": 3593,
+    "resumen": 0,
+    "total": 4330,
+    "costo_usd": 0.000463
+   },
+   {
+    "instrucciones": 54,
+    "memoria": 30,
+    "conversacion": 714,
+    "resultados": 3593,
+    "resumen": 0,
+    "total": 4391,
+    "costo_usd": 0.0004691
+   }
+  ]
+ }
+}
