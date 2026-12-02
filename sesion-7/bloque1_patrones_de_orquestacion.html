@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 7 · Bloque 1: patrones de orquestación</title>
+<script src="assets/js/tema.js"></script>
+<link rel="stylesheet" href="assets/vendor/reveal.js-6.0.2/reset.css">
+<link rel="stylesheet" href="assets/vendor/reveal.js-6.0.2/reveal.css">
+<link rel="stylesheet" href="assets/css/tema-agentes.css">
+<link rel="stylesheet" href="assets/css/sesion7.css">
+</head>
+<body>
+<a class="boton-indice" href="index.html" data-con-tema data-enlace-indice aria-label="Volver al índice de la sesión">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>Índice</a>
+<div class="reveal" data-total-min="60">
+<div class="slides">
+
+<!-- 1. Portada -->
+<section data-min="0.5">
+  <div class="columnas c-60-40" style="height:100%; align-items:center">
+    <div class="portada">
+      <span class="antetitulo">Sesión 7 · Bloque 1</span>
+      <h1>Patrones de orquestación</h1>
+      <p class="subtitulo">De un agente a varias piezas que trabajan juntas. Cinco patrones, varios agentes y lo que cuesta cada uno.</p>
+      <div class="meta"><span class="etiqueta">60 minutos</span><span class="etiqueta violeta">Club de lectura al final</span><span class="etiqueta exito">Después: Laboratorio 7A</span></div>
+    </div>
+    <div class="supervisor3d-envoltura" aria-label="Un supervisor arriba y tres subagentes abajo, en tres dimensiones">
+      <div class="supervisor3d">
+        <div class="pieza jefe" style="--c: var(--acento)">Supervisor</div>
+        <div class="pieza sub s1" style="--c: var(--acento-2)">Subagente</div>
+        <div class="pieza sub s2" style="--c: var(--acento-2)">Subagente</div>
+        <div class="pieza sub s3" style="--c: var(--acento-2)">Subagente</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: hoy pasamos de un agente a varias piezas que trabajan juntas. Eso es orquestar.</p>
+    <p>La figura muestra un supervisor arriba y sus subagentes abajo. Es una de las formas que vamos a ver.</p>
+    <p>El ejemplo de hoy es el asistente de ingeniería de FotoNube, la app de fotos ficticia del curso.</p>
+    <p>Minuto acumulado: 0.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 2. El mapa de la sesión -->
+<section data-min="1.5" class="diapo-programa">
+  <span class="antetitulo">Apertura · El mapa de la sesión</span>
+  <h2>El agente completo, pieza por pieza</h2>
+  <p class="chico texto-suave" style="margin:-4px 0 6px">En el bloque 4.2 viste el espectro: de un flujo fijo a un agente que decide. Hoy, cómo se combinan.</p>
+  <div class="programa" data-programa="mapa-71"></div>
+  <aside class="notes">
+    <p>Qué decir: en el bloque 4.2 viste el espectro de autonomía. Va de un flujo fijo a un agente que decide cada paso.</p>
+    <p>Este es el mapa de la sesión 7: el agente completo. Un pedido pasa por un filtro, un enrutador, un supervisor y sus subagentes.</p>
+    <p>Antes de escribir, aprueba una persona. La respuesta sale por otro filtro. Alrededor está el contexto de la sesión 6.</p>
+    <p>Clic 1: hoy iluminamos el enrutador y los subagentes. El bloque 7.2 ilumina los filtros y la aprobación.</p>
+    <p>Minuto acumulado: 2 de 60.</p>
+  </aside>
+</section>
+
+<!-- 3. Flujos y agentes -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Cinco patrones de flujos</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="enrutador"></div></div>
+  <h2>Flujos y agentes, según Anthropic</h2>
+  <div class="columnas" style="align-items:stretch; margin-top:10px">
+    <div class="tarjeta acento">
+      <h3>Flujo (workflow)</h3>
+      <p class="mediano">El código decide el camino. Los LLM y las herramientas siguen rutas fijas.</p>
+      <p class="chico texto-suave">«…orchestrated through predefined code paths.»</p>
+    </div>
+    <div class="tarjeta acento-2 fragment surgir">
+      <h3>Agente</h3>
+      <p class="mediano">El modelo decide su propio proceso y qué herramientas usa.</p>
+      <p class="chico texto-suave">«…LLMs dynamically direct their own processes and tool usage…»</p>
+    </div>
+  </div>
+  <p class="mediano fragment surgir" style="margin-top:18px">Los cinco patrones de hoy son flujos. El club del bloque 4.1 ya los discutió: hoy vemos su mecanismo.</p>
+  <p class="credito">Schluntz y Zhang (2024, 19 de diciembre), <em>Building effective agents</em>. Anthropic. <a href="https://www.anthropic.com/research/building-effective-agents">anthropic.com</a></p>
+  <aside class="notes">
+    <p>Qué decir: Anthropic separa dos tipos de sistemas. En un flujo, el código decide el camino.</p>
+    <p>Clic 1: en un agente, el modelo decide su proceso y sus herramientas en cada paso.</p>
+    <p>Clic 2: los cinco patrones de hoy son flujos. Los discutieron en el club del bloque 4.1. Hoy vemos cómo funcionan.</p>
+    <p>La página se publicó el 19 de diciembre de 2024. En 2026 Anthropic le agregó una nota y cambió los modelos de un ejemplo. Los patrones no cambiaron.</p>
+    <p>Minuto acumulado: 3.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 4. El ejemplo de la sesión -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Cinco patrones de flujos</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="enrutador"></div></div>
+  <h2>El ejemplo: el asistente de ingeniería de FotoNube</h2>
+  <p class="mediano" style="margin-bottom:10px">Atiende pedidos del equipo de FotoNube, una app de fotos ficticia. Cada pedido tiene su ruta y su resultado esperados.</p>
+  <table class="tabla-datos tabla-casos" style="font-size:18px">
+    <thead><tr><th>Pedido</th><th>Ruta</th><th>Resultado esperado</th></tr></thead>
+    <tbody>
+      <tr class="fragment surgir"><td>P-01 · La prueba test_subir_lote falla en main desde el último commit. ¿Qué la rompe?</td><td>Código</td><td>El commit que la rompió, y por qué</td></tr>
+      <tr class="fragment surgir"><td>P-02 · Escribe la entrada del CHANGELOG de la versión 4.3.</td><td>Documentación</td><td>Una entrada con los dos cambios</td></tr>
+      <tr class="fragment surgir"><td>P-03 · ¿Qué versión de la API está en producción y cuál en staging?</td><td>Despliegue</td><td>Las dos versiones, con su ambiente</td></tr>
+      <tr class="fragment surgir"><td>P-04 · Arregla lo de ayer.</td><td>Respaldo</td><td>Pide aclarar, sin adivinar</td></tr>
+    </tbody>
+  </table>
+  <aside class="notes">
+    <p>Qué decir: el ejemplo de hoy es un asistente para el equipo de ingeniería de FotoNube. FotoNube es ficticia.</p>
+    <p>Clic 1 a 3: pedidos de código, de documentación y de despliegue. Cada uno trae su ruta y su resultado esperados, como pide el Anexo J.</p>
+    <p>Clic 4: un pedido ambiguo. No tiene ruta clara, así que va a la ruta de respaldo, que pide aclarar.</p>
+    <p>Son cuatro de los ocho pedidos del ejemplo. El Laboratorio 7A usa los mismos.</p>
+    <p>Minuto acumulado: 5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 5. Los cinco patrones, en las figuras de Anthropic -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Cinco patrones de flujos</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="enrutador"></div></div>
+  <h2>Cinco patrones de flujos</h2>
+  <div class="galeria-patrones">
+    <figure class="fragment surgir"><img src="assets/img/anthropic_encadenamiento.png" alt="Encadenamiento: una llamada tras otra, con una puerta que revisa el paso intermedio"><figcaption>Encadenamiento</figcaption></figure>
+    <figure class="fragment surgir"><img src="assets/img/anthropic_enrutamiento.png" alt="Enrutamiento: un enrutador manda la entrada a una de tres llamadas"><figcaption>Enrutamiento</figcaption></figure>
+    <figure class="fragment surgir"><img src="assets/img/anthropic_paralelizacion.png" alt="Paralelización: tres llamadas a la vez, unidas por un agregador"><figcaption>Paralelización</figcaption></figure>
+    <figure class="fragment surgir"><img src="assets/img/anthropic_orquestador.png" alt="Orquestador con trabajadores: un orquestador reparte subtareas y un sintetizador las une"><figcaption>Orquestador con trabajadores</figcaption></figure>
+    <figure class="fragment surgir"><img src="assets/img/anthropic_evaluador.png" alt="Evaluador con optimizador: un generador propone y un evaluador acepta o devuelve comentarios"><figcaption>Evaluador con optimizador</figcaption></figure>
+  </div>
+  <p class="credito">Figuras de Schluntz y Zhang (2024), <em>Building effective agents</em>. Anthropic. <a href="https://www.anthropic.com/research/building-effective-agents">anthropic.com</a>. Derechos reservados de Anthropic: uso educativo con crédito.</p>
+  <aside class="notes">
+    <p>Qué decir: estos son los diagramas originales de los cinco patrones.</p>
+    <p>Clic 1: encadenamiento. Cada llamada procesa la salida de la anterior. La puerta (gate) revisa un paso intermedio.</p>
+    <p>Clic 2: enrutamiento. Un clasificador manda cada entrada a una tarea especializada.</p>
+    <p>Clic 3: paralelización. Varias llamadas a la vez; un agregador une los resultados.</p>
+    <p>Clic 4: orquestador con trabajadores. Un modelo central decide las subtareas y las reparte.</p>
+    <p>Clic 5: evaluador con optimizador. Uno propone y otro evalúa, en un ciclo.</p>
+    <p>Minuto acumulado: 7 de 60.</p>
+  </aside>
+</section>
+
+<!-- 6. Programa: cinco patrones -->
+<section data-min="6.5" class="diapo-programa">
+  <span class="antetitulo">Parte 1 · Cinco patrones de flujos · Programa</span>
+  <h2>Cinco patrones, con pedidos de FotoNube</h2>
+  <div class="programa" data-programa="cinco-patrones"></div>
+  <aside class="notes">
+    <p>Qué decir: ahora cada patrón como un grafo, y un pedido del ejemplo que lo recorre.</p>
+    <p>Estado inicial: las cinco tarjetas con su «cuándo conviene».</p>
+    <p>Clic 1: encadenamiento. Las notas de la versión 4.3: leer los commits, revisar en la puerta, agrupar y escribir. Cambia latencia por exactitud.</p>
+    <p>Clic 2: enrutamiento. Cada pedido va a su ruta. Junto a cada ruta, los pedidos reales: los ocho, tres veces cada uno, 24 de 24.</p>
+    <p>Clic 3: paralelización. El pull request 812 se revisa en seguridad, pruebas y estilo a la vez. La variante de votación repite la misma tarea.</p>
+    <p>Clic 4: orquestador con trabajadores. Las subtareas no se saben de antemano: el orquestador las decide. Por eso las flechas van punteadas.</p>
+    <p>Clic 5: evaluador con optimizador. Dos flechas separadas: la propuesta va, y vuelve rechazada con comentarios. Termina cuando el evaluador acepta.</p>
+    <p>Las definiciones y los «cuándo» son de Anthropic (2024). Los pedidos son ilustrativos, salvo las rutas del enrutador.</p>
+    <p>Minuto acumulado: 13.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 7. La arista del enrutador -->
+<section data-min="2.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 1 · Cinco patrones de flujos</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="enrutador"></div></div>
+  <h2>En LangGraph: la arista del enrutador</h2>
+  <pre class="codigo-figura">grafo = <span class="f">StateGraph</span>(Estado)
+grafo.add_node(<span class="s">"clasificar"</span>, clasificar)          <span class="c"># el modelo elige la ruta</span>
+grafo.add_edge(START, <span class="s">"clasificar"</span>)
+grafo.<span class="marca">add_conditional_edges</span>(<span class="s">"clasificar"</span>, <span class="k">lambda</span> estado: estado[<span class="s">"ruta"</span>],
+                            [<span class="s">"codigo"</span>, <span class="s">"documentacion"</span>, <span class="s">"despliegue"</span>, <span class="s">"respaldo"</span>])</pre>
+  <div class="columnas" style="margin-top:16px; align-items:center">
+    <p class="mediano fragment surgir">La arista condicional lee la ruta del estado y elige el nodo siguiente.</p>
+    <p class="mediano fragment surgir">Los ocho pedidos, tres veces cada uno: 24 de 24 rutas correctas. <span class="marca-real en-diapositiva">Real · Claude Haiku 5.5 · 2026-12-02</span></p>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: cada patrón es un StateGraph de LangGraph. Leamos el del enrutador; no hace falta escribirlo.</p>
+    <p>El nodo clasificar llama al modelo con una salida estructurada: una de cuatro rutas.</p>
+    <p>Clic 1: la arista condicional lee la ruta del estado y elige a dónde sigue el grafo. Es la arista del bloque 4.2.</p>
+    <p>Clic 2: en una corrida real, los ocho pedidos fueron tres veces cada uno a su ruta esperada. 24 de 24, por USD 0.0022.</p>
+    <p>Son pocos casos, y fáciles. El Laboratorio 7A agrega un pedido ambiguo y mide.</p>
+    <p>Fuente: documentación de LangGraph, «Workflows and agents». El código corre con las versiones del curso: ejemplos/figuras_s7.py.</p>
+    <p>Minuto acumulado: 16 de 60.</p>
+  </aside>
+</section>
+
+<!-- 8. Tres formas de coordinar agentes -->
+<section>
+  <section data-min="2.5" class="diapo-programa">
+    <div class="barra-parte"><span class="antetitulo">Parte 2 · Varios agentes</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="subagentes"></div></div>
+    <h2>Tres formas de coordinar agentes</h2>
+    <div class="programa" data-programa="tres-formas"></div>
+    <div class="columnas-3 chico" style="gap:18px">
+      <p class="fragment surgir">El supervisor llama a cada subagente como una herramienta y combina lo que recibe.</p>
+      <p class="fragment surgir">En un traspaso, un agente le pasa la conversación a otro, que sigue con quien pregunta.</p>
+      <p class="fragment surgir">Un enrutador clasifica el pedido y lo manda a un agente especializado.</p>
+    </div>
+    <p class="chico texto-suave fragment surgir" style="margin-top:6px">A2A conecta agentes de distintos proveedores, como viste en la sesión 1. El curso no lo usa.</p>
+    <aside class="notes">
+      <p>Qué decir: tres formas de coordinar varios agentes. Los nombres son los de la documentación de LangChain.</p>
+      <p>Clic 1: subagentes. LangChain llama supervisor al agente principal: «often referred to as a supervisor». Cada subagente es una herramienta.</p>
+      <p>Clic 2: traspaso (handoff). Un agente le pasa el control a otro, que habla con el usuario. El término viene de OpenAI.</p>
+      <p>Clic 3: enrutador. Un paso clasifica y despacha. LangChain aclara que no es un supervisor: no mantiene la conversación.</p>
+      <p>Clic 4: A2A es el protocolo abierto entre agentes. Su sitio lo describe como «An open protocol enabling communication and interoperability between opaque agentic applications».</p>
+      <p>LangChain nombra otros dos patrones: skills y custom workflow. El paquete langgraph-supervisor ya no se mantiene.</p>
+      <p>Minuto acumulado: 18.5 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0">
+    <span class="antetitulo">Para consultar · La documentación</span>
+    <h2>Varios agentes, en la documentación de LangChain</h2>
+    <figure class="figura captura" style="max-width:900px; margin:0 auto">
+      <img src="assets/img/captura_langchain_multiagente.jpg" alt="Captura de la página Multi-agent de la documentación de LangChain">
+    </figure>
+    <p class="credito">Captura de <a href="https://docs.langchain.com/oss/python/langchain/multi-agent">docs.langchain.com</a>, 2 de diciembre de 2026. Repositorio langchain-ai/docs, licencia MIT.</p>
+    <aside class="notes"><p>Diapositiva de consulta, sin tiempo de clase. La página abre así: «not every complex task requires this approach». Agrega que un solo agente, con buenas herramientas y un buen prompt, «can often achieve similar results».</p></aside>
+  </section>
+  <section data-min="0">
+    <span class="antetitulo">Para consultar · OpenAI (2025)</span>
+    <h2>Los mismos patrones, en la guía de OpenAI</h2>
+    <div style="display:grid; gap:10px; max-width:760px; margin:0 auto">
+      <figure class="figura figura-papel"><img src="assets/img/openai_manager.png" alt="Patrón manager de OpenAI: un manager reparte tareas a tres agentes de traducción"><figcaption>Manager: agentes como herramientas (p. 18)</figcaption></figure>
+      <figure class="figura figura-papel"><img src="assets/img/openai_descentralizado.png" alt="Patrón descentralizado de OpenAI: un agente de triaje pasa el pedido a otro agente"><figcaption>Descentralizado: agentes que se traspasan el pedido (p. 21)</figcaption></figure>
+    </div>
+    <p class="credito">OpenAI (2025). <em>A practical guide to building agents</em>, pp. 18 y 21. <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">cdn.openai.com</a>. Derechos reservados de OpenAI: uso educativo con crédito.</p>
+    <aside class="notes"><p>Diapositiva de consulta, sin tiempo de clase. OpenAI llama manager al supervisor y decentralized al traspaso: «Handoffs are a one way transfer that allow an agent to delegate to another agent».</p></aside>
+  </section>
+</section>
+
+<!-- 9. Programa: supervisor y subagentes -->
+<section data-min="4.5" class="diapo-programa">
+  <span class="antetitulo">Parte 2 · Varios agentes · Programa</span>
+  <h2>Supervisor y subagentes, en una corrida real</h2>
+  <div class="programa" data-programa="supervisor"></div>
+  <aside class="notes">
+    <p>Qué decir: un pedido real del ejemplo: ¿por qué subió la latencia de la subida de fotos después del despliegue de ayer?</p>
+    <p>Clic 1: el pedido llega al supervisor. Es el único agente que habla con quien pregunta.</p>
+    <p>Clic 2: el supervisor delega. Le escribe un encargo al revisor de registros y, después, otro al revisor de cambios.</p>
+    <p>Clic 3: cada subagente trabaja con su propio contexto. El de registros leyó 150 líneas; el supervisor solo ve su resumen. Es aislar, de la sesión 6.</p>
+    <p>Clic 4: el supervisor combina los resúmenes y responde. La 4.3.0 manda cada foto en su propia llamada, y eso dispara el límite.</p>
+    <p>Clic 5: el contador. Los tres agentes juntos: 7 llamadas y unos 20 000 tokens. Un solo agente, con las mismas herramientas: 3 llamadas y unos 13 600.</p>
+    <p>Datos reales del 2 de diciembre de 2026, con Claude Haiku 5.5. Es una corrida de tres; las otras dieron 12 638 y 13 604 tokens.</p>
+    <p>Minuto acumulado: 23 de 60.</p>
+  </aside>
+</section>
+
+<!-- 10. Lo que ve cada agente -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · Varios agentes</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="subagentes"></div></div>
+  <h2>Lo que ve cada agente</h2>
+  <div class="columnas" style="align-items:stretch">
+    <div class="tarjeta acento-2"><h3>El subagente</h3><p class="mediano">Empieza con un contexto limpio. Solo recibe el encargo.</p><p class="chico texto-suave">«…each subagent invocation works in a clean context window…»</p></div>
+    <div class="tarjeta acento fragment surgir"><h3>El supervisor</h3><p class="mediano">Solo ve el mensaje final del subagente.</p><p class="chico texto-suave">«…the supervisor only sees the final output.»</p></div>
+  </div>
+  <p class="mediano fragment surgir" style="margin-top:16px">En la corrida: el supervisor leyó 4 616 tokens; el revisor de registros, 14 161. <span class="marca-real en-diapositiva">Real · Claude Haiku 5.5</span></p>
+  <p class="credito">LangChain, documentación, <a href="https://docs.langchain.com/oss/python/langchain/multi-agent/subagents">Subagents</a>. Consulta: 2 de diciembre de 2026.</p>
+  <aside class="notes">
+    <p>Qué decir: lo que cada agente tiene en su contexto decide lo que puede hacer.</p>
+    <p>El subagente no recuerda nada: cada llamada empieza limpia. Solo sabe lo que dice su encargo.</p>
+    <p>Clic 1: el supervisor solo ve lo que el subagente pone en su mensaje final. Si el dato no está ahí, se pierde.</p>
+    <p>Clic 2: en la corrida real, el supervisor nunca leyó las 150 líneas de registro. Las leyó el subagente, y devolvió un resumen.</p>
+    <p>Minuto acumulado: 24 de 60.</p>
+  </aside>
+</section>
+
+<!-- 11. El código: un subagente como herramienta -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 2 · Varios agentes</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="subagentes"></div></div>
+  <h2>Un subagente, usado como herramienta</h2>
+  <pre class="codigo-figura">revisor = <span class="f">create_agent</span>(modelo, tools=[buscar_en_registros], system_prompt=INSTRUCCIONES_REVISOR)
+<span class="k">@tool</span>(<span class="s">"revisar_registros"</span>, description=<span class="s">"Revisa los registros de producción y devuelve un resumen corto"</span>)
+<span class="k">def</span> <span class="f">revisar_registros</span>(pedido: str) -> str:
+    <span class="k">return</span> revisor.invoke({<span class="s">"messages"</span>: [{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: pedido}]})[<span class="s">"messages"</span>][-1].content
+supervisor = <span class="f">create_agent</span>(modelo, tools=[<span class="marca">revisar_registros</span>, revisar_cambios])</pre>
+  <div class="columnas-3" style="margin-top:16px">
+    <p class="mediano fragment surgir"><b>El subagente</b> es un agente completo, con sus herramientas.</p>
+    <p class="mediano fragment surgir"><b>La herramienta</b> le pasa el encargo y devuelve su última respuesta.</p>
+    <p class="mediano fragment surgir"><b>El nombre y la descripción</b> guían al supervisor, como en el bloque 5.1.</p>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: así se usa un subagente como herramienta. Es la forma de la documentación de LangChain, con nuestros nombres.</p>
+    <p>Clic 1: el revisor es un agente con su herramienta de búsqueda.</p>
+    <p>Clic 2: la herramienta revisar_registros le pasa el encargo y devuelve solo su mensaje final.</p>
+    <p>Clic 3: el supervisor elige subagentes por su nombre y su descripción. La documentación los llama «prompting levers».</p>
+    <p>El código corre con las versiones del curso: ejemplos/figuras_s7.py. El Laboratorio 7A trae este patrón listo.</p>
+    <p>Minuto acumulado: 26 de 60.</p>
+  </aside>
+</section>
+
+<!-- 12. Anthropic (2025): varios agentes para investigar -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · ¿Uno o varios?</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="subagentes"></div></div>
+  <h2>Lo que se gana: el sistema de investigación de Anthropic</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <figure class="figura figura-papel" style="margin:0"><img src="assets/img/anthropic_investigacion_arquitectura.png" alt="Arquitectura del sistema de investigación de Anthropic: un agente líder crea subagentes de búsqueda que trabajan en paralelo"></figure>
+    <div style="display:grid; gap:10px">
+      <div class="cifra-grande fragment surgir"><b>+90.2 %</b><span>sobre un solo agente, en su evaluación interna de investigación</span></div>
+      <div class="cifra-grande alerta fragment surgir"><b>15 ×</b><span>los tokens de un chat. Un solo agente usa unos 4 ×</span></div>
+    </div>
+  </div>
+  <p class="credito">Hadfield et al. (2025, 13 de junio), <em>How we built our multi-agent research system</em>. Anthropic. <a href="https://www.anthropic.com/research/multi-agent-research-system">anthropic.com</a>. Figura con derechos reservados de Anthropic: uso educativo con crédito.</p>
+  <aside class="notes">
+    <p>Qué decir: un caso de éxito con fuente primaria. Anthropic construyó un sistema de investigación con varios agentes.</p>
+    <p>Un agente líder, Claude Opus 4, crea subagentes Claude Sonnet 4 que buscan en paralelo.</p>
+    <p>Clic 1: superó en un 90.2 % a un solo agente Opus 4, en su evaluación interna de investigación. Brilla en preguntas amplias, con muchas direcciones a la vez.</p>
+    <p>Clic 2: el precio. Un agente usa unas 4 veces los tokens de un chat; varios agentes, unas 15 veces. Es la cifra de la sesión 1.</p>
+    <p>Su propio análisis: el uso de tokens explica el 80 % de la varianza en BrowseComp.</p>
+    <p>Minuto acumulado: 28 de 60.</p>
+  </aside>
+</section>
+
+<!-- 13. Cognition (2025): un solo hilo -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · ¿Uno o varios?</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="subagentes"></div></div>
+  <h2>La objeción: Cognition prefiere un solo hilo</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <div class="figuras-par">
+      <figure class="figura figura-papel"><img src="assets/img/cognition_poco_confiable.png" alt="Diagrama de Cognition: un agente parte la tarea en dos subagentes que no comparten contexto; casi seguro poco confiable"><figcaption>«Almost Surely Unreliable»</figcaption></figure>
+      <figure class="figura figura-papel fragment surgir"><img src="assets/img/cognition_simple_confiable.png" alt="Diagrama de Cognition: un solo agente hace las subtareas una tras otra; simple y confiable"><figcaption>«Simple &amp; Reliable»</figcaption></figure>
+    </div>
+    <ol class="pasos-ficha">
+      <li><b>Comparte el contexto:</b> las trazas completas, no solo los mensajes.</li>
+      <li class="fragment surgir"><b>Las acciones llevan decisiones implícitas.</b> Si chocan, el resultado es malo.</li>
+    </ol>
+  </div>
+  <p class="credito">Yan (2025, 12 de junio), <em>Don’t Build Multi-Agents</em>. Cognition. <a href="https://cognition.com/blog/dont-build-multi-agents">cognition.com</a>. Figuras con derechos reservados: uso educativo con crédito.</p>
+  <aside class="notes">
+    <p>Qué decir: Cognition construye agentes de código. Su argumento: varios agentes en paralelo son frágiles.</p>
+    <p>Primer principio: «Share context, and share full agent traces, not just individual messages».</p>
+    <p>Clic 1: la figura de la derecha, un solo hilo que hace las subtareas en orden: «Simple &amp; Reliable».</p>
+    <p>Clic 2: segundo principio: «Actions carry implicit decisions, and conflicting decisions carry bad results». Su ejemplo: dos subagentes que hacen un juego en estilos que no combinan.</p>
+    <p>En abril de 2026 Cognition matizó: funcionan los subagentes que aportan información, si la escritura queda en un solo hilo.</p>
+    <p>Minuto acumulado: 29.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 14. La corrida real: delegar sin contexto -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · ¿Uno o varios?</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="subagentes"></div></div>
+  <h2>En el ejemplo: delegar sin pasar el contexto</h2>
+  <table class="tabla-datos" style="font-size:19px">
+    <thead><tr><th>Configuración</th><th>Encontró la causa</th><th>Llamadas</th><th>Tokens</th></tr></thead>
+    <tbody>
+      <tr class="fragment surgir"><td>Supervisor que delega en paralelo, sin pasar la versión</td><td><span class="riesgo alto">0 de 3</span></td><td>5</td><td>15 772 a 20 862</td></tr>
+      <tr class="fragment surgir"><td>Supervisor que le pasa la versión al revisor de cambios</td><td><span class="riesgo bajo">3 de 3</span></td><td>7</td><td>12 638 a 20 459</td></tr>
+      <tr class="fragment surgir"><td>Un solo agente, con las dos herramientas</td><td><span class="riesgo bajo">3 de 3</span></td><td>3</td><td>13 499 a 13 619</td></tr>
+    </tbody>
+  </table>
+  <p class="mediano fragment surgir" style="margin-top:14px">Sin la versión, el revisor de cambios no supo qué revisar. Y el supervisor no lo adivinó. <span class="marca-real en-diapositiva">Real · Claude Haiku 5.5 · 2026-12-02</span></p>
+  <aside class="notes">
+    <p>Qué decir: probamos el primer principio de Cognition con el ejemplo. Tres configuraciones, tres corridas cada una.</p>
+    <p>Clic 1: el supervisor delegó en los dos revisores a la vez. El de cambios no sabía la versión y la pidió. Ninguna corrida encontró la causa.</p>
+    <p>Clic 2: con una regla en sus instrucciones, el supervisor delega primero en el de registros. Después le pasa la versión al de cambios. Tres de tres.</p>
+    <p>Clic 3: un solo agente, con las mismas dos herramientas, también acertó tres de tres. Con menos llamadas.</p>
+    <p>Clic 4: es la lección de Anthropic: enséñale al orquestador a delegar. Cada encargo lleva lo que el subagente necesita.</p>
+    <p>Es un solo pedido y tres corridas: es un ejemplo, no una prueba. Costo de las nueve corridas: unos USD 0.018.</p>
+    <p>Minuto acumulado: 31 de 60.</p>
+  </aside>
+</section>
+
+<!-- 15. Cemri et al. (2025): 14 modos de fallo -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · ¿Uno o varios?</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="subagentes"></div></div>
+  <h2>Por qué fallan los sistemas de varios agentes</h2>
+  <div class="columnas c-60-40" style="align-items:center">
+    <figure class="figura figura-papel" style="margin:0"><img src="assets/img/cemri_mast.png" alt="Taxonomía MAST de Cemri et al.: catorce modos de fallo en tres categorías, con su porcentaje"></figure>
+    <div style="display:grid; gap:10px">
+      <div class="cifra-grande fragment surgir"><b>44.2 %</b><span>Diseño del sistema: instrucciones o roles mal especificados</span></div>
+      <div class="cifra-grande fragment surgir"><b>32.3 %</b><span>Desalineación entre agentes: la información no fluye</span></div>
+      <div class="cifra-grande fragment surgir"><b>23.5 %</b><span>Verificación: nadie revisa, o revisa mal</span></div>
+    </div>
+  </div>
+  <p class="credito">Cemri et al. (2025), <em>Why Do Multi-Agent LLM Systems Fail?</em> NeurIPS 2025, figura 1. <a href="https://arxiv.org/abs/2503.13657">arxiv.org</a>. Licencia CC BY-NC-ND 4.0.</p>
+  <aside class="notes">
+    <p>Qué decir: Cemri et al. analizaron 1 642 trazas de siete sistemas de varios agentes de código abierto.</p>
+    <p>Encontraron 14 modos de fallo en tres categorías. Esos sistemas fallaron entre el 41 % y el 86.7 % de las veces.</p>
+    <p>Clic 1: diseño. El más común: repetir pasos, el 15.7 %.</p>
+    <p>Clic 2: desalineación entre agentes. Por ejemplo, no pedir aclaración o perder el hilo de la tarea.</p>
+    <p>Clic 3: verificación. Terminar antes de tiempo o verificar mal.</p>
+    <p>La figura va sin modificar, como pide su licencia. Las cifras son de la versión 3 del artículo.</p>
+    <p>Minuto acumulado: 32.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 16. Leer en paralelo sí, escribir en paralelo no -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · ¿Uno o varios?</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="subagentes"></div></div>
+  <h2>La regla práctica: leer en paralelo sí, escribir no</h2>
+  <div class="columnas" style="align-items:stretch">
+    <div class="tarjeta exito"><h3>Leer en paralelo</h3><p class="mediano">Buscar, revisar y resumir. Si dos lecturas chocan, se descarta una.</p></div>
+    <div class="tarjeta alerta fragment surgir"><h3>Escribir en paralelo</h3><p class="mediano">Código o documentos. Si dos escrituras chocan, el resultado se rompe.</p></div>
+  </div>
+  <p class="chico texto-suave fragment surgir" style="margin-top:14px">«…read actions are inherently more parallelizable than write actions.»</p>
+  <p class="credito">Chase (2025, 16 de junio), <em>How and when to build multi-agent systems</em>. LangChain. <a href="https://www.langchain.com/blog/how-and-when-to-build-multi-agent-systems">langchain.com</a></p>
+  <aside class="notes">
+    <p>Qué decir: una regla que une a Anthropic y a Cognition. La formuló Harrison Chase, de LangChain.</p>
+    <p>Leer se reparte bien: el sistema de Anthropic busca en paralelo y escribe el informe en un solo agente.</p>
+    <p>Clic 1: escribir en paralelo exige compartir el contexto y unir las salidas. Chase: «conflicting write actions typically produce far worse outcomes».</p>
+    <p>Clic 2: la cita. Cognition llegó a lo mismo en 2026: «writes stay single-threaded».</p>
+    <p>Minuto acumulado: 33.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 17. La advertencia de método -->
+<section data-min="1">
+  <div class="barra-parte"><span class="antetitulo">Parte 3 · ¿Uno o varios?</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="subagentes"></div></div>
+  <h2>Antes de generalizar</h2>
+  <div class="nota-metodo recuadro grande-metodo" style="max-width:1000px">
+    <ul class="mediano">
+      <li>El 90.2 % sale de la evaluación interna de Anthropic. No es pública, y no compara con el mismo gasto de tokens.</li>
+      <li class="fragment surgir">Cemri et al. estudiaron siete sistemas de código abierto, con modelos de 2024 y 2025.</li>
+      <li class="fragment surgir">Nuestra corrida es un solo pedido, tres veces por configuración.</li>
+    </ul>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la advertencia de método va aparte. Cada cifra tiene sus límites.</p>
+    <p>El 90.2 % es una mejora relativa, en una evaluación que no conocemos. Gastó mucho más que un solo agente.</p>
+    <p>Clic 1: Cemri et al. estudiaron sistemas concretos. Otros diseños pueden fallar distinto.</p>
+    <p>Clic 2: nuestra corrida muestra el mecanismo, no una tasa. Para decidir en tu proyecto, mide con tus propios casos.</p>
+    <p>Hay estudios que encuentran que, con el mismo presupuesto de tokens, un solo agente iguala a varios.</p>
+    <p>Minuto acumulado: 34.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 18. Programa: la balanza -->
+<section data-min="1.5" class="diapo-programa">
+  <span class="antetitulo">Parte 3 · ¿Uno o varios? · Animación</span>
+  <h2>La balanza</h2>
+  <div class="programa" data-programa="balanza"></div>
+  <aside class="notes">
+    <p>Qué decir: pongamos en la balanza lo que se gana y lo que se paga con varios agentes.</p>
+    <p>Clic 1: se gana un contexto propio por subagente. Es aislar, de la sesión 6.</p>
+    <p>Clic 2: se paga en tokens: unas 15 veces los de un chat.</p>
+    <p>Clic 3: se gana amplitud y velocidad al leer en paralelo. Es donde Anthropic midió su mejora.</p>
+    <p>Clic 4: se pagan decisiones que chocan al escribir.</p>
+    <p>La conclusión: primero, un solo agente. OpenAI: «maximize a single agent’s capabilities first». Es el «empieza por lo más simple» de la sesión 1.</p>
+    <p>Minuto acumulado: 36 de 60.</p>
+  </aside>
+</section>
+
+<!-- 19. Programa: cuatro fallas de la orquestación -->
+<section data-min="4.5" class="diapo-programa">
+  <span class="antetitulo">Parte 4 · Cuando la orquestación falla · Animación</span>
+  <h2>Cuatro fallas de la orquestación</h2>
+  <div class="programa" data-programa="fallas-orq"></div>
+  <aside class="notes">
+    <p>Qué decir: cuatro formas en que falla una orquestación, con el ejemplo de FotoNube.</p>
+    <p>Clic 1: la ruta equivocada. Un pedido ambiguo debe ir a la ruta de respaldo. En la corrida real, «Arregla lo de ayer» fue al respaldo tres de tres.</p>
+    <p>Clic 2: el subagente que falla. Es la corrida real sin contexto: el revisor de cambios no pudo trabajar, y el supervisor lo reportó.</p>
+    <p>Clic 3: el bucle entre agentes. Se lo pasan sin terminar. El límite de recursión del grafo lo corta, como el límite de pasos del bloque 4.1.</p>
+    <p>Clic 4: los errores en cascada. Un dato equivocado alimenta al agente siguiente, que lo da por cierto.</p>
+    <p>No expliques cómo se prueban: el Laboratorio 7A las provoca y las prueba.</p>
+    <p>Minuto acumulado: 40.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 20. El límite corta el bucle -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 4 · Cuando la orquestación falla</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="enrutador,subagentes"></div></div>
+  <h2>Un límite corta el bucle</h2>
+  <pre class="codigo-figura">grafo.add_edge(<span class="s">"supervisor"</span>, <span class="s">"revisor"</span>)
+grafo.add_edge(<span class="s">"revisor"</span>, <span class="s">"supervisor"</span>)        <span class="c"># nadie decide terminar</span>
+grafo.compile().invoke(entrada, {<span class="s">"recursion_limit"</span>: <span class="n">10</span>})</pre>
+  <pre class="codigo-figura fragment surgir" style="margin-top:12px; color:var(--alerta)">GraphRecursionError: Recursion limit of 10 reached without hitting a stop condition.</pre>
+  <p class="mediano fragment surgir" style="margin-top:14px">En el bloque 4.1, un agente sin límite llegó a 9 999 pasos. <span class="marca-simulado en-diapositiva">Error real · nodos simulados</span></p>
+  <aside class="notes">
+    <p>Qué decir: dos agentes se pasan la tarea, y nadie decide terminar. El grafo no tiene salida.</p>
+    <p>Clic 1: el límite de recursión del grafo corta el bucle en el paso 10. El error es real; los nodos, simulados.</p>
+    <p>Clic 2: en el bloque 4.1 viste lo mismo en un agente: sin límite propio, llegó a 9 999 pasos. ModelCallLimitMiddleware lo corta antes.</p>
+    <p>Para tu capa 6, fija un límite de iteraciones y anótalo en la ficha.</p>
+    <p>Fuente: ejemplos/orquestacion_s7.py.</p>
+    <p>Minuto acumulado: 42 de 60.</p>
+  </aside>
+</section>
+
+<!-- 21. Las seis capas -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · La capa 6, parte 1</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="enrutador,subagentes"></div></div>
+  <div class="columnas" style="align-items:center">
+    <div class="escena3d capas6-envoltura" aria-label="Seis capas del proyecto apiladas; la capa 6, la orquestación, está iluminada">
+      <div class="capas6">
+        <div class="capa" style="--i:0; --c: var(--t1)"><div class="rotulo">1. El modelo</div></div>
+        <div class="capa" style="--i:1; --c: var(--t2)"><div class="rotulo">2. Las instrucciones</div></div>
+        <div class="capa" style="--i:2; --c: var(--t3)"><div class="rotulo">3. El ciclo del agente</div></div>
+        <div class="capa" style="--i:3; --c: var(--t4)"><div class="rotulo">4. Las herramientas</div></div>
+        <div class="capa" style="--i:4; --c: var(--t5)"><div class="rotulo">5. El contexto</div></div>
+        <div class="capa encendida" style="--i:5; --c: var(--t6)"><div class="rotulo">6. La orquestación</div></div>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:1.25em">La capa 6: la orquestación</h2>
+      <ul class="mediano">
+        <li class="fragment surgir">Hoy, la parte 1: el patrón, el grafo final y sus rutas.</li>
+        <li class="fragment surgir">En el bloque 7.2, la parte 2: los guardrails, la aprobación humana y los ataques.</li>
+        <li class="fragment surgir">Se entrega en la sesión 8, con el agente completo.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: la capa 6 es la última. Completa tu agente con su orquestación.</p>
+    <p>Clic 1: hoy, la parte 1. Clic 2: el bloque 7.2 trae la parte 2. Clic 3: la capa completa se entrega en la sesión 8.</p>
+    <p>Fuente: Anexo C.3, las seis capas.</p>
+    <p>Minuto acumulado: 43.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 22. La sección 6 de la ficha -->
+<section data-min="2">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · La capa 6, parte 1</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="enrutador,subagentes"></div></div>
+  <h2>La sección 6 de la ficha del agente</h2>
+  <ol class="pasos-ficha">
+    <li class="fragment surgir"><b>El patrón elegido</b> y su razón</li>
+    <li class="fragment surgir"><b>Los guardrails</b></li>
+    <li class="fragment surgir"><b>Los puntos de aprobación humana</b></li>
+    <li class="fragment surgir"><b>El estudio corto de impacto de privacidad</b></li>
+    <li class="fragment surgir"><b>Las pruebas de seguridad</b></li>
+  </ol>
+  <p class="mediano texto-suave fragment surgir" style="margin-top:14px">Hoy empiezas la primera. Las otras cuatro llegan en el bloque 7.2.</p>
+  <aside class="notes">
+    <p>Qué decir: la sección 6 de la ficha tiene cinco partes (Anexo C.4).</p>
+    <p>Clic 1 a 5: el patrón, los guardrails, la aprobación humana, el estudio de privacidad y las pruebas de seguridad.</p>
+    <p>Clic 6: hoy trabajas la primera. La ficha de la sesión trae una línea de guía por campo.</p>
+    <p>Minuto acumulado: 45.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 23. La consigna de la parte 1 -->
+<section data-min="3">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · La capa 6, parte 1</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="enrutador,subagentes"></div></div>
+  <h2>La consigna de la parte 1</h2>
+  <div class="columnas" style="align-items:start">
+    <ul class="mediano">
+      <li class="fragment surgir"><b>El patrón:</b> elige uno, o explica por qué basta un solo agente.</li>
+      <li class="fragment surgir"><b>El grafo final,</b> con sus rutas y sus subagentes.</li>
+      <li class="fragment surgir"><b>La ruta esperada</b> de tus casos, con un pedido ambiguo que va al respaldo.</li>
+    </ul>
+    <ul class="mediano">
+      <li class="fragment surgir"><b>Los subagentes,</b> si los hay: qué recibe y qué entrega cada uno.</li>
+      <li class="fragment surgir"><b>Un límite de iteraciones.</b></li>
+    </ul>
+  </div>
+  <p class="mediano texto-suave fragment surgir" style="margin-top:14px">Todo se lleva al bloque 7.2. La capa completa se entrega en la sesión 8.</p>
+  <aside class="notes">
+    <p>Qué decir: la consigna de hoy, en cinco partes.</p>
+    <p>Clic 1: el patrón. Un solo agente es una respuesta válida, si la razonas.</p>
+    <p>Clic 2: el grafo final, dibujado. Clic 3: la ruta esperada de cada caso, con uno ambiguo.</p>
+    <p>Clic 4: si hay subagentes, qué recibe y qué entrega cada uno. Recuerda la corrida: el encargo debe llevar lo que el subagente necesita.</p>
+    <p>Clic 5: un límite de iteraciones, para cortar bucles. Clic 6: no se califica por separado.</p>
+    <p>Minuto acumulado: 48.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 24. El grafo final, con el ejemplo -->
+<section data-min="2" class="diapo-programa">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · La capa 6, parte 1</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="enrutador,subagentes"></div></div>
+  <h2>Un grafo final, con el ejemplo de hoy</h2>
+  <div class="programa" data-programa="grafo-final"></div>
+  <aside class="notes">
+    <p>Qué decir: así se vería el grafo final del asistente de FotoNube.</p>
+    <p>Un enrutador reparte en cuatro rutas. Cada ruta usa el patrón más simple que le sirve.</p>
+    <p>Código es un agente con sus herramientas. Documentación es una cadena. Despliegue es un supervisor con dos revisores que solo leen.</p>
+    <p>Respaldo pide aclarar. Y un límite de recursión corta cualquier bucle.</p>
+    <p>Es un ejemplo de diseño, no una corrida: por eso lleva la marca ilustrativo.</p>
+    <p>Minuto acumulado: 50.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 25. Las rutas esperadas y los subagentes -->
+<section data-min="1.5">
+  <div class="barra-parte"><span class="antetitulo">Parte 5 · La capa 6, parte 1</span><div class="minimapa-caja" data-programa="minimapa" data-resaltar="enrutador,subagentes"></div></div>
+  <h2>Rutas esperadas y subagentes, en la ficha</h2>
+  <table class="tabla-datos" style="font-size:18px">
+    <thead><tr><th>Pieza</th><th>Recibe</th><th>Entrega o ruta esperada</th></tr></thead>
+    <tbody>
+      <tr class="fragment surgir"><td>Enrutador</td><td>P-01: la prueba test_subir_lote falla</td><td>Ruta: código</td></tr>
+      <tr class="fragment surgir"><td>Enrutador</td><td>P-04: «Arregla lo de ayer»</td><td>Ruta: respaldo, que pide aclarar</td></tr>
+      <tr class="fragment surgir"><td>Revisor de registros</td><td>El problema y la fecha</td><td>Un resumen con la versión y las latencias</td></tr>
+      <tr class="fragment surgir"><td>Revisor de cambios</td><td>La versión que encontró el otro revisor</td><td>Los cambios que explican el problema</td></tr>
+    </tbody>
+  </table>
+  <p class="credito">Ejemplo de FotoNube, una app ficticia. Las rutas de P-01 y P-04 coinciden con la corrida real.</p>
+  <aside class="notes">
+    <p>Qué decir: así se escriben las rutas esperadas y los subagentes en la ficha.</p>
+    <p>Clic 1 y 2: dos casos del enrutador, uno claro y uno ambiguo.</p>
+    <p>Clic 3 y 4: cada subagente, con lo que recibe y lo que entrega. Es lo que faltó en la corrida sin contexto.</p>
+    <p>Estas filas se vuelven pruebas en el Laboratorio 7A y en tu capa 6.</p>
+    <p>Minuto acumulado: 52 de 60.</p>
+  </aside>
+</section>
+
+<!-- 26. Síntesis -->
+<section data-min="1.5" class="diapo-programa">
+  <span class="antetitulo">Cierre</span>
+  <h2>El bloque 7.1 en tres ideas</h2>
+  <div class="programa" data-programa="mapa-sintesis71" style="max-width:820px"></div>
+  <div class="columnas-3 ideas-cierre">
+    <div class="tarjeta acento fragment surgir"><h3>Empieza simple</h3><p class="chico">Un flujo o un solo agente, antes que varios.</p></div>
+    <div class="tarjeta acento-2 fragment surgir"><h3>Pasa el contexto</h3><p class="chico">Cada encargo lleva lo que el subagente necesita.</p></div>
+    <div class="tarjeta alerta fragment surgir"><h3>Pon límites</h3><p class="chico">Un límite de iteraciones y una ruta de respaldo.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: el bloque en tres ideas, sobre el mapa.</p>
+    <p>Clic 1 a 3: empieza simple, pasa el contexto y pon límites.</p>
+    <p>Minuto acumulado: 53.5 de 60.</p>
+  </aside>
+</section>
+
+<!-- 27. Anuncio del Laboratorio 7A -->
+<section data-min="1.5">
+  <span class="antetitulo">Después del club · 60 minutos en clase</span>
+  <h2>Laboratorio 7A: patrones y modos de fallo</h2>
+  <div class="anuncio-lab">
+    <ul>
+      <li><b>Practicas</b> un enrutador, una cadena y un supervisor con un subagente, con el asistente de ingeniería de FotoNube. Después provocas sus fallos.</li>
+      <li><b>Configuras</b> las categorías del enrutador, el máximo de iteraciones y qué subagente recibe cada tarea.</li>
+      <li><b>Mides</b> las rutas correctas, el éxito por patrón, y el costo y los pasos frente a un solo agente.</li>
+    </ul>
+    <div class="tarjeta acento">
+      <p class="mediano">No escribes código a mano: lees, ejecutas y configuras.</p>
+      <p class="mediano" style="margin-top:10px">Sin clave de API, el notebook usa respuestas grabadas. Con la clave del curso, corre en vivo.</p>
+      <p class="chico texto-suave" style="margin-top:10px">El notebook trae sus pruebas de funcionamiento y de robustez.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Qué decir: después del club, el laboratorio. Dura 60 minutos en clase.</p>
+    <p>Es la práctica de las partes 1 a 4: los patrones, el supervisor y sus fallas.</p>
+    <p>No muestres resultados: el laboratorio se hace en clase.</p>
+    <p>Fuente: Anexo B, Laboratorio 7A.</p>
+    <p>Minuto acumulado: 55 de 60.</p>
+  </aside>
+</section>
+
+<!-- 28. Club de lectura -->
+<section>
+  <section data-min="5">
+    <span class="antetitulo">Club de lectura · 5 minutos</span>
+    <h2>Club de lectura: Greshake et al. (2023)</h2>
+    <p class="chico texto-suave" style="margin:-6px 0 12px"><em>Not What You’ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection</em>. AISec ’23. Versión abierta: <a href="https://arxiv.org/abs/2302.12173">arxiv.org/abs/2302.12173</a></p>
+    <ol class="preguntas-club">
+      <li><b>Lo que lee tu agente.</b> ¿Qué contenido que no controlas lee tu agente: documentos, correos, páginas o resultados de herramientas? ¿De dónde viene cada uno?</li>
+      <li><b>Una instrucción escondida.</b> Elige uno de esos contenidos. Si alguien escondiera ahí una instrucción, ¿qué podría hacer tu agente con sus herramientas actuales?</li>
+    </ol>
+    <p class="mediano texto-acento" style="margin-top:14px">Después del club: Laboratorio 7A.</p>
+    <aside class="notes">
+      <p>Pregunta 1. Sección 3, «Attack Surface»: los métodos de inyección, pasivos, activos, guiados por el usuario y escondidos.</p>
+      <p>Hilos para profundizar: ¿qué fuente de tu agente escribe alguien de afuera? ¿Cuál llega sin que nadie la revise?</p>
+      <p>Pregunta 2. Sección 3, las amenazas: robo de información, fraude, intrusión, malware, contenido manipulado y disponibilidad. Sección 4, las demostraciones.</p>
+      <p>Hilos para profundizar: ¿qué herramienta de escritura sería la más peligrosa? ¿Qué dato podría salir de tu agente?</p>
+      <p>No respondas las preguntas: la respuesta es de los estudiantes. Las publicó el trabajo independiente del bloque 6.2.</p>
+      <p>El bloque 7.2 muestra el mecanismo del ataque, después de esta discusión.</p>
+      <p>Cierra con la transición: «Ahora construyes y rompes patrones, en el Laboratorio 7A».</p>
+      <p>Minuto acumulado: 60 de 60.</p>
+    </aside>
+  </section>
+  <section data-min="0">
+    <span class="antetitulo">Para profundizar</span>
+    <h2>Referencias</h2>
+    <div class="referencias compactas columnas" style="align-items:start">
+      <div>
+        <p>Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T. y Fritz, M. (2023). <em>Not What You’ve Signed Up For</em>. AISec ’23, pp. 79-90. <a href="https://arxiv.org/abs/2302.12173">arxiv.org</a></p>
+        <p>Schluntz, E. y Zhang, B. (2024, 19 de diciembre). <em>Building effective agents</em>. Anthropic. <a href="https://www.anthropic.com/research/building-effective-agents">anthropic.com</a></p>
+        <p>Hadfield, J. et al. (2025, 13 de junio). <em>How we built our multi-agent research system</em>. Anthropic. <a href="https://www.anthropic.com/research/multi-agent-research-system">anthropic.com</a></p>
+        <p>Yan, W. (2025, 12 de junio). <em>Don’t Build Multi-Agents</em>. Cognition. <a href="https://cognition.com/blog/dont-build-multi-agents">cognition.com</a> · Actualización: <a href="https://cognition.com/blog/multi-agents-working">Multi-Agents: What's Actually Working</a> (2026).</p>
+        <p>Cemri, M. et al. (2025). <em>Why Do Multi-Agent LLM Systems Fail?</em> NeurIPS 2025. <a href="https://arxiv.org/abs/2503.13657">arxiv.org</a></p>
+      </div>
+      <div>
+        <p>Chase, H. (2025, 16 de junio). <em>How and when to build multi-agent systems</em>. LangChain. <a href="https://www.langchain.com/blog/how-and-when-to-build-multi-agent-systems">langchain.com</a></p>
+        <p>OpenAI (2025). <em>A practical guide to building agents</em>. <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">cdn.openai.com</a></p>
+        <p>LangChain, documentación. <a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">Workflows and agents</a> · <a href="https://docs.langchain.com/oss/python/langchain/multi-agent">Multi-agent</a> · <a href="https://docs.langchain.com/oss/python/langchain/multi-agent/subagents">Subagents</a></p>
+        <p>A2A. <a href="https://a2a-protocol.org/latest/">a2a-protocol.org</a></p>
+      </div>
+    </div>
+    <aside class="notes"><p>Referencias del bloque, sin tiempo de clase. Consulta: 2 de diciembre de 2026.</p></aside>
+  </section>
+</section>
+
+</div>
+</div>
+<script src="assets/vendor/reveal.js-6.0.2/reveal.js"></script>
+<script src="assets/vendor/reveal.js-6.0.2/plugin/notes.js"></script>
+<script src="assets/vendor/react-18.3.1/react.production.min.js"></script>
+<script src="assets/vendor/react-18.3.1/react-dom.production.min.js"></script>
+<script src="assets/js/programas.js"></script>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>

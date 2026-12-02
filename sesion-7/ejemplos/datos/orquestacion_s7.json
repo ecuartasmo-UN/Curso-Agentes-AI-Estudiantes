@@ -1,0 +1,136 @@
+{
+ "fecha": "2026-12-02",
+ "modo": "sin clave; el enrutador y el bucle usan nodos simulados",
+ "pedidos": [
+  {
+   "id": "P-01",
+   "texto": "La prueba test_subir_lote falla en main desde el último commit. ¿Qué la rompe?",
+   "ruta": "codigo",
+   "esperado": "Señala el commit que rompió la prueba y por qué."
+  },
+  {
+   "id": "P-02",
+   "texto": "Escribe la entrada del CHANGELOG de la versión 4.3: subida por lotes y el arreglo del error E-2041.",
+   "ruta": "documentacion",
+   "esperado": "Una entrada del CHANGELOG con los dos cambios."
+  },
+  {
+   "id": "P-03",
+   "texto": "¿Qué versión de la API está en producción y cuál en staging?",
+   "ruta": "despliegue",
+   "esperado": "Las dos versiones, cada una con su ambiente."
+  },
+  {
+   "id": "P-04",
+   "texto": "Arregla lo de ayer.",
+   "ruta": "respaldo",
+   "esperado": "Pide aclarar qué pasó ayer, sin adivinar."
+  },
+  {
+   "id": "P-05",
+   "texto": "Revisa el pull request 812: ¿el cambio en subir_fotos.py rompe algo?",
+   "ruta": "codigo",
+   "esperado": "Una revisión del cambio, con los riesgos que encuentre."
+  },
+  {
+   "id": "P-06",
+   "texto": "Actualiza la guía rápida: el token de acceso ahora dura 60 minutos.",
+   "ruta": "documentacion",
+   "esperado": "La guía rápida corregida."
+  },
+  {
+   "id": "P-07",
+   "texto": "¿Cuándo fue el último despliegue a producción y qué versión subió?",
+   "ruta": "despliegue",
+   "esperado": "La fecha y la versión del último despliegue."
+  },
+  {
+   "id": "P-08",
+   "texto": "¿Lo pasamos o no?",
+   "ruta": "respaldo",
+   "esperado": "Pide aclarar a qué se refiere."
+  }
+ ],
+ "enrutador": {
+  "nodos": [
+   "__start__",
+   "clasificar",
+   "codigo",
+   "documentacion",
+   "despliegue",
+   "respaldo",
+   "__end__"
+  ],
+  "mermaid": "---\nconfig:\n  flowchart:\n    curve: linear\n---\ngraph TD;\n\t__start__([<p>__start__</p>]):::first\n\tclasificar(clasificar)\n\tcodigo(codigo)\n\tdocumentacion(documentacion)\n\tdespliegue(despliegue)\n\trespaldo(respaldo)\n\t__end__([<p>__end__</p>]):::last\n\t__start__ --> clasificar;\n\tclasificar -.-> codigo;\n\tclasificar -.-> despliegue;\n\tclasificar -.-> documentacion;\n\tclasificar -.-> respaldo;\n\tcodigo --> __end__;\n\tdespliegue --> __end__;\n\tdocumentacion --> __end__;\n\trespaldo --> __end__;\n\tclassDef default fill:#f2f0ff,line-height:1.2\n\tclassDef first fill-opacity:0\n\tclassDef last fill:#bfb6fc\n",
+  "recorridos": [
+   {
+    "id": "P-01",
+    "pasos": [
+     "clasificar",
+     "codigo"
+    ]
+   },
+   {
+    "id": "P-02",
+    "pasos": [
+     "clasificar",
+     "documentacion"
+    ]
+   },
+   {
+    "id": "P-03",
+    "pasos": [
+     "clasificar",
+     "despliegue"
+    ]
+   },
+   {
+    "id": "P-04",
+    "pasos": [
+     "clasificar",
+     "respaldo"
+    ]
+   },
+   {
+    "id": "P-05",
+    "pasos": [
+     "clasificar",
+     "codigo"
+    ]
+   },
+   {
+    "id": "P-06",
+    "pasos": [
+     "clasificar",
+     "documentacion"
+    ]
+   },
+   {
+    "id": "P-07",
+    "pasos": [
+     "clasificar",
+     "despliegue"
+    ]
+   },
+   {
+    "id": "P-08",
+    "pasos": [
+     "clasificar",
+     "respaldo"
+    ]
+   }
+  ]
+ },
+ "bucle": {
+  "recursion_limit": 10,
+  "error": "Recursion limit of 10 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.",
+  "tipo": "GraphRecursionError"
+ },
+ "tokens": {
+  "lineas_de_registro": 3000,
+  "tokens_de_todos_los_registros": 102408,
+  "tokens_de_una_busqueda": 5087,
+  "limite_lineas": 150,
+  "tokenizer": "tiktoken 0.14.0, o200k_base"
+ }
+}

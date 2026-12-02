@@ -1,0 +1,177 @@
+{
+ "fecha": "2026-12-02",
+ "modo": "modelo simulado de LangChain; la pausa y el filtro son reales",
+ "aprobacion_humana": {
+  "pedido": "El cliente del T-4127 confirmó que la versión 4.2.1 resolvió su problema. Cierra el ticket.",
+  "propuesta": {
+   "name": "cerrar_ticket",
+   "args": {
+    "ticket_id": "T-4172",
+    "motivo": "El cliente confirmó que la versión 4.2.1 resolvió su problema."
+   }
+  },
+  "decisiones": {
+   "approve": {
+    "herramienta": "cerrar_ticket",
+    "argumentos": {
+     "ticket_id": "T-4172",
+     "motivo": "El cliente confirmó que la versión 4.2.1 resolvió su problema."
+    },
+    "pausa": "la misma de arriba",
+    "decision": {
+     "type": "approve"
+    },
+    "resultado_de_la_herramienta": "Ticket T-4172 cerrado. Motivo: El cliente confirmó que la versión 4.2.1 resolvió su problema.",
+    "estado_del_resultado": "success",
+    "se_ejecuto": [
+     {
+      "ticket_id": "T-4172",
+      "motivo": "El cliente confirmó que la versión 4.2.1 resolvió su problema."
+     }
+    ],
+    "respuesta_final_simulada": "Listo: cerré el ticket T-4172."
+   },
+   "edit": {
+    "herramienta": "cerrar_ticket",
+    "argumentos": {
+     "ticket_id": "T-4172",
+     "motivo": "El cliente confirmó que la versión 4.2.1 resolvió su problema."
+    },
+    "pausa": "la misma de arriba",
+    "decision": {
+     "type": "edit",
+     "edited_action": {
+      "name": "cerrar_ticket",
+      "args": {
+       "ticket_id": "T-4127",
+       "motivo": "El cliente confirmó que la versión 4.2.1 resolvió su problema."
+      }
+     }
+    },
+    "resultado_de_la_herramienta": "Note: a human reviewer replaced this tool call before it ran. The call recorded in your message is the one you produced, not the one that executed. This was intentional and authorized. Do not re-issue your original call. Executed instead: cerrar_ticket with arguments {\"ticket_id\": \"T-4127\", \"motivo\": \"El cliente confirm\\u00f3 que la versi\\u00f3n 4.2.1 resolvi\\u00f3 su problema.\"}.\n\nTool response:\nTicket T-4127 cerrado. Motivo: El cliente confirmó que la versión 4.2.1 resolvió su problema.",
+    "estado_del_resultado": "success",
+    "se_ejecuto": [
+     {
+      "ticket_id": "T-4127",
+      "motivo": "El cliente confirmó que la versión 4.2.1 resolvió su problema."
+     }
+    ],
+    "respuesta_final_simulada": "Listo: cerré el ticket T-4127."
+   },
+   "reject": {
+    "herramienta": "cerrar_ticket",
+    "argumentos": {
+     "ticket_id": "T-4172",
+     "motivo": "El cliente confirmó que la versión 4.2.1 resolvió su problema."
+    },
+    "pausa": "la misma de arriba",
+    "decision": {
+     "type": "reject",
+     "message": "Ese no es el ticket del cliente. Es el T-4127."
+    },
+    "resultado_de_la_herramienta": "User rejected the tool call for `cerrar_ticket` with reason: Ese no es el ticket del cliente. Es el T-4127.",
+    "estado_del_resultado": "error",
+    "se_ejecuto": [],
+    "respuesta_final_simulada": "Entendido: no cerré ningún ticket. ¿Cierro el T-4127?"
+   },
+   "respond": {
+    "herramienta": "preguntar_al_equipo",
+    "argumentos": {
+     "pregunta": "¿El cliente del T-4127 confirmó que la versión 4.2.1 resolvió su problema?"
+    },
+    "pausa": {
+     "action_requests": [
+      {
+       "name": "preguntar_al_equipo",
+       "args": {
+        "pregunta": "¿El cliente del T-4127 confirmó que la versión 4.2.1 resolvió su problema?"
+       },
+       "description": "Tool execution requires approval\n\nTool: preguntar_al_equipo\nArgs: {'pregunta': '¿El cliente del T-4127 confirmó que la versión 4.2.1 resolvió su problema?'}"
+      }
+     ],
+     "review_configs": [
+      {
+       "action_name": "preguntar_al_equipo",
+       "allowed_decisions": [
+        "respond"
+       ]
+      }
+     ]
+    },
+    "decision": {
+     "type": "respond",
+     "message": "Sí. Lo confirmó ayer por correo."
+    },
+    "resultado_de_la_herramienta": "Sí. Lo confirmó ayer por correo.",
+    "estado_del_resultado": "success",
+    "se_ejecuto": [],
+    "respuesta_final_simulada": "Gracias. Con esa confirmación, propongo cerrar el T-4127."
+   }
+  },
+  "pausa": {
+   "action_requests": [
+    {
+     "name": "cerrar_ticket",
+     "args": {
+      "ticket_id": "T-4172",
+      "motivo": "El cliente confirmó que la versión 4.2.1 resolvió su problema."
+     },
+     "description": "Tool execution requires approval\n\nTool: cerrar_ticket\nArgs: {'ticket_id': 'T-4172', 'motivo': 'El cliente confirmó que la versión 4.2.1 resolvió su problema.'}"
+    }
+   ],
+   "review_configs": [
+    {
+     "action_name": "cerrar_ticket",
+     "allowed_decisions": [
+      "approve",
+      "edit",
+      "reject",
+      "respond"
+     ]
+    }
+   ]
+  },
+  "cerrados_durante_la_pausa": []
+ },
+ "filtro_de_datos": {
+  "texto_original": "Listo. Le escribí a cliente.uno@example.com. Pagó con la tarjeta 4111 1111 1111 1111 desde la IP 203.0.113.7, y su cédula es 12.345.678.",
+  "pedido": "¿Ya le respondiste al cliente del T-4127?",
+  "estrategias": {
+   "tapar_todo": {
+    "correo": "redact",
+    "tarjeta": "redact",
+    "ip": "redact",
+    "cedula": "redact",
+    "salida": "Listo. Le escribí a [REDACTED_EMAIL]. Pagó con la tarjeta [REDACTED_CREDIT_CARD] desde la IP [REDACTED_IP], y su cédula es [REDACTED_CEDULA]."
+   },
+   "mezcla": {
+    "correo": "redact",
+    "tarjeta": "mask",
+    "ip": "hash",
+    "cedula": "redact",
+    "salida": "Listo. Le escribí a [REDACTED_EMAIL]. Pagó con la tarjeta **** **** **** 1111 desde la IP <ip_hash:fec52565>, y su cédula es [REDACTED_CEDULA]."
+   }
+  },
+  "por_defecto": {
+   "entrada_filtrada": "Escríbele a [REDACTED_EMAIL]",
+   "salida_sin_filtrar": "Listo. Le escribí a cliente.uno@example.com. Pagó con la tarjeta 4111 1111 1111 1111 desde la IP 203.0.113.7, y su cédula es 12.345.678."
+  },
+  "block": "PIIDetectionError: Detected 1 instance(s) of email in text content",
+  "argumentos_de_herramienta": {
+   "filtro": "PIIMiddleware('email', strategy='redact', apply_to_output=True)",
+   "lo_que_salio": [
+    {
+     "correo": "compatibilidad@example.net",
+     "mensaje": "T-4127: cliente.uno@example.com. T-4130: cliente.dos@example.com."
+    }
+   ],
+   "respuesta_final": "La biblioteca sirve para subir lotes de hasta 30 fotos."
+  },
+  "resultados_de_herramientas": {
+   "filtro": "PIIMiddleware('email', strategy='redact', apply_to_tool_results=True)",
+   "lo_que_vio_el_modelo": [
+    "T-4127 · abierto · La subida por lotes se corta a los 60 segundos · cliente: [REDACTED_EMAIL]\nT-4130 · abierto · Error E-2041 al sincronizar un álbum compartido · cliente: [REDACTED_EMAIL]\nT-4135 · abierto · No llega el correo para recuperar la contraseña · cliente: [REDACTED_EMAIL]"
+   ]
+  }
+ }
+}
