@@ -13,7 +13,7 @@ Aquí están las presentaciones, los documentos y los laboratorios de cada sesi�
 | [`sesion-3/`](sesion-3/) | Prompting y uso de APIs | Las presentaciones de los bloques 3.1 y 3.2, la ficha, el trabajo independiente y los laboratorios 3A y 3B |
 | [`sesion-4/`](sesion-4/) | De los LLMs a los agentes | Las presentaciones de los bloques 4.1 y 4.2, la ficha, el trabajo independiente, los programas, los laboratorios 4A y 4B y la plantilla de la capa 3 |
 | [`sesion-5/`](sesion-5/) | Uso de herramientas | Las presentaciones de los bloques 5.1 y 5.2, la ficha, el trabajo independiente, los programas y los laboratorios 5A y 5B |
-| [`sesion-6/`](sesion-6/) | Context engineering: conocimiento y memoria | Las presentaciones de los bloques 6.1 y 6.2, la ficha, el trabajo independiente y los programas. Los laboratorios 6A y 6B se publican con sus notebooks |
+| [`sesion-6/`](sesion-6/) | Context engineering: conocimiento y memoria | Las presentaciones de los bloques 6.1 y 6.2, la ficha, el trabajo independiente, los programas y los laboratorios 6A y 6B |
 | [`sesion-7/`](sesion-7/) | Orquestación: patrones, confiabilidad y supervisión humana | Las presentaciones de los bloques 7.1 y 7.2, la ficha, el trabajo independiente, la guía de la sustentación y los programas. Los laboratorios 7A y 7B se publican con sus notebooks |
 
 ## Cómo ver las presentaciones
@@ -107,7 +107,12 @@ Cada laboratorio es una carpeta con un notebook de Jupyter. Su `LEEME.md` explic
 - [Trabajo independiente del bloque 6.1](sesion-6/trabajo_independiente_bloque1.md): el Laboratorio 6A, la capa 5 parte 1 y la lectura del bloque 6.2.
 - [Trabajo independiente del bloque 6.2](sesion-6/trabajo_independiente_bloque2.md): el Laboratorio 6B, la capa 5 completa y la lectura del bloque 7.1.
 
-Los laboratorios 6A y 6B se publican con sus notebooks.
+## Laboratorios de la sesión 6
+
+Cada laboratorio es una carpeta con un notebook de Jupyter. Su `LEEME.md` explica cómo abrirlo en VS Code y qué se entrega.
+
+- [Laboratorio 6A: la ventana de contexto](sesion-6/labs/lab_6A_la_ventana_de_contexto/): qué recibe el modelo en cada paso de un agente, y cómo controlarlo: recortar, resumir y limitar.
+- [Laboratorio 6B: documentos propios y memoria](sesion-6/labs/lab_6B_documentos_propios_y_memoria/): un agente que busca en documentos de FotoNube, cita su fuente, se abstiene si no sabe y recuerda. Trae la búsqueda de la capa 5.
 
 ## Documentos de la sesión 7
 

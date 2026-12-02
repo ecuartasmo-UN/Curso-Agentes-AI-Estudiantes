@@ -22,7 +22,7 @@ Después del bloque 6.2 tienes tres trabajos: el Laboratorio 6B, la capa 5 compl
 ## Trabajo 2. La capa 5, parte 2: fuentes, memoria, pruebas y entrega (en grupo, unas 4 horas)
 
 **Enunciado.** Partan del inventario del contexto de la parte 1.
-- **Las fuentes.** Conecten el agente con sus documentos, con la búsqueda que publican los laboratorios 6A y 6B. Cada respuesta con datos de un documento lo cita.
+- **Las fuentes.** Conecten el agente con sus documentos, con [la búsqueda que publican los laboratorios 6A y 6B](labs/lab_6B_documentos_propios_y_memoria.zip). Es el archivo `curso_agentes/busqueda.py` del Laboratorio 6B. Cada respuesta con datos de un documento lo cita.
 - **La memoria.** Si el agente la necesita, agreguen la memoria de largo plazo, con su espacio y sin datos personales.
 - **Las pruebas.** Corran, como mínimo:
   - la recuperación correcta y la cita de la fuente;
