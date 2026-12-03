@@ -14,7 +14,7 @@ Aquí están las presentaciones, los documentos y los laboratorios de cada sesi�
 | [`sesion-4/`](sesion-4/) | De los LLMs a los agentes | Las presentaciones de los bloques 4.1 y 4.2, la ficha, el trabajo independiente, los programas, los laboratorios 4A y 4B y la plantilla de la capa 3 |
 | [`sesion-5/`](sesion-5/) | Uso de herramientas | Las presentaciones de los bloques 5.1 y 5.2, la ficha, el trabajo independiente, los programas y los laboratorios 5A y 5B |
 | [`sesion-6/`](sesion-6/) | Context engineering: conocimiento y memoria | Las presentaciones de los bloques 6.1 y 6.2, la ficha, el trabajo independiente, los programas y los laboratorios 6A y 6B |
-| [`sesion-7/`](sesion-7/) | Orquestación: patrones, confiabilidad y supervisión humana | Las presentaciones de los bloques 7.1 y 7.2, la ficha, el trabajo independiente, la guía de la sustentación y los programas. Los laboratorios 7A y 7B se publican con sus notebooks |
+| [`sesion-7/`](sesion-7/) | Orquestación: patrones, confiabilidad y supervisión humana | Las presentaciones de los bloques 7.1 y 7.2, la ficha, el trabajo independiente, la guía de la sustentación, los programas y los laboratorios 7A y 7B |
 
 ## Cómo ver las presentaciones
 
@@ -122,7 +122,12 @@ Cada laboratorio es una carpeta con un notebook de Jupyter. Su `LEEME.md` explic
 - [Trabajo independiente del bloque 7.2](sesion-7/trabajo_independiente_bloque2.md): el Laboratorio 7B, la capa 6 completa y la preparación de la sustentación.
 - [Guía de la sustentación](sesion-7/guia_sustentacion.md): qué presenta cada grupo en la sesión 8, cómo se reparte el tiempo y la rúbrica.
 
-Los laboratorios 7A y 7B se publican con sus notebooks.
+## Laboratorios de la sesión 7
+
+Cada laboratorio es una carpeta con un notebook de Jupyter. Su `LEEME.md` explica cómo abrirlo en VS Code y qué se entrega.
+
+- [Laboratorio 7A: patrones y modos de fallo](sesion-7/labs/lab_7A_patrones_y_modos_de_fallo/): un enrutador, una cadena y un supervisor con dos subagentes, y sus fallas. Compara cada patrón con un solo agente y trae la tabla común del curso.
+- [Laboratorio 7B: guardrails, aprobación humana y prompt injection](sesion-7/labs/lab_7B_guardrails_aprobacion_humana_y_prompt_injection/): controles para un agente de soporte que escribe y envía datos, y ataques contra él. Los ataques van solo contra el agente de prueba, con datos ficticios.
 
 Para trabajar un laboratorio en tu computador, descarga el repositorio completo (**Code** → **Download ZIP**) y abre la carpeta del laboratorio en VS Code.
 

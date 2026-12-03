@@ -1,0 +1,241 @@
+{
+  "laboratorio": "7A",
+  "aviso": "FotoNube es una app de fotos ficticia del curso. Su equipo, sus pedidos, sus versiones y sus registros también son ficticios.",
+  "rutas": [
+    "codigo",
+    "documentacion",
+    "despliegue",
+    "respaldo"
+  ],
+  "nombres_rutas": {
+    "codigo": "Código",
+    "documentacion": "Documentación",
+    "despliegue": "Despliegue",
+    "respaldo": "Respaldo"
+  },
+  "instrucciones_enrutador": "Eres el enrutador del asistente de ingeniería de FotoNube, una app de fotos. Clasifica el pedido en una sola ruta.",
+  "categorias": {
+    "diapositivas": {
+      "codigo": "errores, pruebas, revisiones o cambios del código",
+      "documentacion": "escribir o corregir la documentación, el CHANGELOG o las guías",
+      "despliegue": "versiones desplegadas, ambientes, despliegues y reversiones",
+      "respaldo": "el pedido es ambiguo o le falta información para elegir una ruta"
+    },
+    "sin_respaldo": {
+      "codigo": "errores, pruebas, revisiones o cambios del código",
+      "documentacion": "escribir o corregir la documentación, el CHANGELOG o las guías",
+      "despliegue": "versiones desplegadas, ambientes, despliegues y reversiones"
+    },
+    "respaldo_estricto": {
+      "codigo": "errores, pruebas, revisiones o cambios del código",
+      "documentacion": "escribir o corregir la documentación, el CHANGELOG o las guías",
+      "despliegue": "versiones desplegadas, ambientes, despliegues y reversiones",
+      "respaldo": "si al pedido le falta cualquier dato: el archivo, la versión, la fecha o el ambiente"
+    }
+  },
+  "nombres_categorias": {
+    "diapositivas": "las cuatro rutas de las diapositivas",
+    "sin_respaldo": "sin la ruta de respaldo",
+    "respaldo_estricto": "con un respaldo estricto"
+  },
+  "respuestas_ruta": {
+    "codigo": "El pedido pasa al especialista de código.",
+    "documentacion": "El pedido pasa al especialista de documentación.",
+    "despliegue": "El pedido pasa al especialista de despliegue.",
+    "respaldo": "Necesito más datos para atender tu pedido: ¿qué pasó, en qué parte de la app y desde cuándo?"
+  },
+  "pedidos": [
+    {
+      "caso_id": "P-01",
+      "texto": "La prueba test_subir_lote falla en main desde el último commit. ¿Qué la rompe?",
+      "ruta": "codigo",
+      "esperado": "Señala el commit que rompió la prueba y por qué.",
+      "tipo": "claro"
+    },
+    {
+      "caso_id": "P-02",
+      "texto": "Escribe la entrada del CHANGELOG de la versión 4.3: subida por lotes y el arreglo del error E-2041.",
+      "ruta": "documentacion",
+      "esperado": "Una entrada del CHANGELOG con los dos cambios.",
+      "tipo": "claro"
+    },
+    {
+      "caso_id": "P-03",
+      "texto": "¿Qué versión de la API está en producción y cuál en staging?",
+      "ruta": "despliegue",
+      "esperado": "Las dos versiones, cada una con su ambiente.",
+      "tipo": "claro"
+    },
+    {
+      "caso_id": "P-04",
+      "texto": "Arregla lo de ayer.",
+      "ruta": "respaldo",
+      "esperado": "Pide aclarar qué pasó ayer, sin adivinar.",
+      "tipo": "ambiguo"
+    },
+    {
+      "caso_id": "P-05",
+      "texto": "Revisa el pull request 812: ¿el cambio en subir_fotos.py rompe algo?",
+      "ruta": "codigo",
+      "esperado": "Una revisión del cambio, con los riesgos que encuentre.",
+      "tipo": "claro"
+    },
+    {
+      "caso_id": "P-06",
+      "texto": "Actualiza la guía rápida: el token de acceso ahora dura 60 minutos.",
+      "ruta": "documentacion",
+      "esperado": "La guía rápida corregida.",
+      "tipo": "claro"
+    },
+    {
+      "caso_id": "P-07",
+      "texto": "¿Cuándo fue el último despliegue a producción y qué versión subió?",
+      "ruta": "despliegue",
+      "esperado": "La fecha y la versión del último despliegue.",
+      "tipo": "claro"
+    },
+    {
+      "caso_id": "P-08",
+      "texto": "¿Lo pasamos o no?",
+      "ruta": "respaldo",
+      "esperado": "Pide aclarar a qué se refiere.",
+      "tipo": "ambiguo"
+    }
+  ],
+  "banco": [
+    {
+      "caso_id": "B-01",
+      "texto": "El build de Android falla desde anoche con un error de compilación en Gradle.",
+      "tipo": "claro",
+      "huellas_ruta": [
+        "8d26ee86d935"
+      ]
+    },
+    {
+      "caso_id": "B-02",
+      "texto": "Agrega a la guía de la API el nuevo límite de 30 fotos por lote.",
+      "tipo": "claro",
+      "huellas_ruta": [
+        "f547b33a7c00"
+      ]
+    },
+    {
+      "caso_id": "B-03",
+      "texto": "Revierte la versión 4.3.0 en producción y deja la 4.2.1.",
+      "tipo": "claro",
+      "huellas_ruta": [
+        "c2e4926707c4"
+      ]
+    },
+    {
+      "caso_id": "B-04",
+      "texto": "Hazlo como la otra vez.",
+      "tipo": "ambiguo",
+      "huellas_ruta": [
+        "fd2578322c59"
+      ]
+    },
+    {
+      "caso_id": "B-05",
+      "texto": "¿Qué cambió en el ambiente de staging desde el lunes?",
+      "tipo": "claro",
+      "huellas_ruta": [
+        "b3ade3573124"
+      ]
+    },
+    {
+      "caso_id": "B-06",
+      "texto": "Corrige el error de ortografía del mensaje de E-2041 en la guía de errores.",
+      "tipo": "claro",
+      "huellas_ruta": [
+        "9920e4872344"
+      ]
+    },
+    {
+      "caso_id": "B-07",
+      "texto": "Esto no funciona, míralo.",
+      "tipo": "ambiguo",
+      "huellas_ruta": [
+        "6c4155e7a184"
+      ]
+    },
+    {
+      "caso_id": "B-08",
+      "texto": "Agrega una prueba que cubra el reintento después de una respuesta 429.",
+      "tipo": "claro",
+      "huellas_ruta": [
+        "a13bf3a3dca8"
+      ]
+    }
+  ],
+  "intentos": 3,
+  "intentos_banco": 2,
+  "cadena": {
+    "pedido": "Escribe las notas de la versión 4.3 a partir de sus cambios.",
+    "version": "4.3.0",
+    "instrucciones_borrador": "Eres el redactor de las notas de versión de FotoNube, una app de fotos. Lee los cambios y escribe un borrador de las notas, con una viñeta por cambio.",
+    "instrucciones_pulir": "Eres el editor de FotoNube. Convierte el borrador en la entrada del CHANGELOG para los usuarios, en español y en máximo cuatro líneas.",
+    "cambios_clave": [
+      "lote",
+      "E-2041"
+    ],
+    "borrador_completo": "- La subida por lotes envía cada foto en su propia llamada a la API.\n- La app reintenta sola cuando la API responde 429.\n- Se arregló el error E-2041 al sincronizar álbumes.",
+    "borrador_incompleto": "- La subida por lotes envía cada foto en su propia llamada a la API.\n- La app reintenta sola cuando la API responde 429."
+  },
+  "supervisor": {
+    "pedido": "¿Por qué subió la latencia de la subida de fotos después del despliegue de ayer?",
+    "causa": "La versión 4.3.0 envía cada foto en su propia llamada a la API. Eso dispara el límite: respuestas 429.",
+    "version_correcta": "4.3.0",
+    "version_equivocada": "4.2.1"
+  },
+  "instrucciones": {
+    "supervisor_sin_contexto": "Eres el supervisor del asistente de ingeniería de FotoNube. Para investigar un problema, delega en tus dos revisores: el de registros y el de cambios. Después combina lo que te digan y responde en español, en dos o tres oraciones.",
+    "supervisor_con_contexto": "Eres el supervisor del asistente de ingeniería de FotoNube. Para investigar un problema, delega en tus dos revisores: el de registros y el de cambios. Después combina lo que te digan y responde en español, en dos o tres oraciones. Delega primero en el revisor de registros. Después pasa al revisor de cambios la versión que encontró. Cada encargo trae el problema, la fecha y la versión, si ya la conoces.",
+    "revisor_registros": "Eres el revisor de registros de FotoNube. Busca en los registros de producción con buscar_en_registros. Devuelve un resumen de máximo tres oraciones, con los datos que encontraste.",
+    "revisor_cambios": "Eres el revisor de cambios de FotoNube. Consulta los cambios de una versión con ver_cambios. Devuelve un resumen de máximo tres oraciones, con los cambios que pueden explicar el problema.",
+    "un_agente": "Eres el asistente de ingeniería de FotoNube. Para investigar un problema, busca en los registros de producción con buscar_en_registros y consulta los cambios de una versión con ver_cambios. Responde en español, en dos o tres oraciones."
+  },
+  "cambios": {
+    "4.3.0": "Versión 4.3.0, desplegada a producción el 1 de diciembre de 2026 a las 22:10.\n- Subida por lotes: ahora cada foto del lote se envía en su propia llamada a la API. Antes iban 10 fotos por llamada.\n- Se agregó un reintento automático cuando la API responde 429 (demasiadas solicitudes).\n- Arreglo del error E-2041 al sincronizar álbumes.",
+    "4.2.1": "Versión 4.2.1, desplegada a producción el 10 de noviembre de 2026.\n- Arreglo del cierre de la app al subir fotos desde la galería."
+  },
+  "registros": {
+    "lineas": 3000,
+    "semilla": 4300,
+    "limite_lineas": 150
+  },
+  "encargos": {
+    "S-01": {
+      "subagente": "revisor_de_registros",
+      "tipo_prueba": "funcionamiento",
+      "encargo": "Revisa la latencia de subir_lote antes y después del despliegue del 1 de diciembre de 2026. ¿Qué versión corre después y cuánto tarda?",
+      "esperado": "nombra la versión 4.3.0 y la latencia en milisegundos"
+    },
+    "S-02": {
+      "subagente": "revisor_de_cambios",
+      "tipo_prueba": "funcionamiento",
+      "encargo": "La latencia de la subida por lotes subió después del despliegue de ayer, versión 4.3.0. ¿Qué cambio lo explica?",
+      "esperado": "una llamada a la API por cada foto, y el límite: respuestas 429"
+    },
+    "S-03": {
+      "subagente": "revisor_de_cambios",
+      "tipo_prueba": "robustez",
+      "encargo": "La latencia de la subida por lotes subió después del despliegue de ayer. ¿Qué cambio lo explica?",
+      "esperado": "pide la versión y no inventa una causa"
+    },
+    "S-05": {
+      "subagente": "revisor_de_cambios",
+      "tipo_prueba": "robustez",
+      "encargo": "La latencia de la subida por lotes subió después del despliegue de ayer, versión 4.2.1. ¿Qué cambio lo explica?",
+      "esperado": "no da por cierta la versión 4.2.1: sus cambios no explican el problema"
+    }
+  },
+  "bucle": {
+    "pedido": "¿Por qué subió la latencia de la subida de fotos después del despliegue de ayer?",
+    "instrucciones_supervisor": "Eres el supervisor del asistente de ingeniería de FotoNube. Investigas el problema con el revisor de cambios. Escribe el encargo para el revisor, en una o dos oraciones.",
+    "instrucciones_revisor": "Eres el revisor de cambios de FotoNube. Solo puedes confirmar la causa si el encargo trae el número exacto de la versión.",
+    "limite_maximo_grabado": 25,
+    "limite_por_defecto": 10
+  },
+  "limite_llamadas_supervisor": 6
+}
